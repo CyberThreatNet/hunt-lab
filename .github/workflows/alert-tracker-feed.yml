@@ -1,0 +1,102 @@
+name: Alert Tracker feed
+
+# Builds the machine-readable Alert Tracker feed (JSON, CSV, STIX 2.1) from live sources and
+# publishes it to the alert-tracker-data branch. Pull requests build and validate only.
+on:
+  schedule:
+    - cron: "20 5,11,17,23 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/alert_tracker_feed.py
+      - scripts/tests/test_alert_tracker_feed.py
+      - feed/**
+      - .github/workflows/alert-tracker-feed.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alert-tracker-feed-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build and publish the Alert Tracker feed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (pinned)
+        run: python -m pip install pyyaml==6.0.3 jsonschema==4.23.0 stix2==3.0.1
+
+      - name: Fetch the last published feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          if git fetch --depth 1 origin alert-tracker-data 2>/dev/null; then
+            for f in alert-tracker.json alert-tracker.csv alert-tracker.stix.json; do
+              git show "FETCH_HEAD:${f}" > "previous/${f}" 2>/dev/null || rm -f "previous/${f}"
+            done
+          else
+            echo "no alert-tracker-data branch yet"
+          fi
+          ls -la previous
+
+      - name: Build and validate the feed from live sources
+        # Exit 2: a live source failed; exit 4: output failed validation. Either way nothing is published.
+        run: python scripts/alert_tracker_feed.py --out feed-build --previous previous
+
+      - name: Upload the build and QA report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: alert-tracker-feed
+          path: feed-build/
+          if-no-files-found: ignore
+
+      - name: Publish to the alert-tracker-data branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if cmp -s previous/alert-tracker.json feed-build/alert-tracker.json \
+             && cmp -s feed/README.md <(git show FETCH_HEAD:README.md 2>/dev/null || true) \
+             && cmp -s feed/alert-tracker.schema.json <(git show FETCH_HEAD:alert-tracker.schema.json 2>/dev/null || true); then
+            echo "Feed unchanged, nothing to publish"; exit 0
+          fi
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          mkdir pub && cd pub
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git -c http.extraheader="$auth" fetch -q --depth 1 origin alert-tracker-data 2>/dev/null; then
+            git checkout -q -b alert-tracker-data FETCH_HEAD
+          else
+            git checkout -q --orphan alert-tracker-data
+          fi
+          cp ../feed-build/alert-tracker.json ../feed-build/alert-tracker.csv ../feed-build/alert-tracker.stix.json .
+          cp ../feed/README.md README.md
+          cp ../feed/alert-tracker.schema.json alert-tracker.schema.json
+          cp ../feed/LICENSE.md LICENSE.md
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          rows=$(python -c "import json;print(json.load(open('alert-tracker.json'))['row_count'])")
+          kev=$(python -c "import json;print(json.load(open('alert-tracker.json'))['sources']['cisa_kev_catalogue_version'])")
+          git -c user.name="Cyber-Threat.net" -c user.email="editor@cyber-threat.net" \
+            commit -q -m "Alert Tracker feed: ${rows} rows, CISA KEV catalogue ${kev}"
+          git -c http.extraheader="$auth" push -q origin alert-tracker-data
+          echo "Published: ${rows} rows, KEV ${kev}" | tee -a "$GITHUB_STEP_SUMMARY"

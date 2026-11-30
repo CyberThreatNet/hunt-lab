@@ -76,6 +76,13 @@ jobs:
         # Offline: rules and pipelines that scripts/check_elastic_fields.py must flag or pass.
         run: python scripts/tests/test_check_elastic_fields.py
 
+      - name: Alert Tracker feed builder tests
+        # Offline: builds the feed from frozen fixtures and checks it against feed/alert-tracker.schema.json,
+        # the CSV and STIX 2.1 outputs, and the blank-not-guessed rules. The live build runs in alert-tracker-feed.yml.
+        run: |
+          python -m pip install jsonschema==4.23.0 stix2==3.0.1
+          python scripts/tests/test_alert_tracker_feed.py
+
       - name: sigma check (fail on errors and issues)
         id: sigma_check
         # Hunt rule files are named rule.yml or rule-<topic>.yml inside each dated hunt folder, not by
