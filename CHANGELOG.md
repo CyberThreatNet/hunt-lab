@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Alert Tracker feed (30 November 2026)**
+- `scripts/alert_tracker_feed.py`, `feed/` and `.github/workflows/alert-tracker-feed.yml`
+- Machine-readable copy of the Cyber-Threat.net Alert Tracker in JSON, CSV and STIX 2.1, one row per Alert, built from live sources (the site's Alert posts, the tracker page and the CISA KEV catalogue) four times a day and published on the `alert-tracker-data` branch. Licensed CC BY 4.0. Schema and field list in `feed/README.md`; offline tests in `scripts/tests/test_alert_tracker_feed.py`, run by CI.
+
 **MONAI Label CVE-2026-133968: exposure checklist (22 November 2026)**
 - `hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/`
 - Inventory and exposure checklist for MONAI Label 0.8.5 or older, authentication left off, untrusted reachability, and the two IP addresses Amazon published. No Sigma or KQL: only those indicators are public. Companion to the Cyber-Threat.net Alert: https://cyber-threat.net/monai-label-cve-2026-133968/
