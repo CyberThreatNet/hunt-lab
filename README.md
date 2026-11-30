@@ -84,17 +84,20 @@ hunt-lab/
 │           ├── cve-context.yaml  # KEV and EPSS for the hunt's CVEs (generated; CVE hunts only)
 │           ├── query.kql    # Defender XDR advanced hunting / Microsoft Sentinel (MIT)
 │           ├── query.spl    # Splunk (MIT)
-│           └── rule.yml     # Sigma rule (DRL 1.1)
+│           ├── rule.yml     # Sigma rule (DRL 1.1)
+│           └── queries/     # generated KQL, SPL, ES|QL and EQL for each rule (MIT; do not edit)
 ├── templates/
 │   └── hunt-template/       # copy this to start a new hunt
 ├── pipelines/
 │   └── ecs-process-creation.yml   # pySigma ECS field mapping for Elastic (process_creation and file_event)
 ├── scripts/
 │   ├── refresh_kev_epss.py  # refreshes and checks KEV and EPSS context
+│   ├── convert_queries.py   # writes queries/ and CONVERSIONS.md from the Sigma rules (CI checks it)
 │   └── tests/               # offline safety tests for the script (run by CI)
 ├── .github/                 # issue forms, PR template, validation workflow
 ├── LICENSE                  # MIT (queries, docs, tooling)
 ├── LICENSE-DRL              # Detection Rule License 1.1 (Sigma rules)
+├── CONVERSIONS.md           # generated: SIEM query coverage and skipped conversions
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
@@ -320,6 +323,33 @@ sigma convert -t lucene -p pipelines/ecs-process-creation.yml <rule.yml>
 The pipeline also limits `file_event` rules to file creation and change events (`event.category` file, `event.type` creation or change). It maps `User` to `user.name`, which holds the account name without the domain, so write `User` values without `DOMAIN\`.
 
 Always review the converted output. Regular-expression semantics differ between back ends, and each hunt README notes any known differences.
+
+## Ready-to-paste SIEM queries (generated)
+
+Every Sigma rule in `hunts/` is also converted into the main SIEM query languages, so you can paste a query without installing sigma-cli. The files sit in a `queries/` folder inside each hunt:
+
+```text
+hunts/<YYYY>/<YYYY-MM-DD>-<slug>/queries/<rule file name>.<platform>.<extension>
+```
+
+| Platform | File | Back end and pipeline | Field names and log sources assumed |
+| --- | --- | --- | --- |
+| Microsoft Defender XDR advanced hunting | `*.defender.kql` | `kusto -p microsoft_xdr` | Defender XDR tables such as `DeviceProcessEvents`, `DeviceFileEvents` and `DeviceNetworkEvents`, chosen from the rule's log source category. |
+| Microsoft Sentinel | `*.sentinel.kql` | `kusto -p sentinel_asim` | ASIM parsers such as `imProcessCreate`, `imFileEvent`, `imNetworkSession` and `imWebSession`. The ASIM parsers must be deployed in your workspace. |
+| Splunk | `*.splunk.spl` | `splunk -p splunk_windows` for Windows rules, `splunk --without-pipeline` for the rest | Windows rules add the Windows event log `source` condition where the rule names a service. All other rules keep the Sigma field names (for example `CommandLine`, `cs-uri-stem`, `dst_ip`), so rename fields or add a `FIELDALIAS` to match your sourcetypes, and add your own `index=` and `sourcetype=` in front. |
+| Elastic Security | `*.elastic.esql` | `esql -p pipelines/ecs-process-creation.yml` | ECS fields as written by Elastic Defend, Elastic Agent and Auditbeat. Only `process_creation` and `file_event` rules whose every field this pipeline maps. |
+| Elastic Security (Windows event logs) | `*.elastic.eql` | `eql -p ecs_windows` | ECS fields as written by Winlogbeat 7 or later, with unmapped Windows event fields under `winlog.event_data`. Used only for Windows rules that the repository pipeline does not cover. |
+
+Each file starts with a comment naming the Sigma rule, its ID and the exact conversion used. The lines are comments in each language (`//` in KQL, ES|QL and EQL, triple backticks in SPL), so you can paste the whole file.
+
+Things to know before you use them:
+
+- **They are generated, not tuned.** The hand written `query.kql` and `query.spl` in a hunt carry the tuning, `let` lists and look back windows described in its README. Start with those where they exist, and use the generated files for the platforms they do not cover.
+- **Time range is up to you.** None of the generated queries sets a time filter. Choose the range in the portal or add one yourself.
+- **Field mappings are the back end's.** pySigma maps Sigma field names to each platform. Check a rule's fields against your own data before you rely on a result, especially for Splunk without a pipeline and for products your SIEM parses with custom names.
+- **Regular expressions differ.** Sigma `|re` matches anywhere in a value, Elastic matches the whole value. Rules whose regular expressions Elastic cannot run are not converted for Elastic (checked by `scripts/check_elastic_regex.py`).
+- **Not every rule converts everywhere.** When a back end refuses a rule, or the result could not work on that platform, no query is written and nothing is written by hand instead. [CONVERSIONS.md](CONVERSIONS.md) lists coverage per platform and every rule and platform that was skipped, with the reason.
+- **Do not edit the generated files.** Change the Sigma rule, then run `python scripts/convert_queries.py` with the pinned versions above and commit the result. CI runs `python scripts/convert_queries.py --check` and fails if any generated query or `CONVERSIONS.md` is missing or out of date.
 
 ## Query template
 
