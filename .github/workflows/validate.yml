@@ -159,6 +159,12 @@ jobs:
           done
           exit "${fail}"
 
+      - name: Generated SIEM queries are up to date
+        # Offline: regenerates every hunts/**/queries/* file and CONVERSIONS.md from the Sigma rules with the
+        # pinned back ends above (scripts/convert_queries.py) and fails if anything on disk differs.
+        # To fix: run python scripts/convert_queries.py with the same versions and commit the result.
+        run: python scripts/convert_queries.py --check
+
       - name: Install yara-python
         run: |
           python -m pip install yara-python==4.5.1
