@@ -1,0 +1,98 @@
+title: Node.js Process Collecting or Shipping Dotenv Secret Files
+id: cdb04715-5324-44a0-8f32-c7293675767c
+status: experimental
+description: |
+    Hunting starting point for secret theft after React2Shell (CVE-2025-55182),
+    including the React2Keys campaign described by CloudSEK. Flags a Node.js
+    process starting a shell, transfer tool or scripting interpreter whose
+    command line refers to a .env or .env.* file. CloudSEK says the React2Keys
+    payload harvested environment variables and secret files, including .env
+    and non-standard .env.* files, from inside the live Node.js process.
+    Behaviour-based, not an exploit signature. Legitimate apps often read .env
+    in-process at start; this rule looks for a child process doing the work.
+    Needs tuning per estate. Overlaps with other Node.js post-exploitation.
+references:
+    - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+    - https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-01
+tags:
+    - attack.credential-access
+    - attack.t1552.001
+    - attack.execution
+    - attack.t1059
+    - attack.initial-access
+    - attack.t1190
+    - cve.2025-55182
+logsource:
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/node'
+            - '/nodejs'
+            - '\node.exe'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/zsh'
+            - '/busybox'
+            - '/curl'
+            - '/wget'
+            - '/scp'
+            - '/sftp'
+            - '/tar'
+            - '/cat'
+            - '/head'
+            - '/awk'
+            - '/perl'
+            - '/python'
+            - '/python3'
+            - '/nc'
+            - '/ncat'
+            - '/socat'
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\curl.exe'
+            - '\tar.exe'
+    selection_envfile:
+        # Avoid a bare ".env" match, which would also hit NODE_ENV.
+        CommandLine|contains:
+            - '/.env'
+            - '\.env'
+            - ' .env'
+            - '=.env'
+            - '".env'
+            - "'.env"
+            - '.env.'
+            - '.env '
+    filter_main_npm_title:
+        ParentCommandLine|startswith:
+            - 'npm '
+            - 'npx '
+    filter_main_package_managers:
+        ParentCommandLine|contains:
+            - '/bin/npm '
+            - '/bin/npx '
+            - 'npm-cli.js'
+            - 'npx-cli.js'
+            - '/pnpm.cjs'
+            - '\pnpm.cjs'
+            - '/bin/pnpm '
+            - '/.bin/pnpm '
+            - '/yarn.js'
+            - '\yarn.js'
+            - '/bin/yarn '
+            - '/.bin/yarn '
+            - 'corepack'
+            - 'node-gyp'
+    condition: selection_parent and selection_child and selection_envfile and not 1 of filter_main_*
+falsepositives:
+    - Install or build scripts that copy .env examples or load dotenv through a shell
+    - Deployment and backup jobs started by a Node.js process manager
+    - Developers running one-off shell commands from a Node.js tool
+level: medium

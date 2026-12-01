@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 55 of 103 | 48 |
-| Sentinel ASIM (KQL) | 54 of 103 | 49 |
-| Splunk (SPL) | 103 of 103 | 0 |
-| Elastic (ES&#124;QL or EQL) | 45 of 103 | 58 |
+| Defender XDR (KQL) | 56 of 105 | 49 |
+| Sentinel ASIM (KQL) | 55 of 105 | 50 |
+| Splunk (SPL) | 105 of 105 | 0 |
+| Elastic (ES&#124;QL or EQL) | 46 of 105 | 59 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 55 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 56 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 5 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 40 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 54 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 86 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 41 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 55 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 88 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 17 rules
 
 ## Conversions not produced
@@ -184,3 +184,6 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-vcenter-vami-ssh-enabled.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-vcenter-vami-ssh-enabled.yml` | category:webserver | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: cs-uri-stem. |
 | `hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-vcenter-vami-ssh-enabled.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (cs-method, cs-uri-stem: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Defender XDR (KQL) | `kusto -p microsoft_xdr`: Invalid SigmaDetectionItem field name encountered: FileContents. |
+| `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: FileContents. |
+| `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (CommandLine, FileContents: not mapped by pipelines/ecs-process-creation.yml for logsource category file_event) |
