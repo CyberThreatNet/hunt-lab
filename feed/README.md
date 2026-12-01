@@ -8,7 +8,7 @@ A machine-readable copy of the [Cyber-Threat.net Alert Tracker](https://cyber-th
 | `alert-tracker.csv` | CSV, UTF-8, one row per Alert | spreadsheets, SIEM lookup tables |
 | `alert-tracker.stix.json` | STIX 2.1 bundle | threat intelligence platforms (OpenCTI, MISP and others) |
 
-The files are rebuilt from live sources four times a day (05:20, 11:20, 17:20 and 23:20 UTC) and published on the `alert-tracker-data` branch of this repository. A new commit is only made when the data changes. The JSON schema is [`alert-tracker.schema.json`](alert-tracker.schema.json).
+The files are rebuilt from live sources up to four times a day (05:20, 11:20, 17:20 and 23:20 UTC) and published on the `alert-tracker-data` branch of this repository. A commit is made when the rows change, and also when only `last_checked` moves after a successful check with unchanged rows. CSV and STIX stay the same when the rows do not change. The JSON schema is [`alert-tracker.schema.json`](alert-tracker.schema.json).
 
 Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Cyber-Threat.net Alert Tracker" with a link to https://cyber-threat.net/alert-tracker/. See [LICENSE.md](LICENSE.md).
 
@@ -53,7 +53,7 @@ If we have no source for a value, the field is left blank: an empty string in CS
 
 In the CSV, lists are joined with `; `, `exploited` is `yes`, `no` or blank, `in_kev` is `yes` or `no`, `kev_cves` lists the KEV listed CVEs and `hunt_pack_urls` lists the pack links. The per CVE `kev` detail is only in the JSON and STIX files.
 
-The JSON file also carries `licence`, `attribution`, `generated_at` (UTC), `data_sha256` (a hash of the rows, which only changes when the data does), `row_count` and `sources`, including the KEV catalogue version used.
+The JSON file also carries `licence`, `attribution`, `generated_at` (UTC time the row data last changed), `last_checked` (UTC time of the last successful build from live sources, even if the rows did not change), `data_sha256` (a hash of the rows, which only changes when the data does), `row_count` and `sources`, including the KEV catalogue version used. Consumers that only care about the rows can ignore a commit that changes `last_checked` alone.
 
 ### The exploited rule
 

@@ -48,6 +48,7 @@ try:
     check(feed["row_count"] == 6, "6 published Alerts, draft skipped")
     check(feed["licence"] == "CC BY 4.0" and "Cyber-Threat.net" in feed["attribution"], "licence and attribution present")
     check(feed["generated_at"] == GEN, "generated_at as given")
+    check(feed["last_checked"] == GEN, "last_checked matches generated_at on a fresh build")
 
     geo = row(feed, "geoserver-flaws-under-active-attack")
     check(geo["in_kev"] and geo["kev_date_added"] == "2026-11-27" and geo["kev_due_date"] == "2026-11-30",
@@ -99,11 +100,18 @@ try:
                for n in ("alert-tracker.json", "alert-tracker.csv", "alert-tracker.stix.json"))
     check(same, "deterministic output")
 
-    # Unchanged data keeps the previous files (no churn on the data branch).
+    # Unchanged rows keep generated_at and the CSV/STIX files; last_checked advances.
     out3 = tmp / "c"
+    later = "2026-12-01T05:00:00Z"
     atf.main(["--fixtures", str(FIX), "--out", str(out3), "--repo", str(ROOT),
-              "--generated-at", "2026-12-01T05:00:00Z", "--previous", str(out)])
-    check(json.loads((out3 / "alert-tracker.json").read_text())["generated_at"] == GEN, "--previous keeps unchanged feed")
+              "--generated-at", later, "--previous", str(out)])
+    prev = json.loads((out3 / "alert-tracker.json").read_text())
+    check(prev["generated_at"] == GEN, "--previous keeps generated_at when rows are unchanged")
+    check(prev["last_checked"] == later, "--previous advances last_checked when rows are unchanged")
+    check((out3 / "alert-tracker.csv").read_bytes() == (out / "alert-tracker.csv").read_bytes(),
+          "--previous leaves CSV unchanged when rows are unchanged")
+    check((out3 / "alert-tracker.stix.json").read_bytes() == (out / "alert-tracker.stix.json").read_bytes(),
+          "--previous leaves STIX unchanged when rows are unchanged")
 
     # Exploited-status text rule.
     cases = {
