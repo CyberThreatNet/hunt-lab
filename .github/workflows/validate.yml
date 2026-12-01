@@ -83,6 +83,11 @@ jobs:
           python -m pip install jsonschema==4.23.0 stix2==3.0.1
           python scripts/tests/test_alert_tracker_feed.py
 
+      - name: ATT&CK coverage is current
+        # Offline: rebuilds attack/coverage.json and attack/README.md from the Sigma rule tags and fails
+        # if they are stale or a tag is not a current ATT&CK technique in attack/attack-techniques.json.
+        run: python scripts/tests/test_attack_coverage.py
+
       - name: sigma check (fail on errors and issues)
         id: sigma_check
         # Hunt rule files are named rule.yml or rule-<topic>.yml inside each dated hunt folder, not by
