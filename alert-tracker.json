@@ -1,0 +1,5406 @@
+{
+  "feed": "Cyber-Threat.net Alert Tracker",
+  "schema_version": "1.0",
+  "schema": "https://github.com/CyberThreatNet/hunt-lab/blob/main/feed/alert-tracker.schema.json",
+  "documentation": "https://github.com/CyberThreatNet/hunt-lab/blob/main/feed/README.md",
+  "publisher": "Cyber-Threat.net",
+  "homepage": "https://cyber-threat.net/alert-tracker/",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
+  "generated_at": "2026-12-01T00:00:50Z",
+  "data_sha256": "48580e701d923121fe69f8fce2cb0f4b36a098a8d8f3bd63fcec34efca34153e",
+  "sources": {
+    "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
+    "tracker_page": "https://cyber-threat.net/alert-tracker/",
+    "cisa_kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "cisa_kev_catalogue_version": "2026.11.30",
+    "cisa_kev_date_released": "2026-11-30T19:44:39.2733Z",
+    "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
+  },
+  "row_count": 100,
+  "rows": [
+    {
+      "id": "ctnet-alert-2400",
+      "alert_post_id": 2400,
+      "title": "Critical SQL injection flaw in India’s DIGIT e-government platform",
+      "alert_url": "https://cyber-threat.net/digit-core-sql-injection-cve-2026-136706/",
+      "published_date": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T17:30:50.000Z",
+      "cve_ids": [
+        "CVE-2026-136706"
+      ],
+      "vendor_product": "eGov Foundation DIGIT Core v2.9 (egov-user 1.2.9, egov-accesscontrol 2.9.3 vulnerable; egov-user 1.3.0, egov-accesscontrol 2.9.4 fixed; DIGIT Core tag v2.9.3)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 4.0 9.3, CVE record); CERT-In rating HIGH",
+      "status": "Patch available (DIGIT Core v2.9.3). No exploitation reported. Not in CISA KEV as of 30 November 2026.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-136706",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2397",
+      "alert_post_id": 2397,
+      "title": "Two new GeoServer flaws are under active attack",
+      "alert_url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
+      "published_date": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T17:30:40.000Z",
+      "cve_ids": [
+        "CVE-2026-120705",
+        "CVE-2026-129243",
+        "CVE-2026-129244",
+        "CVE-2026-129245",
+        "CVE-2026-129242",
+        "CVE-2026-120704"
+      ],
+      "vendor_product": "GeoServer 2.27.6 and earlier, 2.28.0 to 2.28.5, 3.0.0 to 3.0.1",
+      "kev_vendor": [
+        "OSGeo"
+      ],
+      "kev_product": [
+        "GeoServer"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 3.1 8.6 for CVE-2026-120705; CVSS 4.0 8.8 for CVE-2026-129243). Chain includes CVE-2026-129245, Critical (CVSS 4.0 9.2)",
+      "status": "Patch available (3.0.2, 2.28.6, 2.27.7; GeoServer advisories 23 November 2026). Exploited in the wild (WatchTowr honeypot probes, 25 November 2026; Canadian Cyber Centre AV26-1207). In KEV Yes, added 27 November 2026, catalogue 2026.11.27, due 30 November 2026.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-120705",
+          "in_kev": true,
+          "date_added": "2026-11-27",
+          "due_date": "2026-11-30",
+          "ransomware_use": "Unknown",
+          "vendor": "OSGeo",
+          "product": "GeoServer"
+        },
+        {
+          "cve": "CVE-2026-129243",
+          "in_kev": true,
+          "date_added": "2026-11-27",
+          "due_date": "2026-11-30",
+          "ransomware_use": "Unknown",
+          "vendor": "OSGeo",
+          "product": "GeoServer"
+        },
+        {
+          "cve": "CVE-2026-129244",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-129245",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-129242",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-120704",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "2026-11-27",
+      "kev_due_date": "2026-11-30",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2303",
+      "alert_post_id": 2303,
+      "title": "Mitel MiCollab flaws exploited in suspected AI-assisted attacks",
+      "alert_url": "https://cyber-threat.net/mitel-micollab-zero-days-exploited/",
+      "published_date": "2026-11-26",
+      "last_updated": "2026-11-26",
+      "post_modified": "2026-11-30T17:39:26.000Z",
+      "cve_ids": [
+        "CVE-2026-133275",
+        "CVE-2026-133303",
+        "CVE-2026-133311",
+        "CVE-2026-133323",
+        "CVE-2026-133324"
+      ],
+      "vendor_product": "Mitel MiCollab 10.3 (10.3.0.18) and earlier, AWV component",
+      "kev_vendor": [
+        "Mitel"
+      ],
+      "kev_product": [
+        "MiCollab"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (Mitel CVSS 3.1 10.0 for CVE-2026-133323, 9.0 for CVE-2026-133303)",
+      "status": "Patch available (10.3.0.18 plus KB000129195 patch, or later release; MISA-2026-0012 rev 2.0, 24 November 2026), exploited as zero-days (Accenture, via SecurityWeek); In KEV Yes, added 25 November 2026, catalogue 2026.11.25, due 28 November 2026 (CVE-2026-133311: 9 December 2026)",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-133275",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Mitel",
+          "product": "MiCollab"
+        },
+        {
+          "cve": "CVE-2026-133303",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Mitel",
+          "product": "MiCollab"
+        },
+        {
+          "cve": "CVE-2026-133311",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-12-09",
+          "ransomware_use": "Unknown",
+          "vendor": "Mitel",
+          "product": "MiCollab"
+        },
+        {
+          "cve": "CVE-2026-133323",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Mitel",
+          "product": "MiCollab"
+        },
+        {
+          "cve": "CVE-2026-133324",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Mitel",
+          "product": "MiCollab"
+        }
+      ],
+      "kev_date_added": "2026-11-25",
+      "kev_due_date": "2026-11-28",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2297",
+      "alert_post_id": 2297,
+      "title": "Juniper Session Smart Conductor flaw CVE-2026-103406 exploited for root access",
+      "alert_url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
+      "published_date": "2026-11-26",
+      "last_updated": "2026-11-26",
+      "post_modified": "2026-11-30T17:39:07.000Z",
+      "cve_ids": [
+        "CVE-2026-103406"
+      ],
+      "vendor_product": "Juniper Networks (HPE), Session Smart Conductor (KEV entry also names Session Smart Router)",
+      "kev_vendor": [
+        "Hewlett Packard Enterprise (HPE)"
+      ],
+      "kev_product": [
+        "Juniper Session Smart Conductor and Session Smart Router"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8)",
+      "status": "Patch available (7.0.5, 7.1.7, 7.2.3; JSA112183, 28 October 2026), exploited in the wild (Juniper SIRT report, advisory updated 24 Nov 2026 per SecurityWeek), in CISA KEV since 25 November 2026 (due 28 November 2026), ransomware use Unknown",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-103406",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Hewlett Packard Enterprise (HPE)",
+          "product": "Juniper Session Smart Conductor and Session Smart Router"
+        }
+      ],
+      "kev_date_added": "2026-11-25",
+      "kev_due_date": "2026-11-28",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2276",
+      "alert_post_id": 2276,
+      "title": "MONAI Label 0.8.6 fixes exploited path traversal flaw",
+      "alert_url": "https://cyber-threat.net/monai-label-cve-2026-133968/",
+      "published_date": "2026-11-25",
+      "last_updated": "2026-11-25",
+      "post_modified": "2026-11-30T17:42:44.000Z",
+      "cve_ids": [
+        "CVE-2026-133968"
+      ],
+      "vendor_product": "Project MONAI, MONAI Label",
+      "kev_vendor": [
+        "Project MONAI"
+      ],
+      "kev_product": [
+        "MONAI Label"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical 9.8",
+      "status": "Patch available (0.8.6, 22 November 2026), in CISA KEV since 23 November 2026 (due 26 November 2026), actively exploited, Amazon attribution moderate confidence",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-133968",
+          "in_kev": true,
+          "date_added": "2026-11-23",
+          "due_date": "2026-11-26",
+          "ransomware_use": "Unknown",
+          "vendor": "Project MONAI",
+          "product": "MONAI Label"
+        }
+      ],
+      "kev_date_added": "2026-11-23",
+      "kev_due_date": "2026-11-26",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-22-monai-label-cve-2026-133968-exposure",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2272",
+      "alert_post_id": 2272,
+      "title": "Synology DSM CVE-2026-120382: Critical OAuth API flaw lets attackers read and write files",
+      "alert_url": "https://cyber-threat.net/synology-dsm-cve-2026-120382-oauth-api/",
+      "published_date": "2026-11-25",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T17:44:20.000Z",
+      "cve_ids": [
+        "CVE-2026-120382"
+      ],
+      "vendor_product": "Synology DiskStation Manager (DSM) 7.4 before 7.4.1-90080-2, 7.3 before 7.3.2-86009-6, 7.2.2 before 7.2.2-72806-11, 7.2.1 before 7.2.1-69057-14, 7.1 before 7.1.1-42962-10. BeeStation OS 1.5 affected, fix ongoing. APM 2.0, APM 1.2, DSM Enterprise 1.0, SRM 1.3 and SRM 1.2 not affected. Before DSM 7.1: Synology does not say whether those versions are affected.",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Synology as CNA)",
+      "status": "Patch available for DSM 7.4, 7.3, 7.2.2, 7.2.1 and 7.1 (fixed builds in Synology-SA-26:21 revision 3, 24 November 2026). Synology recommends moving 7.2.x to 7.3.2-86009-6 or above. BeeStation OS 1.5: fixed in 1.5.6-68000 (26 November 2026). Advisory status Resolved (revision 4). Not reported as exploited in the wild as of 25 November 2026. Not in CISA KEV (catalogue version 2026.11.25, checked 25 November 2026). CISA SSVC on NVD: exploitation none, automatable yes, technical impact total. No public proof of concept found. NVD status Awaiting Analysis.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-120382",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2269",
+      "alert_post_id": 2269,
+      "title": "Drupal core CVE-2026-132165 exploited: installer flaw lets attackers take over sites",
+      "alert_url": "https://cyber-threat.net/drupal-core-cve-2026-132165-installer-exploited/",
+      "published_date": "2026-11-25",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T17:41:23.000Z",
+      "cve_ids": [
+        "CVE-2026-132165",
+        "CVE-2026-136716"
+      ],
+      "vendor_product": "Drupal, Drupal core",
+      "kev_vendor": [
+        "Drupal"
+      ],
+      "kev_product": [
+        "Core"
+      ],
+      "severity": "High",
+      "severity_note": "High (Drupal Highly critical 20/25)",
+      "status": "Patch available (10.6.23, 11.3.23, 11.4.14, then run update.php; SA-CORE-2026-019, follow-up to SA-CORE-2026-017), exploited in the wild (Drupal), in CISA KEV: CVE-2026-132165 since 24 November 2026 (due 27 November 2026), CVE-2026-136716 since 27 November 2026 (due 30 November 2026), ransomware use Unknown",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-132165",
+          "in_kev": true,
+          "date_added": "2026-11-24",
+          "due_date": "2026-11-27",
+          "ransomware_use": "Unknown",
+          "vendor": "Drupal",
+          "product": "Core"
+        },
+        {
+          "cve": "CVE-2026-136716",
+          "in_kev": true,
+          "date_added": "2026-11-27",
+          "due_date": "2026-11-30",
+          "ransomware_use": "Unknown",
+          "vendor": "Drupal",
+          "product": "Core"
+        }
+      ],
+      "kev_date_added": "2026-11-24",
+      "kev_due_date": "2026-11-27",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2253",
+      "alert_post_id": 2253,
+      "title": "Azure API Management flaw exploited to steal secrets",
+      "alert_url": "https://cyber-threat.net/azure-api-management-classic-secrets-exploited/",
+      "published_date": "2026-11-24",
+      "last_updated": "",
+      "post_modified": "2026-11-30T17:47:12.000Z",
+      "cve_ids": [],
+      "vendor_product": "",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2250",
+      "alert_post_id": 2250,
+      "title": "NGINX HTTP/2 memory flaws force emergency patch",
+      "alert_url": "https://cyber-threat.net/nginx-http2-cve-2026-123007-123633/",
+      "published_date": "2026-11-24",
+      "last_updated": "2026-11-23",
+      "post_modified": "2026-11-30T17:47:25.000Z",
+      "cve_ids": [
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-125283",
+        "CVE-2026-121810",
+        "CVE-2026-123634",
+        "CVE-2026-113425",
+        "CVE-2026-120967",
+        "CVE-2026-120993",
+        "CVE-2026-123640",
+        "CVE-2026-118899"
+      ],
+      "vendor_product": "NGINX Open Source 1.9.5-1.31.8 (CVE-2026-123007) and 1.19.7-1.31.8 (CVE-2026-123633), fixed in 1.31.9 mainline and 1.30.7 stable; NGINX Plus 37.1.0-37.2.0.1 fixed in 37.3.0.1, 37.0.0-37.0.7.1 fixed in 37.0.8.1; R34-R36 no fix listed (Rapid7)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical / High (F5 CVSS 4.0 9.2 and CVSS 3.1 8.1). nginx.org rates CVE-2026-123007 major and CVE-2026-123633 medium.",
+      "status": "Patch available. Not in CISA KEV. No confirmed in-the-wild exploitation as of 23 November 2026. Public proof of concept for CVE-2026-123007 (Rapid7).",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-123007",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-123633",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125283",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-121810",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-123634",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-113425",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-120967",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-120993",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-123640",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-118899",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-19-nginx-http2-cve-2026-123007-123633",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-19-nginx-http2-cve-2026-123007-123633",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2233",
+      "alert_post_id": 2233,
+      "title": "REDCap CVE-2026-90817 exploited: unauthenticated code execution via public surveys",
+      "alert_url": "https://cyber-threat.net/redcap-cve-2026-90817-exploited/",
+      "published_date": "2026-11-22",
+      "last_updated": "2026-11-22",
+      "post_modified": "2026-11-30T16:45:06.000Z",
+      "cve_ids": [
+        "CVE-2026-90817"
+      ],
+      "vendor_product": "Vanderbilt REDCap 13.3.0 and higher; unaffected builds include 16.0.49, 17.3.10 and 17.4.4",
+      "kev_vendor": [
+        "Vanderbilt University"
+      ],
+      "kev_product": [
+        "Research Electronic Data Capture (REDCap)"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Securifera)",
+      "status": "CISA KEV, added 18 November 2026, due 21 November 2026 (now past). Forensic triage Yes. Ransomware use Unknown. NVD Analyzed. FIRST EPSS 0.34335 (98.4th percentile) on 22 November 2026.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-90817",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Unknown",
+          "vendor": "Vanderbilt University",
+          "product": "Research Electronic Data Capture (REDCap)"
+        }
+      ],
+      "kev_date_added": "2026-11-18",
+      "kev_due_date": "2026-11-21",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2231",
+      "alert_post_id": 2231,
+      "title": "Cisco Expressway flaw exploited soon after public exploit",
+      "alert_url": "https://cyber-threat.net/cisco-expressway-cve-2026-76466-exploited/",
+      "published_date": "2026-11-22",
+      "last_updated": "2026-11-23",
+      "post_modified": "2026-11-30T17:54:43.000Z",
+      "cve_ids": [
+        "CVE-2026-76466"
+      ],
+      "vendor_product": "Cisco Expressway, clustered nodes, fixed in X15.5.20",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "Expressway Series"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Cisco)",
+      "status": "Exploited in the wild according to F6 (18 November 2026). CISA KEV, added 20 November 2026, due 23 November 2026. Forensic triage Yes. Ransomware use Unknown. NVD Analyzed. CISA SSVC lists exploitation as active. Cisco advisory updated to version 1.1 on 23 November 2026; Cisco says it has no direct evidence of active exploitation.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-76466",
+          "in_kev": true,
+          "date_added": "2026-11-20",
+          "due_date": "2026-11-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "Expressway Series"
+        }
+      ],
+      "kev_date_added": "2026-11-20",
+      "kev_due_date": "2026-11-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2229",
+      "alert_post_id": 2229,
+      "title": "CISA adds SAP Portal flaw to KEV",
+      "alert_url": "https://cyber-threat.net/sap-netweaver-portal-cve-2025-42884-kev/",
+      "published_date": "2026-11-22",
+      "last_updated": "2026-11-22",
+      "post_modified": "2026-11-30T16:44:41.000Z",
+      "cve_ids": [
+        "CVE-2025-42884"
+      ],
+      "vendor_product": "SAP NetWeaver Enterprise Portal, EP-BASIS 7.50 and EP-RUNTIME 7.50; SAP notes 3660969 and 3660659",
+      "kev_vendor": [
+        "SAP"
+      ],
+      "kev_product": [
+        "NetWeaver"
+      ],
+      "severity": "Medium",
+      "severity_note": "Medium (CVSS 3.1 6.5, SAP). Onapsis assessed CVSS 3.0 10.0 Critical.",
+      "status": "CISA KEV, added 20 November 2026, due 23 November 2026. Ransomware use Unknown. Forensic triage No. NVD Analyzed.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2025-42884",
+          "in_kev": true,
+          "date_added": "2026-11-20",
+          "due_date": "2026-11-23",
+          "ransomware_use": "Unknown",
+          "vendor": "SAP",
+          "product": "NetWeaver"
+        }
+      ],
+      "kev_date_added": "2026-11-20",
+      "kev_due_date": "2026-11-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2169",
+      "alert_post_id": 2169,
+      "title": "VMware vCenter zero-day exploited by suspected China-nexus hackers",
+      "alert_url": "https://cyber-threat.net/vmware-vcenter-cve-2026-123890-armory-castle/",
+      "published_date": "2026-11-20",
+      "last_updated": "2026-11-22",
+      "post_modified": "2026-11-30T17:53:53.000Z",
+      "cve_ids": [
+        "CVE-2026-123890"
+      ],
+      "vendor_product": "VMware vCenter 8.0 fixed in 8.0 U3m; 7.0 no public fix (extended support customers contact Broadcom); VCF/VVF vCenter 9.1.x.x fixed in 9.1.1.0200, 9.0.x.x fixed in 9.0.2.0200; VCF 5.x fixed in 5.2.5",
+      "kev_vendor": [
+        "Broadcom"
+      ],
+      "kev_product": [
+        "VMware vCenter"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Broadcom)",
+      "status": "Patch available (except vCenter 7.0). Exploited as a zero-day since early September 2026 by ARMORY CASTLE (GTIG and Mandiant). Broadcom has not confirmed exploitation. CISA added it to KEV on 20 November 2026, due 23 November 2026. Forensic triage Yes. NVD Analyzed. CISA SSVC lists exploitation as active.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-123890",
+          "in_kev": true,
+          "date_added": "2026-11-20",
+          "due_date": "2026-11-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Broadcom",
+          "product": "VMware vCenter"
+        }
+      ],
+      "kev_date_added": "2026-11-20",
+      "kev_due_date": "2026-11-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2156",
+      "alert_post_id": 2156,
+      "title": "Apache Axis 1.x CVE-2026-90436 exploited: no fix for EOL SOAP engine",
+      "alert_url": "https://cyber-threat.net/apache-axis-cve-2026-90436-exploited/",
+      "published_date": "2026-11-20",
+      "last_updated": "2026-11-19",
+      "post_modified": "2026-11-30T00:03:58.000Z",
+      "cve_ids": [
+        "CVE-2026-90436"
+      ],
+      "vendor_product": "Apache Axis 1.x (EOL) through 1.4",
+      "kev_vendor": [
+        "Apache"
+      ],
+      "kev_product": [
+        "Axis"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CISA ADP CVSS 3.1 9.8)",
+      "status": "Exploited in the wild (CISA KEV, added 18 November 2026). No fixed release (end of life; upstream patch commit only).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-90436",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Unknown",
+          "vendor": "Apache",
+          "product": "Axis"
+        }
+      ],
+      "kev_date_added": "2026-11-18",
+      "kev_due_date": "2026-11-21",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2154",
+      "alert_post_id": 2154,
+      "title": "Oracle November 2026 CSPU: six CVSS 10.0 flaws in Access Manager, WebLogic and BI EE",
+      "alert_url": "https://cyber-threat.net/oracle-cspu-november-2026-access-manager-weblogic/",
+      "published_date": "2026-11-19",
+      "last_updated": "2026-11-19",
+      "post_modified": "2026-11-30T00:04:09.000Z",
+      "cve_ids": [
+        "CVE-2026-91500",
+        "CVE-2026-91510",
+        "CVE-2026-114835",
+        "CVE-2026-91569",
+        "CVE-2026-114824",
+        "CVE-2026-114784",
+        "CVE-2026-91570",
+        "CVE-2026-91469"
+      ],
+      "vendor_product": "Oracle Access Manager 12.2.1.4.0, 14.1.2.1.0; WebLogic Server 12.2.1.4.0, 14.1.1.0.0, 14.1.2.0.0, 15.1.1.0.0; Platform Security for Java 12.2.1.4.0, 14.1.2.0.0; BI EE 8.2.0.0.0, 26.01.0.0.0; also EBS, PeopleSoft, Database, Hyperion (November 2026 CSPU)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Oracle CVSS 3.1 10.0, six unauthenticated network flaws)",
+      "status": "Patch available. Not known to be exploited. None of the November 2026 CSPU CVEs was in CISA KEV catalogue 2026.11.18 on 19 November 2026.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-91500",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-91510",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-114835",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-91569",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-114824",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-114784",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-91570",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-91469",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2150",
+      "alert_post_id": 2150,
+      "title": "CISA adds four actively exploited flaws to KEV catalogue",
+      "alert_url": "https://cyber-threat.net/cisa-kev-litellm-cve-2026-40217/",
+      "published_date": "2026-11-19",
+      "last_updated": "2026-11-19",
+      "post_modified": "2026-11-30T08:55:01.000Z",
+      "cve_ids": [
+        "CVE-2026-40217",
+        "CVE-2024-10441",
+        "CVE-2026-90817",
+        "CVE-2026-90436"
+      ],
+      "vendor_product": "BerriAI LiteLLM (1.81.8 to before 1.83.10; upgrade to 1.83.11 or later, 1.83.10-stable also marked fixed); Synology DSM / BeeStation OS (SA-24:20 fixed builds); Vanderbilt University REDCap (13.3.0 and higher; latest vendor release); Apache Axis 1.x through 1.4 (EOL)",
+      "kev_vendor": [
+        "Apache",
+        "BerriAI",
+        "Synology",
+        "Vanderbilt University"
+      ],
+      "kev_product": [
+        "Axis",
+        "DiskStation Manager (DSM)",
+        "LiteLLM",
+        "Research Electronic Data Capture (REDCap)"
+      ],
+      "severity": "High",
+      "severity_note": "High to Critical (LiteLLM NVD CVSS 3.1 8.8; Synology, REDCap and Axis 9.8)",
+      "status": "Added to CISA KEV on 18 November 2026. Actively exploited. Patch available for LiteLLM and Synology. REDCap: latest vendor release. Axis 1.x: no official 1.x release, migrate or apply the published commit.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-40217",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-12-02",
+          "ransomware_use": "Unknown",
+          "vendor": "BerriAI",
+          "product": "LiteLLM"
+        },
+        {
+          "cve": "CVE-2024-10441",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Known",
+          "vendor": "Synology",
+          "product": "DiskStation Manager (DSM)"
+        },
+        {
+          "cve": "CVE-2026-90817",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Unknown",
+          "vendor": "Vanderbilt University",
+          "product": "Research Electronic Data Capture (REDCap)"
+        },
+        {
+          "cve": "CVE-2026-90436",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Unknown",
+          "vendor": "Apache",
+          "product": "Axis"
+        }
+      ],
+      "kev_date_added": "2026-11-18",
+      "kev_due_date": "2026-11-21",
+      "kev_ransomware_use": "Known",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-03-synology-c3rb3r-dsm",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-03-synology-c3rb3r-dsm",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2141",
+      "alert_post_id": 2141,
+      "title": "Apache Roller CVE-2026-129448 exploited: upgrade to 6.1.7 now",
+      "alert_url": "https://cyber-threat.net/apache-roller-cve-2026-129448-xml-rpc-rce-exploited/",
+      "published_date": "2026-11-19",
+      "last_updated": "2026-11-23",
+      "post_modified": "2026-11-30T08:53:57.000Z",
+      "cve_ids": [
+        "CVE-2026-129448"
+      ],
+      "vendor_product": "Apache Roller",
+      "kev_vendor": [
+        "Apache"
+      ],
+      "kev_product": [
+        "Roller"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8)",
+      "status": "Actively exploited per Apache. CISA KEV, added 20 November 2026, due 23 November 2026. Ransomware use Unknown. Fixed in Roller 6.1.6; upgrade to 6.1.7.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-129448",
+          "in_kev": true,
+          "date_added": "2026-11-20",
+          "due_date": "2026-11-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Apache",
+          "product": "Roller"
+        }
+      ],
+      "kev_date_added": "2026-11-20",
+      "kev_due_date": "2026-11-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2135",
+      "alert_post_id": 2135,
+      "title": "Java4Shell (CVE-2026-114938): Critical JVM Overflow Requires Immediate Patching",
+      "alert_url": "https://cyber-threat.net/java4shell-cve-2026-114938/",
+      "published_date": "2026-11-18",
+      "last_updated": "2026-11-18",
+      "post_modified": "2026-11-30T17:52:47.000Z",
+      "cve_ids": [
+        "CVE-2026-114938"
+      ],
+      "vendor_product": "OpenJDK and downstream Java builds (Oracle, Amazon Corretto, Azul Zulu, Red Hat)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Oracle CVSS 3.1 8.1; Calif CVSS 4.0 9.2; Red Hat preliminary 9.8; Amazon 8.8)",
+      "status": "Not in CISA KEV. No confirmed in-the-wild exploitation. Fixes from Oracle, Corretto and Azul; Red Hat has no errata yet (RHSB-2026-018).",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-114938",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-18-java4shell-cve-2026-114938-avx512-base64",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-18-java4shell-cve-2026-114938-avx512-base64",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2133",
+      "alert_post_id": 2133,
+      "title": "Dokploy fixes 74 flaws: update self-hosted panels now",
+      "alert_url": "https://cyber-threat.net/dokploy-0-31-1-74-security-flaws-update/",
+      "published_date": "2026-11-18",
+      "last_updated": "2026-11-18",
+      "post_modified": "2026-11-30T00:05:01.000Z",
+      "cve_ids": [
+        "CVE-2026-129433"
+      ],
+      "vendor_product": "Dokploy self-hosted panels before 0.31.1 (latest seen 0.31.4 when checked)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (VulnCheck CVSS 9.9 / 9.4 for CVE-2026-129433). 30 of 74 advisories rated critical.",
+      "status": "No attacks reported. Not in CISA KEV (2026.11.17). Public proof of concept. Fix in 0.31.1.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-129433",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-18-dokploy-0-31-1-member-to-root",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-18-dokploy-0-31-1-member-to-root",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2131",
+      "alert_post_id": 2131,
+      "title": "Puppet Server CVE-2026-115731 now in CISA KEV: patch and check autosigning",
+      "alert_url": "https://cyber-threat.net/puppet-server-cve-2026-115731-kev/",
+      "published_date": "2026-11-18",
+      "last_updated": "2026-11-18",
+      "post_modified": "2026-11-30T00:05:09.000Z",
+      "cve_ids": [
+        "CVE-2026-115731"
+      ],
+      "vendor_product": "Puppet Server (Puppet Enterprise, Puppet Core and OpenVox Server)",
+      "kev_vendor": [
+        "Perforce"
+      ],
+      "kev_product": [
+        "Puppet Enterprise"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 4.0 9.4 Puppet; CVSS 3.1 9.9 NVD)",
+      "status": "Known exploited (CISA KEV 17 November 2026, due 1 December 2026). Fix available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-115731",
+          "in_kev": true,
+          "date_added": "2026-11-17",
+          "due_date": "2026-12-01",
+          "ransomware_use": "Unknown",
+          "vendor": "Perforce",
+          "product": "Puppet Enterprise"
+        }
+      ],
+      "kev_date_added": "2026-11-17",
+      "kev_due_date": "2026-12-01",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-18-puppet-server-cve-2026-115731-report-rce",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-18-puppet-server-cve-2026-115731-report-rce",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2113",
+      "alert_post_id": 2113,
+      "title": "NoisyTCP CVE-2026-99288: patch Linux hosts against remote crash",
+      "alert_url": "https://cyber-threat.net/noisytcp-cve-2026-99288-linux-tcp-crash/",
+      "published_date": "2026-11-17",
+      "last_updated": "2026-11-17",
+      "post_modified": "2026-11-30T00:06:09.000Z",
+      "cve_ids": [
+        "CVE-2026-99288"
+      ],
+      "vendor_product": "Linux kernel (NoisyTCP). Debian has fixes; Ubuntu and RHEL had not shipped fixes when checked; SUSE mixed, no announcement.",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Important (Red Hat CVSS 3.1 7.5 draft; SUSE CVSS v3 8.1). Ubuntu Medium.",
+      "status": "No exploitation reported. Not in CISA KEV (2026.11.13). Debian fixed; Ubuntu and RHEL unfixed when checked; SUSE mixed, no security announcement.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-99288",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-17-noisytcp-cve-2026-99288",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-17-noisytcp-cve-2026-99288",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2111",
+      "alert_post_id": 2111,
+      "title": "Optimizely supply-chain attack: check your scripts and your visitors",
+      "alert_url": "https://cyber-threat.net/optimizely-supply-chain-attack-check-scripts/",
+      "published_date": "2026-11-17",
+      "last_updated": "2026-11-26",
+      "post_modified": "2026-11-30T17:52:56.000Z",
+      "cve_ids": [
+        "CVE-2026-132224"
+      ],
+      "vendor_product": "Optimizely Web (Experimentation) Project JavaScript and cdn.optimizely.com snippets",
+      "kev_vendor": [
+        "Optimizely"
+      ],
+      "kev_product": [
+        "Web Experimentation"
+      ],
+      "severity": "Unrated",
+      "severity_note": "Not scored (no CVE or vendor CVSS)",
+      "status": "Confirmed exploitation on 16 November 2026 (Report URI: 178 organisations). Optimizely says it fixed the flaw. Check scripts and credentials. In KEV Yes, added 24 November 2026, catalogue 2026.11.25, due 27 November 2026, ransomware use Unknown. SaaS, vendor-side mitigation per KEV notes.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-132224",
+          "in_kev": true,
+          "date_added": "2026-11-24",
+          "due_date": "2026-11-27",
+          "ransomware_use": "Unknown",
+          "vendor": "Optimizely",
+          "product": "Web Experimentation"
+        }
+      ],
+      "kev_date_added": "2026-11-24",
+      "kev_due_date": "2026-11-27",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-17-optimizely-web-script-injection",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-17-optimizely-web-script-injection",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2107",
+      "alert_post_id": 2107,
+      "title": "WFX Phantom: stolen GitHub accounts run a CI secret stealer, wipe runs",
+      "alert_url": "https://cyber-threat.net/wfx-phantom-github-actions-secret-stealer/",
+      "published_date": "2026-11-17",
+      "last_updated": "2026-11-17",
+      "post_modified": "2026-11-30T00:06:26.000Z",
+      "cve_ids": [],
+      "vendor_product": "GitHub Actions repositories reachable by stolen developer or bot tokens (wfx-loot / WFX Phantom campaign)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Not scored (no CVE or vendor CVSS)",
+      "status": "Active campaign first reported 12 November 2026 (Aikido, StepSecurity, SafeDep). No CVE. Hunt and rotate.",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-12-wfx-phantom-github-actions-stealer",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2096",
+      "alert_post_id": 2096,
+      "title": "Openwave Webtop Media Transcoder CVE-2026-111793 now in CISA KEV",
+      "alert_url": "https://cyber-threat.net/openwave-webtop-media-transcoder-cve-2026-111793-kev/",
+      "published_date": "2026-11-16",
+      "last_updated": "2026-11-16",
+      "post_modified": "2026-11-30T00:06:36.000Z",
+      "cve_ids": [
+        "CVE-2026-111793"
+      ],
+      "vendor_product": "Openwave Webtop Media Transcoder before 1.1.22.0",
+      "kev_vendor": [
+        "Openwave Messaging Limited"
+      ],
+      "kev_product": [
+        "Webtop Media Transcoder"
+      ],
+      "severity": "Medium",
+      "severity_note": "Medium (CVSS 3.1 4.3, vendor score; JVN header says Critical)",
+      "status": "Actively exploited (CISA KEV 10 November 2026; developer has observed attacks, per JVN). Fix available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-111793",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-24",
+          "ransomware_use": "Unknown",
+          "vendor": "Openwave Messaging Limited",
+          "product": "Webtop Media Transcoder"
+        }
+      ],
+      "kev_date_added": "2026-11-10",
+      "kev_due_date": "2026-11-24",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-11-openwave-webtop-cve-2026-111793-transcoder",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-11-openwave-webtop-cve-2026-111793-transcoder",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2095",
+      "alert_post_id": 2095,
+      "title": "Cisco BroadWorks CVE-2026-20320: XXE flaw now in CISA KEV",
+      "alert_url": "https://cyber-threat.net/cisco-broadworks-cve-2026-20320-kev-xxe/",
+      "published_date": "2026-11-16",
+      "last_updated": "2026-11-16",
+      "post_modified": "2026-11-30T00:06:45.000Z",
+      "cve_ids": [
+        "CVE-2026-20320"
+      ],
+      "vendor_product": "Cisco BroadWorks Application Delivery Platform, Application Server, Profile Server and Xtended Services Platform before RI.2026.07",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "BroadWorks"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 3.1 7.5)",
+      "status": "Known exploited (CISA KEV 10 November 2026). Cisco has no direct evidence of active exploitation. Fix available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-20320",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-24",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "BroadWorks"
+        }
+      ],
+      "kev_date_added": "2026-11-10",
+      "kev_due_date": "2026-11-24",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-11-cisco-broadworks-cve-2026-20320-ocip-xxe",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-11-cisco-broadworks-cve-2026-20320-ocip-xxe",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2080",
+      "alert_post_id": 2080,
+      "title": "Fake Microsoft 365 outage notices cite real incident EX1550543",
+      "alert_url": "https://cyber-threat.net/fake-m365-outage-notices-ex1550543/",
+      "published_date": "2026-11-16",
+      "last_updated": "",
+      "post_modified": "2026-11-30T00:07:10.000Z",
+      "cve_ids": [],
+      "vendor_product": "",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-2068",
+      "alert_post_id": 2068,
+      "title": "NetScaler Console CVE-2026-120869: patch the authentication bypass",
+      "alert_url": "https://cyber-threat.net/citrix-netscaler-console-cve-2026-120869/",
+      "published_date": "2026-11-14",
+      "last_updated": "2026-11-14",
+      "post_modified": "2026-11-30T00:07:20.000Z",
+      "cve_ids": [
+        "CVE-2026-120869"
+      ],
+      "vendor_product": "Citrix NetScaler Console 14.1 before 14.1-74.34",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS v4.0 9.4 on the Citrix bulletin; official CVE record 9.3)",
+      "status": "Patch available. Exploitation in the wild not confirmed (14 November 2026).",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-120869",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-14-citrix-netscaler-console-cve-2026-120869",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-14-citrix-netscaler-console-cve-2026-120869",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2065",
+      "alert_post_id": 2065,
+      "title": "ScreenConnect: unauthorised partner access and the SCKit worm",
+      "alert_url": "https://cyber-threat.net/screenconnect-unauthorised-partner-access-sckit/",
+      "published_date": "2026-11-14",
+      "last_updated": "2026-11-14",
+      "post_modified": "2026-11-30T00:07:29.000Z",
+      "cve_ids": [
+        "CVE-2026-127063",
+        "CVE-2026-84869"
+      ],
+      "vendor_product": "Third-party RMM+ family extensions for ConnectWise ScreenConnect; ScreenConnect partner environments, cloud and on-premises",
+      "kev_vendor": [
+        "ConnectWise"
+      ],
+      "kev_product": [
+        "ScreenConnect"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical for CVE-2026-127063 (CVSS v4.0 9.3, ConnectWise disclosure)",
+      "status": "Active unauthorised access. Investigation ongoing. On-premises partners must disable the extensions. No fixed RMM+ version announced.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-127063",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-84869",
+          "in_kev": true,
+          "date_added": "2026-09-11",
+          "due_date": "2026-09-14",
+          "ransomware_use": "Unknown",
+          "vendor": "ConnectWise",
+          "product": "ScreenConnect"
+        }
+      ],
+      "kev_date_added": "2026-09-11",
+      "kev_due_date": "2026-09-14",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-12-sckit-screenconnect-rogue-client",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-12-sckit-screenconnect-rogue-client",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-11-14-sckit-screenconnect-partner-access",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-14-sckit-screenconnect-partner-access",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2015",
+      "alert_post_id": 2015,
+      "title": "UnrealIRCd CVE-2026-114713: exploited flaw gives any user server authority",
+      "alert_url": "https://cyber-threat.net/unrealircd-cve-2026-114713-kev-server-command-injection/",
+      "published_date": "2026-11-14",
+      "last_updated": "2026-11-14",
+      "post_modified": "2026-11-30T00:07:40.000Z",
+      "cve_ids": [
+        "CVE-2026-114713"
+      ],
+      "vendor_product": "UnrealIRCd 6.0.0 before 6.2.7.1 (and End of Life UnrealIRCd 5)",
+      "kev_vendor": [
+        "UnrealIRCd"
+      ],
+      "kev_product": [
+        "UnrealIRCd"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 3.1 8.6, CNA score); maintainer rates it critical",
+      "status": "Actively exploited (CISA KEV 13 November 2026). Patch and hot-patch available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-114713",
+          "in_kev": true,
+          "date_added": "2026-11-13",
+          "due_date": "2026-11-16",
+          "ransomware_use": "Unknown",
+          "vendor": "UnrealIRCd",
+          "product": "UnrealIRCd"
+        }
+      ],
+      "kev_date_added": "2026-11-13",
+      "kev_due_date": "2026-11-16",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1968",
+      "alert_post_id": 1968,
+      "title": "Apache httpd CVE-2026-119618: find HTTP/2 servers and patch to 2.4.71",
+      "alert_url": "https://cyber-threat.net/apache-httpd-cve-2026-119618-mod-http2-exposure-check/",
+      "published_date": "2026-11-13",
+      "last_updated": "2026-11-13",
+      "post_modified": "2026-11-30T14:54:59.000Z",
+      "cve_ids": [
+        "CVE-2026-119618"
+      ],
+      "vendor_product": "Apache httpd",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical",
+      "status": "Critical, not yet seen exploited. Patch available.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-119618",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-13-apache-httpd-mod-http2-cve-2026-119618",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-13-apache-httpd-mod-http2-cve-2026-119618",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1967",
+      "alert_post_id": 1967,
+      "title": "Synology DSM CVE-2026-76954: critical Auth API SQL injection",
+      "alert_url": "https://cyber-threat.net/synology-dsm-cve-2026-76954-auth-api-sqli/",
+      "published_date": "2026-11-13",
+      "last_updated": "2026-11-13",
+      "post_modified": "2026-11-30T00:08:00.000Z",
+      "cve_ids": [
+        "CVE-2026-76954",
+        "CVE-2026-85101"
+      ],
+      "vendor_product": "Synology DiskStation Manager (DSM) 7.2.1, 7.2.2, 7.3 and 7.4 before the SA-26:19 fixed builds",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Synology CVSS 3.1 9.8; rsync bypass Important 8.6)",
+      "status": "Patch available. Not known to be exploited.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-76954",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-85101",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1964",
+      "alert_post_id": 1964,
+      "title": "PHP2Shell on Check Point gateways: hunt webshells, TSGA and a wiper",
+      "alert_url": "https://cyber-threat.net/php2shell-check-point-gateways-webshells-tsga-esxi-wiper/",
+      "published_date": "2026-11-13",
+      "last_updated": "2026-11-14",
+      "post_modified": "2026-11-30T17:53:13.000Z",
+      "cve_ids": [
+        "CVE-2026-109618",
+        "CVE-2026-109619",
+        "CVE-2026-123039"
+      ],
+      "vendor_product": "Check Point",
+      "kev_vendor": [
+        "Check Point",
+        "PHP Group"
+      ],
+      "kev_product": [
+        "Multiple Products",
+        "PHP"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (vendor 9.2 / 7.8). Actively exploited.",
+      "status": "Actively exploited (CISA KEV; CVE-2026-123039 added 13 November 2026). Patch available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-109618",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        },
+        {
+          "cve": "CVE-2026-109619",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        },
+        {
+          "cve": "CVE-2026-123039",
+          "in_kev": true,
+          "date_added": "2026-11-13",
+          "due_date": "2026-11-16",
+          "ransomware_use": "Unknown",
+          "vendor": "Check Point",
+          "product": "Multiple Products"
+        }
+      ],
+      "kev_date_added": "2026-10-26",
+      "kev_due_date": "2026-10-29",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-22-php-web-server-spawning-shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-22-php-web-server-spawning-shell",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-10-28-php2shell-fragnesia-chain",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-php2shell-fragnesia-chain",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1871",
+      "alert_post_id": 1871,
+      "title": "Ivanti EPM CVE-2026-121653: unauthenticated SQLi to RCE",
+      "alert_url": "https://cyber-threat.net/ivanti-epm-cve-2026-121653-unauth-sqli-rce/",
+      "published_date": "2026-11-12",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T16:42:32.000Z",
+      "cve_ids": [
+        "CVE-2026-121653",
+        "CVE-2026-121683"
+      ],
+      "vendor_product": "Ivanti Endpoint Manager (EPM) Core; Ivanti Cloud Services Application 5.0.8",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Ivanti CVSS 9.8; CSA 9.4)",
+      "status": "Patch available. Public PoC reported; not in CISA KEV.",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-121653",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-121683",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1862",
+      "alert_post_id": 1862,
+      "title": "FortiManager CVE-2026-126261: unauthenticated FGFM RCE",
+      "alert_url": "https://cyber-threat.net/fortinet-fortimanager-cve-2026-126261-fgfm-rce/",
+      "published_date": "2026-11-12",
+      "last_updated": "2026-11-12",
+      "post_modified": "2026-11-29T22:22:51.000Z",
+      "cve_ids": [
+        "CVE-2026-126261",
+        "CVE-2026-126257",
+        "CVE-2026-126253"
+      ],
+      "vendor_product": "Fortinet FortiManager; also FortiAuthenticator, FortiOS and FortiSASE",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Fortinet CVSS 9.0; related advisories 9.0 and 9.3)",
+      "status": "Patch available. Not known to be exploited.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-126261",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-126257",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-126253",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1860",
+      "alert_post_id": 1860,
+      "title": "Turla Cereal: Exchange used to spy on government mail",
+      "alert_url": "https://cyber-threat.net/turla-cereal-exchange-government-mail-espionage/",
+      "published_date": "2026-11-12",
+      "last_updated": "2026-11-12",
+      "post_modified": "2026-11-30T14:54:05.000Z",
+      "cve_ids": [],
+      "vendor_product": "Microsoft Exchange (Cereal toolset, reported by ESET)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Not scored (no CVE or vendor CVSS)",
+      "status": "Active espionage campaign. No vendor patch for the toolset.",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1841",
+      "alert_post_id": 1841,
+      "title": "SAP November 2026 patch day: four CVSS 10.0 NetWeaver flaws",
+      "alert_url": "https://cyber-threat.net/sap-november-2026-patch-day-four-cvss-10-netweaver/",
+      "published_date": "2026-11-11",
+      "last_updated": "2026-11-11",
+      "post_modified": "2026-11-29T22:23:43.000Z",
+      "cve_ids": [
+        "CVE-2026-76964",
+        "CVE-2026-89126",
+        "CVE-2026-89103",
+        "CVE-2026-120017"
+      ],
+      "vendor_product": "SAP NetWeaver AS ABAP, SAP Web Dispatcher, SAP Gateway",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (SAP CVSS 10.0 for all four)",
+      "status": "Patch available. Not known to be exploited.",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-76964",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-89126",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-89103",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-120017",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1838",
+      "alert_post_id": 1838,
+      "title": "Xen Orchestra VSA-2026-062: exploited login bypass hits XCP-ng",
+      "alert_url": "https://cyber-threat.net/xen-orchestra-vsa-2026-062-auth-bypass-exploited/",
+      "published_date": "2026-11-11",
+      "last_updated": "2026-11-26",
+      "post_modified": "2026-11-30T16:44:11.000Z",
+      "cve_ids": [
+        "CVE-2026-133469"
+      ],
+      "vendor_product": "Vates Xen Orchestra and Xen Orchestra Appliance",
+      "kev_vendor": [
+        "Vates"
+      ],
+      "kev_product": [
+        "Xen Orchestra"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (Vates rating; no CVSS yet)",
+      "status": "Actively exploited. Patch available. In KEV Yes, added 25 November 2026, catalogue 2026.11.25, due 28 November 2026, ransomware use Unknown",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-133469",
+          "in_kev": true,
+          "date_added": "2026-11-25",
+          "due_date": "2026-11-28",
+          "ransomware_use": "Unknown",
+          "vendor": "Vates",
+          "product": "Xen Orchestra"
+        }
+      ],
+      "kev_date_added": "2026-11-25",
+      "kev_due_date": "2026-11-28",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1832",
+      "alert_post_id": 1832,
+      "title": "November Patch Tuesday: patch the Outlook zero-day first",
+      "alert_url": "https://cyber-threat.net/november-2026-patch-tuesday-outlook-zero-day/",
+      "published_date": "2026-11-11",
+      "last_updated": "2026-11-11",
+      "post_modified": "2026-11-30T17:54:06.000Z",
+      "cve_ids": [
+        "CVE-2026-124194"
+      ],
+      "vendor_product": "Microsoft Outlook (Microsoft 365 Apps, Office LTSC 2021 and 2024)",
+      "kev_vendor": [
+        "Microsoft"
+      ],
+      "kev_product": [
+        "Office"
+      ],
+      "severity": "Medium",
+      "severity_note": "Medium (CVSS 6.5; Microsoft: Moderate)",
+      "status": "Exploited in the wild. Patch available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-124194",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-24",
+          "ransomware_use": "Unknown",
+          "vendor": "Microsoft",
+          "product": "Office"
+        }
+      ],
+      "kev_date_added": "2026-11-10",
+      "kev_due_date": "2026-11-24",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-11-outlook-cve-2026-124194-ntlm",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-11-outlook-cve-2026-124194-ntlm",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1827",
+      "alert_post_id": 1827,
+      "title": "N-able N-central exploited: HF2 alone is not enough",
+      "alert_url": "https://cyber-threat.net/n-able-n-central-able2shell-outage/",
+      "published_date": "2026-11-10",
+      "last_updated": "2026-11-13",
+      "post_modified": "2026-11-29T22:27:38.000Z",
+      "cve_ids": [
+        "CVE-2026-125878",
+        "CVE-2026-125879",
+        "CVE-2026-125880",
+        "CVE-2026-125881",
+        "CVE-2026-125882",
+        "CVE-2026-125883",
+        "CVE-2026-91000",
+        "CVE-2026-90436"
+      ],
+      "vendor_product": "N-able N-central",
+      "kev_vendor": [
+        "Apache"
+      ],
+      "kev_product": [
+        "Axis"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (vendor incident)",
+      "status": "Exploited (miners on live servers, some on HF2). Major outage (incident 202613). Turn off Legacy API; check N-able IoCs.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-125878",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125879",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125880",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125881",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125882",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-125883",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-91000",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-90436",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Unknown",
+          "vendor": "Apache",
+          "product": "Axis"
+        }
+      ],
+      "kev_date_added": "2026-11-18",
+      "kev_due_date": "2026-11-21",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1817",
+      "alert_post_id": 1817,
+      "title": "Wiz: Qubole AWS roles abused to steal secrets and S3 data",
+      "alert_url": "https://cyber-threat.net/qubole-aws-trust-abuse-customer-secrets/",
+      "published_date": "2026-11-10",
+      "last_updated": "2026-11-10",
+      "post_modified": "2026-11-29T22:22:58.000Z",
+      "cve_ids": [],
+      "vendor_product": "Qubole AWS integrations",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Reported cloud campaign",
+      "status": "Reported",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-10-qubole-sts-assumerole-vendor-trust",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-10-qubole-sts-assumerole-vendor-trust",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1815",
+      "alert_post_id": 1815,
+      "title": "Chrome CVE-2026-125350: exploited XML flaw, check the fleet",
+      "alert_url": "https://cyber-threat.net/chrome-cve-2026-125350-xml-zero-day-fleet-check/",
+      "published_date": "2026-11-10",
+      "last_updated": "2026-11-12",
+      "post_modified": "2026-11-30T17:53:32.000Z",
+      "cve_ids": [
+        "CVE-2026-125350"
+      ],
+      "vendor_product": "Google Chrome and Brave; Microsoft Edge desktop not yet patched",
+      "kev_vendor": [
+        "Google"
+      ],
+      "kev_product": [
+        "Chromium"
+      ],
+      "severity": "High",
+      "severity_note": "High (Google; no CVSS published)",
+      "status": "Exploited in the wild. Patch available for Chrome.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-125350",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-24",
+          "ransomware_use": "Unknown",
+          "vendor": "Google",
+          "product": "Chromium"
+        }
+      ],
+      "kev_date_added": "2026-11-10",
+      "kev_due_date": "2026-11-24",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1813",
+      "alert_post_id": 1813,
+      "title": "IBM Aspera Faspex CVE-2026-123218: exploited admin bypass",
+      "alert_url": "https://cyber-threat.net/ibm-aspera-faspex-cve-2026-123218-admin-bypass/",
+      "published_date": "2026-11-10",
+      "last_updated": "2026-11-10",
+      "post_modified": "2026-11-29T22:20:57.000Z",
+      "cve_ids": [
+        "CVE-2026-123218"
+      ],
+      "vendor_product": "IBM Aspera Faspex",
+      "kev_vendor": [
+        "IBM"
+      ],
+      "kev_product": [
+        "Aspera Faspex"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (IBM CVSS 9.8, exploited)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-123218",
+          "in_kev": true,
+          "date_added": "2026-11-09",
+          "due_date": "2026-11-12",
+          "ransomware_use": "Unknown",
+          "vendor": "IBM",
+          "product": "Aspera Faspex"
+        }
+      ],
+      "kev_date_added": "2026-11-09",
+      "kev_due_date": "2026-11-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1740",
+      "alert_post_id": 1740,
+      "title": "FreeSWITCH CVE-2026-116779: SIP MESSAGE code injection",
+      "alert_url": "https://cyber-threat.net/freeswitch-cve-2026-116779-sip-message-rce/",
+      "published_date": "2026-11-09",
+      "last_updated": "2026-11-09",
+      "post_modified": "2026-11-29T22:23:52.000Z",
+      "cve_ids": [
+        "CVE-2026-116779"
+      ],
+      "vendor_product": "SignalWire FreeSWITCH",
+      "kev_vendor": [
+        "SignalWire"
+      ],
+      "kev_product": [
+        "FreeSwitch"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 9.8, exploited)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-116779",
+          "in_kev": true,
+          "date_added": "2026-11-09",
+          "due_date": "2026-11-12",
+          "ransomware_use": "Unknown",
+          "vendor": "SignalWire",
+          "product": "FreeSwitch"
+        }
+      ],
+      "kev_date_added": "2026-11-09",
+      "kev_due_date": "2026-11-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1730",
+      "alert_post_id": 1730,
+      "title": "GPUStack CVE-2026-102895: unauthenticated admin via loopback trust",
+      "alert_url": "https://cyber-threat.net/gpustack-cve-2026-102895-unauth-admin/",
+      "published_date": "2026-11-09",
+      "last_updated": "2026-11-09",
+      "post_modified": "2026-11-29T22:21:06.000Z",
+      "cve_ids": [
+        "CVE-2026-102895"
+      ],
+      "vendor_product": "GPUStack (open-source GPU cluster manager for AI model serving)",
+      "kev_vendor": [
+        "GPUStack"
+      ],
+      "kev_product": [
+        "GPUStack"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 9.8, exploited)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-102895",
+          "in_kev": true,
+          "date_added": "2026-11-09",
+          "due_date": "2026-11-12",
+          "ransomware_use": "Unknown",
+          "vendor": "GPUStack",
+          "product": "GPUStack"
+        }
+      ],
+      "kev_date_added": "2026-11-09",
+      "kev_due_date": "2026-11-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1719",
+      "alert_post_id": 1719,
+      "title": "SonicWall CVE-2026-19868: exploited SSL-VPN SAML and MFA bypass",
+      "alert_url": "https://cyber-threat.net/sonicwall-sonicos-cve-2026-19868-saml-mfa-bypass/",
+      "published_date": "2026-11-08",
+      "last_updated": "2026-11-08",
+      "post_modified": "2026-11-30T11:54:49.000Z",
+      "cve_ids": [
+        "CVE-2026-19868"
+      ],
+      "vendor_product": "SonicWall / SonicOS SSL-VPN",
+      "kev_vendor": [
+        "SonicWall"
+      ],
+      "kev_product": [
+        "SonicOS SSLVPN"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 7.1, exploited)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-19868",
+          "in_kev": true,
+          "date_added": "2026-11-06",
+          "due_date": "2026-11-20",
+          "ransomware_use": "Unknown",
+          "vendor": "SonicWall",
+          "product": "SonicOS SSLVPN"
+        }
+      ],
+      "kev_date_added": "2026-11-06",
+      "kev_due_date": "2026-11-20",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-07-sonicwall-sslvpn-saml-bypass",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-07-sonicwall-sslvpn-saml-bypass",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1717",
+      "alert_post_id": 1717,
+      "title": "Fake security tools on GitHub target analysts with backdoors",
+      "alert_url": "https://cyber-threat.net/fake-security-tools-github-backdoors/",
+      "published_date": "2026-11-08",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:21:14.000Z",
+      "cve_ids": [],
+      "vendor_product": "Windows analysis and development endpoints using malicious GitHub security-tool repositories.",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Malware campaign",
+      "status": "Active malware campaign, per Doctor Web investigation. Not an established-package or vendor update-channel supply-chain compromise.",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1672",
+      "alert_post_id": 1672,
+      "title": "CISA, FBI urge hardening of refrigeration systems",
+      "alert_url": "https://cyber-threat.net/cisa-fbi-harden-refrigeration-cooling-systems/",
+      "published_date": "2026-11-07",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:21:23.000Z",
+      "cve_ids": [],
+      "vendor_product": "",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1671",
+      "alert_post_id": 1671,
+      "title": "CryptoPayment Gateway flaw under attack, no patch",
+      "alert_url": "https://cyber-threat.net/cryptopayment-gateway-wordpress-cve-2026-81648/",
+      "published_date": "2026-11-07",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:23:59.000Z",
+      "cve_ids": [
+        "CVE-2026-81648"
+      ],
+      "vendor_product": "CryptoPayment Gateway WordPress plugin 1.2.1 to 1.2.2 (granwill)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (WPScan CVSS 3.1 10.0)",
+      "status": "Exploitation attempts reported; unpatched",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-81648",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1670",
+      "alert_post_id": 1670,
+      "title": "CWPdoor: trojanised Control Web Panel cwpsrv backdoor",
+      "alert_url": "https://cyber-threat.net/cwpdoor-control-web-panel-cwpsrv-backdoor/",
+      "published_date": "2026-11-07",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:27:45.000Z",
+      "cve_ids": [],
+      "vendor_product": "Control Web Panel (CWP) / cwpsrv",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (active backdoor)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-06-cwpdoor-cwpsrv",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-06-cwpdoor-cwpsrv",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1669",
+      "alert_post_id": 1669,
+      "title": "Barracuda ESG CVE-2026-116606: pre-auth path to root",
+      "alert_url": "https://cyber-threat.net/barracuda-esg-cve-2026-116606-pre-auth-root/",
+      "published_date": "2026-11-07",
+      "last_updated": "2026-11-12",
+      "post_modified": "2026-11-30T16:42:23.000Z",
+      "cve_ids": [
+        "CVE-2026-116606",
+        "CVE-2026-111560"
+      ],
+      "vendor_product": "Barracuda ESG (and ADC/BMA/WAF/WCC/WSG for 111560)",
+      "kev_vendor": [
+        "Barracuda Networks"
+      ],
+      "kev_product": [
+        "Barracuda Email Security Gateway (ESG)",
+        "Multiple Products"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 9.3 / 8.6)",
+      "status": "Exploited in the wild. Patch available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-116606",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-13",
+          "ransomware_use": "Unknown",
+          "vendor": "Barracuda Networks",
+          "product": "Barracuda Email Security Gateway (ESG)"
+        },
+        {
+          "cve": "CVE-2026-111560",
+          "in_kev": true,
+          "date_added": "2026-11-10",
+          "due_date": "2026-11-13",
+          "ransomware_use": "Unknown",
+          "vendor": "Barracuda Networks",
+          "product": "Multiple Products"
+        }
+      ],
+      "kev_date_added": "2026-11-10",
+      "kev_due_date": "2026-11-13",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-11-barracuda-esg-cve-2026-116606-config-import",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-11-barracuda-esg-cve-2026-116606-config-import",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1647",
+      "alert_post_id": 1647,
+      "title": "OpenSSH *sshole CVE-2026-123158: musl Alpine password bypass",
+      "alert_url": "https://cyber-threat.net/openssh-sshole-cve-2026-123158-musl-alpine/",
+      "published_date": "2026-11-06",
+      "last_updated": "2026-11-09",
+      "post_modified": "2026-11-30T14:53:45.000Z",
+      "cve_ids": [
+        "CVE-2026-123158"
+      ],
+      "vendor_product": "OpenSSH on musl (Alpine Linux, OpenWrt, Buildroot, Yocto)",
+      "kev_vendor": [
+        "OpenBSD"
+      ],
+      "kev_product": [
+        "OpenSSH"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 3.1 8.1)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-123158",
+          "in_kev": true,
+          "date_added": "2026-11-09",
+          "due_date": "2026-11-12",
+          "ransomware_use": "Unknown",
+          "vendor": "OpenBSD",
+          "product": "OpenSSH"
+        }
+      ],
+      "kev_date_added": "2026-11-09",
+      "kev_due_date": "2026-11-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-06-openssh-sshole-musl",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-06-openssh-sshole-musl",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1646",
+      "alert_post_id": 1646,
+      "title": "Metabase CVE-2026-72898: CVSS 10 SQL injection to admin",
+      "alert_url": "https://cyber-threat.net/metabase-cve-2026-72898-sql-injection-admin/",
+      "published_date": "2026-11-06",
+      "last_updated": "2026-11-06",
+      "post_modified": "2026-11-29T22:20:31.000Z",
+      "cve_ids": [
+        "CVE-2026-72898"
+      ],
+      "vendor_product": "Metabase (OSS 0.58 to 0.63 / EE 1.58 to 1.63 before fixed builds)",
+      "kev_vendor": [
+        "Metabase"
+      ],
+      "kev_product": [
+        "Metabase"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 10.0)",
+      "status": "Actively exploited; patch available",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-72898",
+          "in_kev": true,
+          "date_added": "2026-08-11",
+          "due_date": "2026-08-14",
+          "ransomware_use": "Unknown",
+          "vendor": "Metabase",
+          "product": "Metabase"
+        }
+      ],
+      "kev_date_added": "2026-08-11",
+      "kev_due_date": "2026-08-14",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1645",
+      "alert_post_id": 1645,
+      "title": "APT CVE-2026-109518: MITM can swap packages for root",
+      "alert_url": "https://cyber-threat.net/apt-cve-2026-109518-mitm-package-swap/",
+      "published_date": "2026-11-06",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:19:28.000Z",
+      "cve_ids": [
+        "CVE-2026-109518"
+      ],
+      "vendor_product": "APT (Debian, Ubuntu and derivatives)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "High",
+      "severity_note": "High (Ubuntu CVSS 4.0 7.7)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-109518",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1640",
+      "alert_post_id": 1640,
+      "title": "Arkéa cyberattack: bank funds moved via supplier platform",
+      "alert_url": "https://cyber-threat.net/arkea-cyberattack-supplier-platform-bank-funds/",
+      "published_date": "2026-11-06",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:19:43.000Z",
+      "cve_ids": [],
+      "vendor_product": "",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1479",
+      "alert_post_id": 1479,
+      "title": "CERT-In flags CRAFTY FALCON AI campaign against BFSI",
+      "alert_url": "https://cyber-threat.net/crafty-falcon-cert-in-ciad-2026-0058/",
+      "published_date": "2026-11-05",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:19:52.000Z",
+      "cve_ids": [],
+      "vendor_product": "Indian BFSI / fintech (NBFCs, lenders, payment aggregators, crypto exchanges); CERT-In CIAD-2026-0058",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CERT-In)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-05-crafty-falcon-bfsi",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-05-crafty-falcon-bfsi",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1476",
+      "alert_post_id": 1476,
+      "title": "Progress WS_FTP CVE-2026-84295: CVSS 10 credential exposure",
+      "alert_url": "https://cyber-threat.net/progress-wsftp-cve-2026-84295-credential-exposure/",
+      "published_date": "2026-11-05",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:27:54.000Z",
+      "cve_ids": [
+        "CVE-2026-84295",
+        "CVE-2026-90868"
+      ],
+      "vendor_product": "Progress WS_FTP Server on Windows (before 2024.0.7 / 2025.0.4)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 10.0 / 9.9)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-84295",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-90868",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1475",
+      "alert_post_id": 1475,
+      "title": "Apple CVE-2024-27834 added to CISA KEV after active use",
+      "alert_url": "https://cyber-threat.net/apple-cve-2024-27834-kev-pointer-auth/",
+      "published_date": "2026-11-05",
+      "last_updated": "",
+      "post_modified": "2026-11-30T16:42:12.000Z",
+      "cve_ids": [
+        "CVE-2024-27834"
+      ],
+      "vendor_product": "Apple Safari, iOS, iPadOS, macOS Sonoma, tvOS, watchOS (pre-May 2024 fixed builds)",
+      "kev_vendor": [
+        "Apple"
+      ],
+      "kev_product": [
+        "Multiple Products"
+      ],
+      "severity": "Medium",
+      "severity_note": "Medium (CVSS 3.1 5.5); KEV listed",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2024-27834",
+          "in_kev": true,
+          "date_added": "2026-11-04",
+          "due_date": "2026-11-18",
+          "ransomware_use": "Unknown",
+          "vendor": "Apple",
+          "product": "Multiple Products"
+        }
+      ],
+      "kev_date_added": "2026-11-04",
+      "kev_due_date": "2026-11-18",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1473",
+      "alert_post_id": 1473,
+      "title": "Zyxel GS1900 CVE-2026-107441: Patch 2 does not stop the exploit",
+      "alert_url": "https://cyber-threat.net/zyxel-gs1900-cve-2026-107441-patch-3/",
+      "published_date": "2026-11-05",
+      "last_updated": "",
+      "post_modified": "2026-11-30T14:54:23.000Z",
+      "cve_ids": [
+        "CVE-2026-107441",
+        "CVE-2026-7273"
+      ],
+      "vendor_product": "Zyxel GS1900 series (ten models; see advisory table)",
+      "kev_vendor": [
+        "Zyxel"
+      ],
+      "kev_product": [
+        "GS1900 Series Switches"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 3.1 8.8)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-107441",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-7273",
+          "in_kev": true,
+          "date_added": "2026-09-21",
+          "due_date": "2026-09-24",
+          "ransomware_use": "Unknown",
+          "vendor": "Zyxel",
+          "product": "GS1900 Series Switches"
+        }
+      ],
+      "kev_date_added": "2026-09-21",
+      "kev_due_date": "2026-09-24",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1450",
+      "alert_post_id": 1450,
+      "title": "Synology NAS hit by C3RB3R via outdated DSM",
+      "alert_url": "https://cyber-threat.net/synology-c3rb3r-ransomware-outdated-dsm/",
+      "published_date": "2026-11-03",
+      "last_updated": "2026-11-30",
+      "post_modified": "2026-11-30T16:42:01.000Z",
+      "cve_ids": [
+        "CVE-2024-10441",
+        "CVE-2024-50629",
+        "CVE-2024-10445"
+      ],
+      "vendor_product": "Synology DSM below SA-24:20 fixed builds; BeeStation OS before 1.1-65374",
+      "kev_vendor": [
+        "Synology"
+      ],
+      "kev_product": [
+        "DiskStation Manager (DSM)"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVE-2024-10441 CVSS 3.1 9.8; advisory Critical for DSM 7.x)",
+      "status": "Actively exploited (vendor confirmed; CISA KEV 18 November 2026, due 21 November 2026). Patch available.",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2024-10441",
+          "in_kev": true,
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware_use": "Known",
+          "vendor": "Synology",
+          "product": "DiskStation Manager (DSM)"
+        },
+        {
+          "cve": "CVE-2024-50629",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2024-10445",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "2026-11-18",
+      "kev_due_date": "2026-11-21",
+      "kev_ransomware_use": "Known",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-03-synology-c3rb3r-dsm",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-03-synology-c3rb3r-dsm",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1447",
+      "alert_post_id": 1447,
+      "title": "BTCPay Server hot wallets drained on 2.4.1 and older",
+      "alert_url": "https://cyber-threat.net/btcpay-server-hot-wallet-thefts-2-4-1/",
+      "published_date": "2026-11-03",
+      "last_updated": "",
+      "post_modified": "2026-11-30T17:53:23.000Z",
+      "cve_ids": [],
+      "vendor_product": "BTCPay Server 2.4.1 and earlier (hot wallets; LND credentials before 2.4.2)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (vendor rating; no CVSS published)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1446",
+      "alert_post_id": 1446,
+      "title": "Siemens IoT2050 Node-RED flaw exploited to drop Linux bots",
+      "alert_url": "https://cyber-threat.net/siemens-iot2050-node-red-cve-2026-58115-exploited/",
+      "published_date": "2026-11-03",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:20:02.000Z",
+      "cve_ids": [
+        "CVE-2026-58115"
+      ],
+      "vendor_product": "Siemens SIMATIC IoT2050 Advanced (6ES7647-0BA00-1YA2) before V4.3.4.1 with Node-RED installed",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (Siemens CVSS 3.1 10.0; CVSS 4.0 10.0)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-58115",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1444",
+      "alert_post_id": 1444,
+      "title": "Langflow fixes two critical flaws, one with a public exploit tool",
+      "alert_url": "https://cyber-threat.net/langflow-cve-2026-93680-cve-2026-110186/",
+      "published_date": "2026-11-03",
+      "last_updated": "",
+      "post_modified": "2026-11-30T16:47:47.000Z",
+      "cve_ids": [
+        "CVE-2026-93680",
+        "CVE-2026-110186",
+        "CVE-2026-110193",
+        "CVE-2026-110192"
+      ],
+      "vendor_product": "IBM Langflow OSS 1.0.0 to 1.12.8",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (IBM CVSS 3.1 9.8 x2; 8.8; 6.5)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-93680",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-110186",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-110193",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-110192",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1430",
+      "alert_post_id": 1430,
+      "title": "LXD and MicroCloud flaw lets attackers pose as trusted clients",
+      "alert_url": "https://cyber-threat.net/lxd-cve-2026-112816-auth-bypass/",
+      "published_date": "2026-11-02",
+      "last_updated": "",
+      "post_modified": "2026-11-30T16:43:50.000Z",
+      "cve_ids": [
+        "CVE-2026-112816"
+      ],
+      "vendor_product": "Canonical LXD / MicroCloud",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 4.0 10.0)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-112816",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-11-02-lxd-trust-store-cve-2026-112816",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-02-lxd-trust-store-cve-2026-112816",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1413",
+      "alert_post_id": 1413,
+      "title": "Railway, OpenCode, Fireworks: rotate AI keys after October breaches",
+      "alert_url": "https://cyber-threat.net/railway-opencode-fireworks-ai-key-theft/",
+      "published_date": "2026-11-01",
+      "last_updated": "",
+      "post_modified": "2026-11-29T22:25:45.000Z",
+      "cve_ids": [],
+      "vendor_product": "Railway, OpenCode, Fireworks AI",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "High",
+      "severity_note": "High",
+      "status": "Active",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1322",
+      "alert_post_id": 1322,
+      "title": "MecAgent free CAD agent faces backlash over local file scans",
+      "alert_url": "https://cyber-threat.net/mecagent-free-tier-cad-file-scan-licence/",
+      "published_date": "2026-10-31",
+      "last_updated": "2026-10-31",
+      "post_modified": "2026-11-30T00:09:44.000Z",
+      "cve_ids": [],
+      "vendor_product": "MecAgent",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Legal / shadow-AI risk",
+      "status": "Active review",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1301",
+      "alert_post_id": 1301,
+      "title": "VAPOR PANDA scales espionage with ARTEX agents",
+      "alert_url": "https://cyber-threat.net/vapor-panda-artex-espionage-campaign/",
+      "published_date": "2026-10-31",
+      "last_updated": "2026-10-31",
+      "post_modified": "2026-11-29T22:25:09.000Z",
+      "cve_ids": [],
+      "vendor_product": "VAPOR PANDA / ARTEX (CrowdStrike)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Active campaign",
+      "status": "Active campaign",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1285",
+      "alert_post_id": 1285,
+      "title": "WordPress 7.1.4: upgrade-window remote code execution",
+      "alert_url": "https://cyber-threat.net/wordpress-7-1-4-upgrade-window-rce/",
+      "published_date": "2026-10-31",
+      "last_updated": "2026-11-05",
+      "post_modified": "2026-11-29T22:27:20.000Z",
+      "cve_ids": [
+        "CVE-2026-119977"
+      ],
+      "vendor_product": "WordPress Core 4.7 through 7.1.3 (fixed 7.1.4)",
+      "kev_vendor": [
+        "WordPress"
+      ],
+      "kev_product": [
+        "WordPress Core"
+      ],
+      "severity": "High",
+      "severity_note": "High (Wordfence CVSS 3.1 8.1)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-119977",
+          "in_kev": true,
+          "date_added": "2026-11-03",
+          "due_date": "2026-11-06",
+          "ransomware_use": "Unknown",
+          "vendor": "WordPress",
+          "product": "WordPress Core"
+        }
+      ],
+      "kev_date_added": "2026-11-03",
+      "kev_due_date": "2026-11-06",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1202",
+      "alert_post_id": 1202,
+      "title": "Drupal Commerce CVE-2026-118539: audit orders after access bypass",
+      "alert_url": "https://cyber-threat.net/drupal-commerce-cve-2026-118539-order-audit/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-29T22:22:08.000Z",
+      "cve_ids": [
+        "CVE-2026-118539"
+      ],
+      "vendor_product": "Drupal Commerce Core",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Unrated",
+      "severity_note": "Highly critical (Drupal 21/25)",
+      "status": "Actively exploited (vendor); not on CISA KEV 2026.11.06",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-118539",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1195",
+      "alert_post_id": 1195,
+      "title": "Trojanised Cursor marketplace extension plants SSH backdoor",
+      "alert_url": "https://cyber-threat.net/cursor-marketplace-trojanised-extension-ssh-backdoor/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-10-30",
+      "post_modified": "2026-11-29T22:23:18.000Z",
+      "cve_ids": [],
+      "vendor_product": "Cursor Extension Marketplace (Anthropic.claude-code 2.1.313)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (persistent SSH backdoor)",
+      "status": "Malicious package removed; C2 reported offline; hunt residual persistence",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-30-cursor-marketplace-ssh-persistence",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-30-cursor-marketplace-ssh-persistence",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1155",
+      "alert_post_id": 1155,
+      "title": "Veeam patches critical CDP bypass and M365 RCE bugs",
+      "alert_url": "https://cyber-threat.net/veeam-kb4948-kb4957-criticals/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-10-30",
+      "post_modified": "2026-11-29T22:26:34.000Z",
+      "cve_ids": [
+        "CVE-2026-108142",
+        "CVE-2026-106076",
+        "CVE-2026-106077",
+        "CVE-2026-106078",
+        "CVE-2026-108140",
+        "CVE-2026-108141",
+        "CVE-2026-105477",
+        "CVE-2025-64394"
+      ],
+      "vendor_product": "Veeam Backup & Replication 13.x; Veeam Backup for Microsoft 365 8.x",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS v4.0 9.1 / 9.0)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-108142",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-106076",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-106077",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-106078",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-108140",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-108141",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-105477",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2025-64394",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1144",
+      "alert_post_id": 1144,
+      "title": "Linux CVE-2026-98432: research PoC shows unauth remote root",
+      "alert_url": "https://cyber-threat.net/linux-cve-2026-98432-tcp-race-remote-root/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-10-30",
+      "post_modified": "2026-11-30T08:54:07.000Z",
+      "cve_ids": [
+        "CVE-2026-98432"
+      ],
+      "vendor_product": "Linux kernel (IPv4 TCP / MPTCP)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8). Research PoC; not on KEV",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-98432",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1138",
+      "alert_post_id": 1138,
+      "title": "Binance incident: TRM says $6.36bn theft linked to North Korea",
+      "alert_url": "https://cyber-threat.net/binance-theft-trm-north-korea-2026-10/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-29T22:24:16.000Z",
+      "cve_ids": [],
+      "vendor_product": "Binance (exchange / custody); TraderTraitor / DPRK-linked actors per TRM",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical. Confirmed theft (not a CVE)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-1131",
+      "alert_post_id": 1131,
+      "title": "GitLab CVE-2026-97229: CISA deadline passed 1 Nov",
+      "alert_url": "https://cyber-threat.net/gitlab-cve-2026-97229-ci-regex-rce-kev/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-30T14:53:54.000Z",
+      "cve_ids": [
+        "CVE-2026-97229"
+      ],
+      "vendor_product": "GitLab CE/EE (self-managed) 19.2 before 19.2.8, 19.3 before 19.3.5, 19.4 before 19.4.2; custom Ruby builds",
+      "kev_vendor": [
+        "GitLab"
+      ],
+      "kev_product": [
+        "Community Edition and Enterprise Edition"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 10.0). KEV actively exploited",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-97229",
+          "in_kev": true,
+          "date_added": "2026-10-29",
+          "due_date": "2026-11-01",
+          "ransomware_use": "Unknown",
+          "vendor": "GitLab",
+          "product": "Community Edition and Enterprise Edition"
+        }
+      ],
+      "kev_date_added": "2026-10-29",
+      "kev_due_date": "2026-11-01",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-30-gitlab-ci-regex-rce",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-30-gitlab-ci-regex-rce",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-572",
+      "alert_post_id": 572,
+      "title": "eMudhra intermediate keys: Windows and Edge trust purge",
+      "alert_url": "https://cyber-threat.net/emudhra-intermediate-keys-windows-edge-trust-purge/",
+      "published_date": "2026-10-30",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-30T00:10:03.000Z",
+      "cve_ids": [
+        "CVE-2026-108014",
+        "CVE-2026-108015"
+      ],
+      "vendor_product": "eMudhra intermediates; Microsoft Windows/Edge trust lists; HCL Domino/Notes (108014/108015)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "High",
+      "severity_note": "High (trust-store / TLS impersonation and code-signing risk)",
+      "status": "Mitigated",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-108014",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-108015",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-28-emudhra-trust-store",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-emudhra-trust-store",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1073",
+      "alert_post_id": 1073,
+      "title": "Cisco SD-WAN KeyDrift: hunt UAT-11473 after CVE-2026-20127",
+      "alert_url": "https://cyber-threat.net/cisco-sdwan-keydrift-cve-2026-20127-uat-11473/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-10-29",
+      "post_modified": "2026-11-29T22:20:12.000Z",
+      "cve_ids": [
+        "CVE-2026-20127"
+      ],
+      "vendor_product": "Cisco Catalyst SD-WAN Controller",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "Catalyst SD-WAN Controller and Manager"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 10.0)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-20127",
+          "in_kev": true,
+          "date_added": "2026-02-25",
+          "due_date": "2026-02-27",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "Catalyst SD-WAN Controller and Manager"
+        }
+      ],
+      "kev_date_added": "2026-02-25",
+      "kev_due_date": "2026-02-27",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-29-cisco-sdwan-keydrift",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-29-cisco-sdwan-keydrift",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-1064",
+      "alert_post_id": 1064,
+      "title": "Cisco ASA/FTD CVE-2026-76418: CISA deadline passed",
+      "alert_url": "https://cyber-threat.net/cisco-asa-ftd-cve-2026-76418-ssl-vpn-dos/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-29T22:22:17.000Z",
+      "cve_ids": [
+        "CVE-2026-76418"
+      ],
+      "vendor_product": "Cisco Secure Firewall ASA / FTD (Remote Access SSL VPN + secondary auth)",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "Secure Firewall ASA Software and Cisco Secure FTD Software"
+      ],
+      "severity": "Unrated",
+      "severity_note": "DoS (Cisco PSIRT; CVSS 3.1 8.6)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-76418",
+          "in_kev": true,
+          "date_added": "2026-10-29",
+          "due_date": "2026-11-01",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "Secure Firewall ASA Software and Cisco Secure FTD Software"
+        }
+      ],
+      "kev_date_added": "2026-10-29",
+      "kev_due_date": "2026-11-01",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-965",
+      "alert_post_id": 965,
+      "title": "Exposed OpenHands agent sandboxes: upgrade, then set a session key (CVE-2026-112346)",
+      "alert_url": "https://cyber-threat.net/openhands-agent-sandbox-cve-2026-112346/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-10-29",
+      "post_modified": "2026-11-30T00:10:17.000Z",
+      "cve_ids": [
+        "CVE-2026-112346"
+      ],
+      "vendor_product": "OpenHands: Software Agent SDK before 1.52.0 (Docker and Apptainer workspaces)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS v3.1 9.8 and CVSS v4.0 9.3 per VulnCheck, the CNA; NVD awaiting analysis)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-112346",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-949",
+      "alert_post_id": 949,
+      "title": "EDK II PXE pre-boot RCE: restrict network boot now",
+      "alert_url": "https://cyber-threat.net/edk2-pxe-cve-2026-97631-restrict-network-boot/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-10-29",
+      "post_modified": "2026-11-30T17:54:15.000Z",
+      "cve_ids": [
+        "CVE-2026-97631"
+      ],
+      "vendor_product": "TianoCore EDK II (NetworkPkg/UefiPxeBcDxe); OEM UEFI/BIOS derived from EDK II",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (GHSA CVSS 9.5)",
+      "status": "Patch pending. Not known exploited",
+      "exploited": false,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-97631",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-939",
+      "alert_post_id": 939,
+      "title": "ESXi CVE-2026-41709: KEV logging gap used as zero-day",
+      "alert_url": "https://cyber-threat.net/esxi-cve-2026-41709-kev-logging-gap-zero-day/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-10-29",
+      "post_modified": "2026-11-30T14:54:42.000Z",
+      "cve_ids": [
+        "CVE-2026-41709"
+      ],
+      "vendor_product": "Broadcom VMware ESX 8.0 / 9.0.x / 9.1.x; VMware Cloud Foundation 5.x / 9.x",
+      "kev_vendor": [
+        "Broadcom"
+      ],
+      "kev_product": [
+        "VMware ESX"
+      ],
+      "severity": "Low",
+      "severity_note": "Low (Broadcom CVSS 3.1 2.7). KEV actively exploited",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-41709",
+          "in_kev": true,
+          "date_added": "2026-10-28",
+          "due_date": "2026-11-11",
+          "ransomware_use": "Unknown",
+          "vendor": "Broadcom",
+          "product": "VMware ESX"
+        }
+      ],
+      "kev_date_added": "2026-10-28",
+      "kev_due_date": "2026-11-11",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-29-esxi-audit-log-gaps",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-29-esxi-audit-log-gaps",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-570",
+      "alert_post_id": 570,
+      "title": "Tailscale SSH/Serve: four bulletins fixed in 1.104.4",
+      "alert_url": "https://cyber-threat.net/tailscale-ssh-serve-four-bulletins-1104-4/",
+      "published_date": "2026-10-29",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-29T22:29:14.000Z",
+      "cve_ids": [],
+      "vendor_product": "Tailscale (SSH and Serve); fixed in 1.104.4. TS-2026-014..017",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "High",
+      "severity_note": "High (vendor bulletins; no CVSS/CVE in TS-2026-014..017)",
+      "status": "Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-708",
+      "alert_post_id": 708,
+      "title": "PHP2Shell + Fragnesia: Dream finds 25 rooted servers",
+      "alert_url": "https://cyber-threat.net/php2shell-fragnesia-dream-25-rooted-servers/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-30T17:53:42.000Z",
+      "cve_ids": [
+        "CVE-2026-109618",
+        "CVE-2026-109619",
+        "CVE-2026-46300"
+      ],
+      "vendor_product": "PHP &lt;8.5.12/&lt;8.4.27/&lt;8.3.36/&lt;8.2.35; Linux kernel (Fragnesia); Palo Alto PAN-OS / Panorama mgmt; vendor firewall firmware (Dream redacted)",
+      "kev_vendor": [
+        "Linux",
+        "PHP Group"
+      ],
+      "kev_product": [
+        "Kernel",
+        "PHP"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical PHP RCE (KEV) + High Fragnesia LPE CVSS 7.8 (KEV)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-109618",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        },
+        {
+          "cve": "CVE-2026-109619",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        },
+        {
+          "cve": "CVE-2026-46300",
+          "in_kev": true,
+          "date_added": "2026-10-28",
+          "due_date": "2026-10-31",
+          "ransomware_use": "Unknown",
+          "vendor": "Linux",
+          "product": "Kernel"
+        }
+      ],
+      "kev_date_added": "2026-10-26",
+      "kev_due_date": "2026-10-29",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-22-php-web-server-spawning-shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-22-php-web-server-spawning-shell",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-10-28-php2shell-fragnesia-chain",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-php2shell-fragnesia-chain",
+          "match": [
+            "link",
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-682",
+      "alert_post_id": 682,
+      "title": "Chrome 156: FileSystem RCE outside the sandbox (CVE-2026-118306)",
+      "alert_url": "https://cyber-threat.net/chrome-156-cve-2026-118306-filesystem-sandbox-escape/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-30T08:54:16.000Z",
+      "cve_ids": [
+        "CVE-2026-118306",
+        "CVE-2026-118331",
+        "CVE-2026-118348",
+        "CVE-2026-118344",
+        "CVE-2026-76024"
+      ],
+      "vendor_product": "Google Chrome &lt;156.0.8078.79 (Linux) / &lt;156.0.8078.79/.80 (Windows, Mac); prior train 156.0.8078.73/.74 (CVE-2026-118306)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CISA ADP CVSS 3.1 9.6 lead; Chromium Critical ×4; Edge: MSRC entry 31 Oct)",
+      "status": "Critical. Patch available",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-118306",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-118331",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-118348",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-118344",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-76024",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-646",
+      "alert_post_id": 646,
+      "title": "Ivanti Connect Secure CVE-2026-104935: auth bypass to RCE",
+      "alert_url": "https://cyber-threat.net/ivanti-connect-secure-cve-2026-104935-auth-bypass/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-30T16:41:31.000Z",
+      "cve_ids": [
+        "CVE-2026-104935",
+        "CVE-2026-111357",
+        "CVE-2026-118527"
+      ],
+      "vendor_product": "Ivanti Connect Secure 22.8R2.4 / 25.1.1.1 / 25.1.2.2 and prior",
+      "kev_vendor": [
+        "Ivanti"
+      ],
+      "kev_product": [
+        "Connect Secure"
+      ],
+      "severity": "High",
+      "severity_note": "High (Ivanti CVSS 3.1 8.6)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-104935",
+          "in_kev": true,
+          "date_added": "2026-10-13",
+          "due_date": "2026-10-16",
+          "ransomware_use": "Unknown",
+          "vendor": "Ivanti",
+          "product": "Connect Secure"
+        },
+        {
+          "cve": "CVE-2026-111357",
+          "in_kev": true,
+          "date_added": "2026-10-30",
+          "due_date": "2026-11-02",
+          "ransomware_use": "Unknown",
+          "vendor": "Ivanti",
+          "product": "Connect Secure"
+        },
+        {
+          "cve": "CVE-2026-118527",
+          "in_kev": true,
+          "date_added": "2026-10-30",
+          "due_date": "2026-11-13",
+          "ransomware_use": "Unknown",
+          "vendor": "Ivanti",
+          "product": "Connect Secure"
+        }
+      ],
+      "kev_date_added": "2026-10-13",
+      "kev_due_date": "2026-10-16",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-28-ivanti-ics-xdscgi",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-ivanti-ics-xdscgi",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-643",
+      "alert_post_id": 643,
+      "title": "BeyondTrust RS CVE-2026-102764: ARMORY CASTLE zero-day",
+      "alert_url": "https://cyber-threat.net/beyondtrust-remote-support-cve-2026-102764-armory-castle/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-30T17:54:24.000Z",
+      "cve_ids": [
+        "CVE-2026-102764"
+      ],
+      "vendor_product": "BeyondTrust Remote Support (self-hosted) ≤26.2.3; PRA patched out of caution",
+      "kev_vendor": [
+        "BeyondTrust"
+      ],
+      "kev_product": [
+        "Remote Support"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (NVD CVSS 4.0 9.3)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-102764",
+          "in_kev": true,
+          "date_added": "2026-10-16",
+          "due_date": "2026-10-19",
+          "ransomware_use": "Unknown",
+          "vendor": "BeyondTrust",
+          "product": "Remote Support"
+        }
+      ],
+      "kev_date_added": "2026-10-16",
+      "kev_due_date": "2026-10-19",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-28-beyondtrust-sawfly-bareclaw",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-beyondtrust-sawfly-bareclaw",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-580",
+      "alert_post_id": 580,
+      "title": "Oracle EBS CVE-2026-101767: probes hit SQLi-to-RCE",
+      "alert_url": "https://cyber-threat.net/oracle-ebs-cve-2026-101767-probes-sqli-rce/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-29T22:20:22.000Z",
+      "cve_ids": [
+        "CVE-2026-101767"
+      ],
+      "vendor_product": "Oracle E-Business Suite (Application Object Library Core)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8)",
+      "status": "Exploitation attempts observed",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [
+        {
+          "cve": "CVE-2026-101767",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-575",
+      "alert_post_id": 575,
+      "title": "Patch now: Apple KEV flaw, MLflow RCE, eight Aruba 10.0s",
+      "alert_url": "https://cyber-threat.net/patch-now-apple-kev-mlflow-aruba/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-30T17:54:33.000Z",
+      "cve_ids": [
+        "CVE-2026-86950",
+        "CVE-2026-116692",
+        "CVE-2026-79844",
+        "CVE-2026-79845",
+        "CVE-2026-79846",
+        "CVE-2026-79847",
+        "CVE-2026-79848",
+        "CVE-2026-79849",
+        "CVE-2026-79850",
+        "CVE-2026-79851"
+      ],
+      "vendor_product": "Apple (CoreGraphics); MLflow; HPE Aruba AOS (HPESBNW05162)",
+      "kev_vendor": [
+        "Apple"
+      ],
+      "kev_product": [
+        "Multiple Products"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (Apple KEV; MLflow CVSS 9.8; Aruba CVSS 10.0)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-86950",
+          "in_kev": true,
+          "date_added": "2026-09-29",
+          "due_date": "2026-10-13",
+          "ransomware_use": "Unknown",
+          "vendor": "Apple",
+          "product": "Multiple Products"
+        },
+        {
+          "cve": "CVE-2026-116692",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79844",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79845",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79846",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79847",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79848",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79849",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79850",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-79851",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "2026-09-29",
+      "kev_due_date": "2026-10-13",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-28-mlflow-scorer-invoke",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-mlflow-scorer-invoke",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-568",
+      "alert_post_id": 568,
+      "title": "PeopleSoft CVE-2026-35273: SSRF to RCE, still mass-exploited",
+      "alert_url": "https://cyber-threat.net/peoplesoft-cve-2026-35273-ssrf-rce-mass-exploited/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-10-28",
+      "post_modified": "2026-11-30T17:54:53.000Z",
+      "cve_ids": [
+        "CVE-2026-35273"
+      ],
+      "vendor_product": "Oracle PeopleSoft Enterprise PeopleTools 8.61 and 8.62",
+      "kev_vendor": [
+        "Oracle"
+      ],
+      "kev_product": [
+        "PeopleSoft Enterprise PeopleTools"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (Oracle CVSS 3.1 9.8)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-35273",
+          "in_kev": true,
+          "date_added": "2026-06-12",
+          "due_date": "2026-06-15",
+          "ransomware_use": "Known",
+          "vendor": "Oracle",
+          "product": "PeopleSoft Enterprise PeopleTools"
+        }
+      ],
+      "kev_date_added": "2026-06-12",
+      "kev_due_date": "2026-06-15",
+      "kev_ransomware_use": "Known",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-28-peoplesoft-psigw-psemhub",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-peoplesoft-psigw-psemhub",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-515",
+      "alert_post_id": 515,
+      "title": "Magento PolyShell CVE-2026-48356: KEV and webshell hunt",
+      "alert_url": "https://cyber-threat.net/adobe-commerce-magento-cve-2026-48356-polyshell-exploited/",
+      "published_date": "2026-10-28",
+      "last_updated": "2026-10-27",
+      "post_modified": "2026-11-30T11:54:59.000Z",
+      "cve_ids": [
+        "CVE-2026-48356"
+      ],
+      "vendor_product": "Adobe Commerce and Magento Open Source (APSB26-73)",
+      "kev_vendor": [
+        "Adobe"
+      ],
+      "kev_product": [
+        "Commerce and Magento"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (NVD 9.3; Adobe 9.6)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-48356",
+          "in_kev": true,
+          "date_added": "2026-10-27",
+          "due_date": "2026-11-10",
+          "ransomware_use": "Unknown",
+          "vendor": "Adobe",
+          "product": "Commerce and Magento"
+        }
+      ],
+      "kev_date_added": "2026-10-27",
+      "kev_due_date": "2026-11-10",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-27-magento-cms-loader-domains",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-27-magento-cms-loader-domains",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-10-27-magento-polyshell-webshell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-27-magento-polyshell-webshell",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-497",
+      "alert_post_id": 497,
+      "title": "testmetest npm worm: check for .github/init.js and AI-assistant hooks, and remove persistence before you revoke tokens",
+      "alert_url": "https://cyber-threat.net/testmetest-npm-worm-github-init-js-hooks/",
+      "published_date": "2026-10-27",
+      "last_updated": "2026-10-27",
+      "post_modified": "2026-11-29T22:26:44.000Z",
+      "cve_ids": [],
+      "vendor_product": "npm: 14 testmetest and @iobandamwer packages (now removed); 42 third-party GitHub repositories with .github/init.js IDE and AI-assistant hooks",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (credential theft, self-propagation and a home-folder wiper; no CVSS, malware advisories only)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-27-testmetest-ide-hook-loader",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-27-testmetest-ide-hook-loader",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-434",
+      "alert_post_id": 434,
+      "title": "Node2Shell (CVE-2026-111497): patch Node.js, .NET and anything else that decodes Brotli",
+      "alert_url": "https://cyber-threat.net/node2shell-brotli-cve-2026-111497/",
+      "published_date": "2026-10-26",
+      "last_updated": "2026-11-02",
+      "post_modified": "2026-11-29T22:25:26.000Z",
+      "cve_ids": [
+        "CVE-2026-111497"
+      ],
+      "vendor_product": "Google Brotli 1.0.3 to 1.2.0: Node.js, .NET, PowerShell, Python, Bun, Envoy, Istio",
+      "kev_vendor": [
+        "Google"
+      ],
+      "kev_product": [
+        "Brotli"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CNA CVSS 4.0 9.2; Node.js High; Microsoft CVSS 3.1 8.1; MSRC entry 31 Oct)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-111497",
+          "in_kev": true,
+          "date_added": "2026-10-27",
+          "due_date": "2026-11-10",
+          "ransomware_use": "Unknown",
+          "vendor": "Google",
+          "product": "Brotli"
+        }
+      ],
+      "kev_date_added": "2026-10-27",
+      "kev_due_date": "2026-11-10",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-26-node2shell-brotli",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-26-node2shell-brotli",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-425",
+      "alert_post_id": 425,
+      "title": "Siemens Software Center CVE-2026-110936: attackers bring their own signed old copy",
+      "alert_url": "https://cyber-threat.net/siemens-software-center-cve-2026-110936-romulus-clickfix/",
+      "published_date": "2026-10-26",
+      "last_updated": "2026-10-26",
+      "post_modified": "2026-11-29T22:24:35.000Z",
+      "cve_ids": [
+        "CVE-2026-110936"
+      ],
+      "vendor_product": "Siemens: Software Center (Windows), before V4.0.9.8",
+      "kev_vendor": [
+        "Siemens"
+      ],
+      "kev_product": [
+        "Software Center"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 4.0 8.4; CVSS 3.1 6.7 Medium; local, high privileges)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-110936",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-11-03",
+          "ransomware_use": "Unknown",
+          "vendor": "Siemens",
+          "product": "Software Center"
+        }
+      ],
+      "kev_date_added": "2026-10-20",
+      "kev_due_date": "2026-11-03",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-424",
+      "alert_post_id": 424,
+      "title": "SiteGuard Server Edition CVE-2026-106931: exploited, save the diagnostics before you patch",
+      "alert_url": "https://cyber-threat.net/siteguard-server-edition-cve-2026-106931-exploited/",
+      "published_date": "2026-10-26",
+      "last_updated": "2026-10-26",
+      "post_modified": "2026-11-29T22:20:50.000Z",
+      "cve_ids": [
+        "CVE-2026-106931"
+      ],
+      "vendor_product": "EG Secure Solutions: SiteGuard Server Edition (Ver2.20 and later)",
+      "kev_vendor": [
+        "EG Secure Solutions"
+      ],
+      "kev_product": [
+        "SiteGuard Server Edition"
+      ],
+      "severity": "High",
+      "severity_note": "High (CVSS 4.0 8.5; local attacker with low privileges)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-106931",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-10-23",
+          "ransomware_use": "Unknown",
+          "vendor": "EG Secure Solutions",
+          "product": "SiteGuard Server Edition"
+        }
+      ],
+      "kev_date_added": "2026-10-20",
+      "kev_due_date": "2026-10-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-423",
+      "alert_post_id": 423,
+      "title": "Collabora built-in CODE Server CVE-2026-110447: exploited on Nextcloud, upgrade or remove the app",
+      "alert_url": "https://cyber-threat.net/collabora-built-in-code-server-cve-2026-110447-nextcloud-exploited/",
+      "published_date": "2026-10-26",
+      "last_updated": "2026-10-26",
+      "post_modified": "2026-11-29T22:24:43.000Z",
+      "cve_ids": [
+        "CVE-2026-110447"
+      ],
+      "vendor_product": "Collabora: Online Built-in CODE Server (Nextcloud richdocumentscode app)",
+      "kev_vendor": [
+        "Collabora"
+      ],
+      "kev_product": [
+        "Collabora Online - Built-in CODE Server"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 4.0 9.2; exploitable only while the built-in CODE server is not running)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-110447",
+          "in_kev": true,
+          "date_added": "2026-10-23",
+          "due_date": "2026-10-26",
+          "ransomware_use": "Unknown",
+          "vendor": "Collabora",
+          "product": "Collabora Online - Built-in CODE Server"
+        }
+      ],
+      "kev_date_added": "2026-10-23",
+      "kev_due_date": "2026-10-26",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-422",
+      "alert_post_id": 422,
+      "title": "Arista VeloCloud Orchestrator CVE-2026-114625: exploited, patch on-prem VCO now",
+      "alert_url": "https://cyber-threat.net/arista-velocloud-orchestrator-cve-2026-114625-exploited/",
+      "published_date": "2026-10-26",
+      "last_updated": "2026-10-26",
+      "post_modified": "2026-11-29T22:26:15.000Z",
+      "cve_ids": [
+        "CVE-2026-114625"
+      ],
+      "vendor_product": "Arista: VeloCloud Orchestrator on-prem (5.2, 6.1 and 6.4 trains)",
+      "kev_vendor": [
+        "Arista"
+      ],
+      "kev_product": [
+        "VeloCloud Orchestrator"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-114625",
+          "in_kev": true,
+          "date_added": "2026-10-23",
+          "due_date": "2026-10-26",
+          "ransomware_use": "Unknown",
+          "vendor": "Arista",
+          "product": "VeloCloud Orchestrator"
+        }
+      ],
+      "kev_date_added": "2026-10-23",
+      "kev_due_date": "2026-10-26",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-315",
+      "alert_post_id": 315,
+      "title": "Arista EOS CVE-2026-7473: still unfixed, and no fix is coming",
+      "alert_url": "https://cyber-threat.net/arista-eos-cve-2026-7473-no-fix-coming/",
+      "published_date": "2026-10-24",
+      "last_updated": "2026-10-24",
+      "post_modified": "2026-11-29T22:25:36.000Z",
+      "cve_ids": [
+        "CVE-2026-7473"
+      ],
+      "vendor_product": "Arista: EOS on 7020R, 7280R/R2, 7500R/R2 (limited: 7280R3, 7500R3, 7800R3)",
+      "kev_vendor": [
+        "Arista"
+      ],
+      "kev_product": [
+        "Extensible Operating System"
+      ],
+      "severity": "Medium",
+      "severity_note": "Medium",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-7473",
+          "in_kev": true,
+          "date_added": "2026-06-09",
+          "due_date": "2026-06-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Arista",
+          "product": "Extensible Operating System"
+        }
+      ],
+      "kev_date_added": "2026-06-09",
+      "kev_due_date": "2026-06-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-24-arista-cve-2026-7473",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-24-arista-cve-2026-7473",
+          "match": [
+            "link",
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-310",
+      "alert_post_id": 310,
+      "title": "LiteLLM 1.107.0 was poisoned: rotate every secret it could reach",
+      "alert_url": "https://cyber-threat.net/litellm-1-107-0-poisoned-rotate-secrets/",
+      "published_date": "2026-10-24",
+      "last_updated": "2026-10-24",
+      "post_modified": "2026-11-29T22:28:03.000Z",
+      "cve_ids": [],
+      "vendor_product": "BerriAI: LiteLLM 1.107.0 (PyPI, Docker Hub, GHCR)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "alert_status"
+      ],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-31-litellm-11070-startup-hooks",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-31-litellm-11070-startup-hooks",
+          "match": [
+            "link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-114",
+      "alert_post_id": 114,
+      "title": "SafePay: joint advisory on a ransomware crew with 600-plus victims",
+      "alert_url": "https://cyber-threat.net/safepay-ransomware-joint-advisory-aa26-293a/",
+      "published_date": "2026-10-23",
+      "last_updated": "2026-10-23",
+      "post_modified": "2026-11-29T22:28:39.000Z",
+      "cve_ids": [
+        "CVE-2020-3259",
+        "CVE-2023-20269",
+        "CVE-2023-27532",
+        "CVE-2024-40711",
+        "CVE-2024-40766"
+      ],
+      "vendor_product": "Cisco ASA, Veeam Backup & Replication, SonicWall (SafePay ransomware)",
+      "kev_vendor": [
+        "Cisco",
+        "SonicWall",
+        "Veeam"
+      ],
+      "kev_product": [
+        "Adaptive Security Appliance (ASA) and Firepower Threat Defense (FTD)",
+        "Adaptive Security Appliance and Firepower Threat Defense",
+        "Backup & Replication",
+        "SonicOS"
+      ],
+      "severity": "High",
+      "severity_note": "High (major ransomware campaign)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2020-3259",
+          "in_kev": true,
+          "date_added": "2024-02-15",
+          "due_date": "2024-03-07",
+          "ransomware_use": "Known",
+          "vendor": "Cisco",
+          "product": "Adaptive Security Appliance (ASA) and Firepower Threat Defense (FTD)"
+        },
+        {
+          "cve": "CVE-2023-20269",
+          "in_kev": true,
+          "date_added": "2023-09-13",
+          "due_date": "2023-10-04",
+          "ransomware_use": "Known",
+          "vendor": "Cisco",
+          "product": "Adaptive Security Appliance and Firepower Threat Defense"
+        },
+        {
+          "cve": "CVE-2023-27532",
+          "in_kev": true,
+          "date_added": "2023-08-22",
+          "due_date": "2023-09-12",
+          "ransomware_use": "Known",
+          "vendor": "Veeam",
+          "product": "Backup & Replication"
+        },
+        {
+          "cve": "CVE-2024-40711",
+          "in_kev": true,
+          "date_added": "2024-10-17",
+          "due_date": "2024-11-07",
+          "ransomware_use": "Known",
+          "vendor": "Veeam",
+          "product": "Backup & Replication"
+        },
+        {
+          "cve": "CVE-2024-40766",
+          "in_kev": true,
+          "date_added": "2024-09-09",
+          "due_date": "2024-09-30",
+          "ransomware_use": "Known",
+          "vendor": "SonicWall",
+          "product": "SonicOS"
+        }
+      ],
+      "kev_date_added": "2023-08-22",
+      "kev_due_date": "2023-09-12",
+      "kev_ransomware_use": "Known",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-108",
+      "alert_post_id": 108,
+      "title": "Plex2Shell is being exploited: patch Plex, then assume compromise",
+      "alert_url": "https://cyber-threat.net/plex2shell-exploited-patch-plex-assume-compromise/",
+      "published_date": "2026-10-23",
+      "last_updated": "2026-11-07",
+      "post_modified": "2026-11-30T16:41:10.000Z",
+      "cve_ids": [
+        "CVE-2026-96652",
+        "CVE-2026-96654",
+        "CVE-2026-96655",
+        "CVE-2026-96656"
+      ],
+      "vendor_product": "Plex: Plex Media Server",
+      "kev_vendor": [
+        "Plex"
+      ],
+      "kev_product": [
+        "Media Server"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (chain scored 9.8 by the researcher)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-96652",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-11-03",
+          "ransomware_use": "Unknown",
+          "vendor": "Plex",
+          "product": "Media Server"
+        },
+        {
+          "cve": "CVE-2026-96654",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-10-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Plex",
+          "product": "Media Server"
+        },
+        {
+          "cve": "CVE-2026-96655",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-11-03",
+          "ransomware_use": "Unknown",
+          "vendor": "Plex",
+          "product": "Media Server"
+        },
+        {
+          "cve": "CVE-2026-96656",
+          "in_kev": true,
+          "date_added": "2026-10-20",
+          "due_date": "2026-10-23",
+          "ransomware_use": "Unknown",
+          "vendor": "Plex",
+          "product": "Media Server"
+        }
+      ],
+      "kev_date_added": "2026-10-20",
+      "kev_due_date": "2026-10-23",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-75",
+      "alert_post_id": 75,
+      "title": "ConnectWise Cloud Backup: Storm-0940 and an AI-paced supply-chain attack",
+      "alert_url": "https://cyber-threat.net/connectwise-cloud-backup-storm-0940-oauth-supply-chain/",
+      "published_date": "2026-10-23",
+      "last_updated": "2026-10-23",
+      "post_modified": "2026-11-29T22:28:21.000Z",
+      "cve_ids": [],
+      "vendor_product": "ConnectWise: Cloud Backup (formerly SkyKick)",
+      "kev_vendor": [],
+      "kev_product": [],
+      "severity": "Critical",
+      "severity_note": "Critical (supply-chain compromise)",
+      "status": "Mitigated",
+      "exploited": null,
+      "exploited_sources": [],
+      "in_kev": false,
+      "kev": [],
+      "kev_date_added": "",
+      "kev_due_date": "",
+      "kev_ransomware_use": "",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
+    {
+      "id": "ctnet-alert-6",
+      "alert_post_id": 6,
+      "title": "PHP2Shell: patch PHP now, then go hunting",
+      "alert_url": "https://cyber-threat.net/php2shell-patch-php-now-then-go-hunting/",
+      "published_date": "2026-10-22",
+      "last_updated": "2026-10-27",
+      "post_modified": "2026-11-30T16:34:08.000Z",
+      "cve_ids": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "vendor_product": "PHP: PHP 8.2 to 8.5",
+      "kev_vendor": [
+        "PHP Group"
+      ],
+      "kev_product": [
+        "PHP"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS v4.0 9.2 per PHP; NVD v3.1 9.8 for CVE-2026-109618)",
+      "status": "Actively exploited",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-109618",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        },
+        {
+          "cve": "CVE-2026-109619",
+          "in_kev": true,
+          "date_added": "2026-10-26",
+          "due_date": "2026-10-29",
+          "ransomware_use": "Unknown",
+          "vendor": "PHP Group",
+          "product": "PHP"
+        }
+      ],
+      "kev_date_added": "2026-10-26",
+      "kev_due_date": "2026-10-29",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.11.30",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-10-22-php-web-server-spawning-shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-22-php-web-server-spawning-shell",
+          "match": [
+            "link",
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-10-28-php2shell-fragnesia-chain",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-10-28-php2shell-fragnesia-chain",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    }
+  ]
+}
