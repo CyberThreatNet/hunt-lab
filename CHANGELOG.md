@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**ATT&CK coverage map (1 December 2026)**
+- `scripts/attack_coverage.py` reads the `attack.t` tags on every Sigma rule and writes `attack/coverage.json` and `attack/README.md`: each MITRE ATT&CK technique the rules cover, grouped by tactic, with the rules and hunt packs behind it.
+- `attack/attack-techniques.json`: a compact copy of the ATT&CK Enterprise technique names (v20.1); refresh with `--refresh-techniques`.
+- CI fails if the coverage files are stale or a tag is not a current technique. Offline tests in `scripts/tests/test_attack_coverage.py`.
+
 **React2Keys: Node.js env and .env secret theft after React2Shell (1 December 2026)**
 - `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/`
 - Sigma for the SSH foothold key and comment CloudSEK published, Sigma and KQL for a Node.js process collecting `.env` files through a child tool, a read-only host check, and a key-rotation checklist. Companion Alert is in review on Cyber-Threat.net.
