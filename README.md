@@ -21,6 +21,8 @@ Repository: <https://github.com/CyberThreatNet/hunt-lab>
 
 | Date | Hunt | CVE | ATT&CK | Write-up | Folder |
 |---|---|---|---|---|---|
+| 2026-12-01 | React2Keys: theft of env and .env secrets after React2Shell | CVE-2025-55182 | T1190, T1552.001, T1098.004 | In review | [`2026-12-01-react2keys-nodejs-env-secret-theft`](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) |
+| 2026-12-01 | Cacti 4HTTP2SHELL: settings_user audit (GHSA-5x85-g4vc-gq53) | None | T1190, T1078 | In review | [`2026-12-01-cacti-4http2shell-settings-audit`](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) |
 | 2026-11-22 | MONAI Label CVE-2026-133968: exposure checklist and Amazon indicators | CVE-2026-133968 | T1190 | [Article](https://cyber-threat.net/monai-label-cve-2026-133968/) | [`2026-11-22-monai-label-cve-2026-133968-exposure`](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) |
 | 2026-11-21 | SAP NetWeaver Enterprise Portal CVE-2025-42884: inventory and exposure checklist | CVE-2025-42884 | T1190 | [Article](https://cyber-threat.net/sap-netweaver-portal-cve-2025-42884-kev/) | [`2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory`](hunts/2026/2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory/) |
 | 2026-11-20 | Cisco Expressway CVE-2026-76466: erlang.log nodeup and unexpected cluster or admin protocol traffic | CVE-2026-76466 | T1190, T1059.006, T1046, T1021.002, T1021.006, T1213.003 | [Article](https://cyber-threat.net/cisco-expressway-cve-2026-76466-exploited/) | [`2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup`](hunts/2026/2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup/) |
@@ -108,6 +110,8 @@ hunt-lab/
 
 | Date | Hunt | ATT&CK | Status |
 |---|---|---|---|
+| 2026-12-01 | [React2Keys: theft of env and .env secrets after React2Shell](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) | T1190, T1552.001, T1098.004 | Experimental, draft, untested |
+| 2026-12-01 | [Cacti 4HTTP2SHELL: settings_user audit (GHSA-5x85-g4vc-gq53)](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) | T1190, T1078 | Experimental, draft, untested |
 | 2026-11-22 | [MONAI Label CVE-2026-133968: exposure checklist and Amazon indicators](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) | T1190 | Experimental, draft, untested |
 | 2026-11-21 | [SAP NetWeaver Enterprise Portal CVE-2025-42884: inventory and exposure checklist](hunts/2026/2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory/) | T1190 | Experimental, draft, untested |
 | 2026-11-20 | [Cisco Expressway CVE-2026-76466: erlang.log nodeup and unexpected cluster or admin protocol traffic](hunts/2026/2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup/) | T1190, T1059.006, T1046, T1021.002, T1021.006, T1213.003 | Experimental, draft, untested |
@@ -269,6 +273,8 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle](hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/) | CVE-2026-123890 | Yes | 2026-11-20 | 2026-11-23 | Unknown | 0.05009 | 93.02 | 2026-11-26 (KEV catalogue 2026.11.25) |
 | [2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory](hunts/2026/2026-11-21-sap-netweaver-portal-cve-2025-42884-inventory/) | CVE-2025-42884 | Yes | 2026-11-20 | 2026-11-23 | Unknown | 0.01102 | 65.31 | 2026-11-26 (KEV catalogue 2026.11.25) |
 | [2026-11-22-monai-label-cve-2026-133968-exposure](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) | CVE-2026-133968 | Yes | 2026-11-23 | 2026-11-26 | Unknown | 0.27157 | 98.50 | 2026-11-26 (KEV catalogue 2026.11.25) |
+| [2026-12-01-cacti-4http2shell-settings-audit](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) | n/a (no CVE) | n/a | | | | | | |
+| [2026-12-01-react2keys-nodejs-env-secret-theft](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) | CVE-2025-55182 | Yes | 2025-12-05 | 2025-12-12 | Known | 0.53814 | 99.24 | 2026-12-01 (KEV catalogue 2026.11.30) |
 
 <!-- kev-epss:end -->
 

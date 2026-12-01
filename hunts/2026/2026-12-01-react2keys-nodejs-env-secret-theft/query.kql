@@ -1,0 +1,47 @@
+// Cyber-Threat.net Hunt Lab, 1 December 2026. MIT licence.
+// React2Keys / CVE-2025-55182. Draft for review: untested against a live tenant.
+// IOC strings were published by CloudSEK. They were not invented.
+
+// ATT&CK Technique: T1098.004 SSH Authorized Keys
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FileName == "authorized_keys" or FolderPath has @".ssh"
+| where FolderPath has @"/.ssh" or FolderPath has @".ssh\"
+| where FileName == "authorized_keys"
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine, AccountName
+
+// ATT&CK Technique: T1098.004 SSH Authorized Keys
+// Requires a source that logs file content or command lines. CloudSEK IOC.
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FileName == "authorized_keys"
+| where InitiatingProcessCommandLine has "bluelocale-foothold"
+    or InitiatingProcessCommandLine has "AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3"
+| project Timestamp, DeviceName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine, AccountName
+
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessCommandLine has "authorized_keys"
+| where ProcessCommandLine has "bluelocale-foothold"
+    or ProcessCommandLine has "AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, AccountName
+
+// ATT&CK Technique: T1552.001 Credentials In Files
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in ("node", "node.exe", "nodejs")
+| where FileName in ("sh", "bash", "dash", "zsh", "busybox", "curl", "wget", "scp", "sftp", "tar", "cat", "head", "awk", "perl", "python", "python3", "nc", "ncat", "socat", "cmd.exe", "powershell.exe", "pwsh.exe", "curl.exe", "tar.exe")
+| where ProcessCommandLine has "/.env"
+    or ProcessCommandLine has @"\.env"
+    or ProcessCommandLine has " .env"
+    or ProcessCommandLine has "=.env"
+    or ProcessCommandLine has '".env'
+    or ProcessCommandLine has "'.env"
+    or ProcessCommandLine has ".env."
+    or ProcessCommandLine has ".env "
+| where InitiatingProcessCommandLine !startswith "npm "
+    and InitiatingProcessCommandLine !startswith "npx "
+    and InitiatingProcessCommandLine !has "npm-cli.js"
+    and InitiatingProcessCommandLine !has "npx-cli.js"
+    and InitiatingProcessCommandLine !has "node-gyp"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, AccountName
