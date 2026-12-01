@@ -23,9 +23,10 @@ Usage:
   python scripts/alert_tracker_feed.py [--out DIR] [--previous DIR]
   python scripts/alert_tracker_feed.py --fixtures DIR --out DIR   (offline, for tests)
 
---previous DIR: if the rows are unchanged since the feed in DIR, the files
-in DIR are copied as they are (same generated_at), so the data branch only
-gets a commit when the data really changes.
+--previous DIR: if the rows are unchanged since the feed in DIR, generated_at
+and the CSV and STIX files are kept as they are. last_checked is set to now
+so the published JSON shows the feed was checked, even when the rows did not
+change.
 
 Exit codes: 0 ok, 2 a live source failed (nothing written), 4 output failed validation.
 """
@@ -55,7 +56,7 @@ KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulner
 REPO_URL = "https://github.com/CyberThreatNet/hunt-lab"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 LICENCE = "CC BY 4.0"
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
 ATTRIBUTION = ("Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), "
@@ -308,7 +309,7 @@ def rows_hash(rows):
     return hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def build_feed(rows, src, generated_at):
+def build_feed(rows, src, generated_at, last_checked):
     kev = src["kev"]
     return {
         "feed": "Cyber-Threat.net Alert Tracker",
@@ -321,6 +322,7 @@ def build_feed(rows, src, generated_at):
         "licence_url": LICENCE_URL,
         "attribution": ATTRIBUTION,
         "generated_at": generated_at,
+        "last_checked": last_checked,
         "data_sha256": rows_hash(rows),
         "sources": {
             "alerts": src["alerts_source"],
@@ -507,21 +509,33 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
+    now = a.generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prev = Path(a.previous) if a.previous else None
     if prev and (prev / "alert-tracker.json").exists():
         try:
             old = json.loads((prev / "alert-tracker.json").read_text(encoding="utf-8"))
-            if old.get("data_sha256") == rows_hash(rows) and old.get("schema_version") == SCHEMA_VERSION:
-                for n in ("alert-tracker.json", "alert-tracker.csv", "alert-tracker.stix.json"):
-                    shutil.copy2(prev / n, out / n)
+            if old.get("data_sha256") == rows_hash(rows):
+                old["last_checked"] = now
+                old["schema_version"] = SCHEMA_VERSION
+                (out / "alert-tracker.json").write_text(
+                    json.dumps(old, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                for n in ("alert-tracker.csv", "alert-tracker.stix.json"):
+                    if (prev / n).exists():
+                        shutil.copy2(prev / n, out / n)
                 (out / "qa.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
-                print(f"unchanged: {len(rows)} rows, data_sha256 {old['data_sha256'][:12]}")
+                problems = validate(out, repo / "feed" / "alert-tracker.schema.json")
+                if problems:
+                    print("ERROR: feed failed validation:\n  " + "\n  ".join(problems[:50]), file=sys.stderr)
+                    return 4
+                print(
+                    f"rows unchanged: {len(rows)} rows, data_sha256 {old['data_sha256'][:12]}, "
+                    f"generated_at {old.get('generated_at')}, last_checked {now}"
+                )
                 return 0
         except Exception as e:
             print(f"note: could not compare with previous feed ({e}); writing fresh files")
 
-    generated_at = a.generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    feed = build_feed(rows, src, generated_at)
+    feed = build_feed(rows, src, now, now)
     posts_by_id = {p["id"]: p for p in src["posts"]}
     (out / "alert-tracker.json").write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "alert-tracker.csv").write_text(to_csv(rows), encoding="utf-8")

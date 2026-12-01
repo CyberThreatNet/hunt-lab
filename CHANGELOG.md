@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Alert Tracker feed: last_checked (1 December 2026)**
+- The published JSON now has `last_checked` (schema 1.1): the UTC time of the last successful build from live sources. `generated_at` stays as the time the row data last changed. If a scheduled run finds no row changes, the data branch still gets a commit so `last_checked` is visible; CSV and STIX are left as they are.
+
 **ATT&CK coverage map (1 December 2026)**
 - `scripts/attack_coverage.py` reads the `attack.t` tags on every Sigma rule and writes `attack/coverage.json` and `attack/README.md`: each MITRE ATT&CK technique the rules cover, grouped by tactic, with the rules and hunt packs behind it.
 - `attack/attack-techniques.json`: a compact copy of the ATT&CK Enterprise technique names (v20.1); refresh with `--refresh-techniques`.

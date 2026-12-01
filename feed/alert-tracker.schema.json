@@ -5,7 +5,7 @@
   "description": "One row per Alert on https://cyber-threat.net/alert-tracker/. Licensed CC BY 4.0, attribution to Cyber-Threat.net. Fields with no source are empty strings, null or empty lists, never guesses.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["feed", "schema_version", "schema", "documentation", "publisher", "homepage", "licence", "licence_url", "attribution", "generated_at", "data_sha256", "sources", "row_count", "rows"],
+  "required": ["feed", "schema_version", "schema", "documentation", "publisher", "homepage", "licence", "licence_url", "attribution", "generated_at", "last_checked", "data_sha256", "sources", "row_count", "rows"],
   "properties": {
     "feed": {"const": "Cyber-Threat.net Alert Tracker"},
     "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
@@ -16,7 +16,8 @@
     "licence": {"const": "CC BY 4.0"},
     "licence_url": {"const": "https://creativecommons.org/licenses/by/4.0/"},
     "attribution": {"type": "string", "minLength": 10},
-    "generated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "generated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "UTC time the row data last changed (when data_sha256 last changed)."},
+    "last_checked": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "UTC time of the last successful build from live sources, even if the rows did not change."},
     "data_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "sources": {
       "type": "object",
