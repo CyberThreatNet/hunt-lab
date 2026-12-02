@@ -4,7 +4,10 @@ name: Alert Tracker feed
 # publishes it to the alert-tracker-data branch. Pull requests build and validate only.
 on:
   schedule:
-    - cron: "20 5,11,17,23 * * *"
+    - cron: "7 5 * * *"
+    - cron: "7 11 * * *"
+    - cron: "7 17 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch:
   pull_request:
     paths:
