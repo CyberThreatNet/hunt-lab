@@ -8,7 +8,7 @@ A machine-readable copy of the [Cyber-Threat.net Alert Tracker](https://cyber-th
 | `alert-tracker.csv` | CSV, UTF-8, one row per Alert | spreadsheets, SIEM lookup tables |
 | `alert-tracker.stix.json` | STIX 2.1 bundle | threat intelligence platforms (OpenCTI, MISP and others) |
 
-The files are rebuilt from live sources four times a day (05:20, 11:20, 17:20 and 23:20 UTC) and published on the `alert-tracker-data` branch of this repository. A new commit is only made when the data changes. The JSON schema is [`alert-tracker.schema.json`](alert-tracker.schema.json).
+The files are rebuilt from live sources four times a day (05:13, 11:13, 17:13 and 23:13 UTC) and published on the `alert-tracker-data` branch of this repository. A new commit is only made when the data changes. The JSON schema is [`alert-tracker.schema.json`](alert-tracker.schema.json).
 
 Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Cyber-Threat.net Alert Tracker" with a link to https://cyber-threat.net/alert-tracker/. See [LICENSE.md](LICENSE.md).
 
