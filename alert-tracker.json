@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-02T16:54:56Z",
-  "data_sha256": "c0951994c732fc3c07e24d8a8070a5fc7f0993f6b63efa346f9e4dd399571579",
+  "generated_at": "2026-12-03T16:21:38Z",
+  "data_sha256": "1d842e29a53a0e9adc1aa9cd39d4efd861bbc728ceb8323fd3876ba516e66544",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -27,7 +27,7 @@
       "alert_url": "https://cyber-threat.net/hfs-cve-2026-61500-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-02T15:43:40.000Z",
+      "post_modified": "2026-12-03T14:31:10.000Z",
       "cve_ids": [
         "CVE-2026-61500"
       ],
@@ -73,7 +73,7 @@
       "alert_url": "https://cyber-threat.net/typo3-cve-2026-125160-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-02T15:43:03.000Z",
+      "post_modified": "2026-12-03T14:31:30.000Z",
       "cve_ids": [
         "CVE-2026-125160"
       ],
@@ -119,7 +119,7 @@
       "alert_url": "https://cyber-threat.net/react2keys-cve-2025-55182-credential-theft/",
       "published_date": "2026-12-01",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-02T15:38:01.000Z",
+      "post_modified": "2026-12-03T14:31:49.000Z",
       "cve_ids": [
         "CVE-2025-55182"
       ],
@@ -173,7 +173,7 @@
       "alert_url": "https://cyber-threat.net/cacti-4http2shell-ghsa-5x85/",
       "published_date": "2026-12-01",
       "last_updated": "2026-12-01",
-      "post_modified": "2026-12-02T14:30:57.000Z",
+      "post_modified": "2026-12-03T14:32:21.000Z",
       "cve_ids": [],
       "vendor_product": "Cacti 1.2.31 and earlier",
       "kev_vendor": [],
@@ -202,7 +202,7 @@
       "alert_url": "https://cyber-threat.net/wp-rocket-cve-2026-125812-exploited/",
       "published_date": "2026-12-01",
       "last_updated": "2026-12-01",
-      "post_modified": "2026-12-02T14:31:07.000Z",
+      "post_modified": "2026-12-03T14:32:30.000Z",
       "cve_ids": [
         "CVE-2026-125812"
       ],
@@ -243,7 +243,7 @@
       "alert_url": "https://cyber-threat.net/digit-core-sql-injection-cve-2026-136706/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-02T14:32:46.000Z",
+      "post_modified": "2026-12-03T14:37:03.000Z",
       "cve_ids": [
         "CVE-2026-136706"
       ],
@@ -282,7 +282,7 @@
       "alert_url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-02T14:31:45.000Z",
+      "post_modified": "2026-12-03T14:35:51.000Z",
       "cve_ids": [
         "CVE-2026-120705",
         "CVE-2026-129243",
@@ -378,7 +378,7 @@
       "alert_url": "https://cyber-threat.net/mitel-micollab-zero-days-exploited/",
       "published_date": "2026-11-26",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-02T14:44:25.000Z",
+      "post_modified": "2026-12-03T14:46:16.000Z",
       "cve_ids": [
         "CVE-2026-133275",
         "CVE-2026-133303",
@@ -464,7 +464,7 @@
       "alert_url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
       "published_date": "2026-11-26",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-02T14:43:47.000Z",
+      "post_modified": "2026-12-03T14:45:57.000Z",
       "cve_ids": [
         "CVE-2026-103406"
       ],
@@ -510,7 +510,7 @@
       "alert_url": "https://cyber-threat.net/monai-label-cve-2026-133968/",
       "published_date": "2026-11-25",
       "last_updated": "2026-11-25",
-      "post_modified": "2026-12-02T14:46:08.000Z",
+      "post_modified": "2026-12-03T11:54:45.000Z",
       "cve_ids": [
         "CVE-2026-133968"
       ],
@@ -604,7 +604,7 @@
       "alert_url": "https://cyber-threat.net/drupal-core-cve-2026-132165-installer-exploited/",
       "published_date": "2026-11-25",
       "last_updated": "2026-12-01",
-      "post_modified": "2026-12-02T14:45:05.000Z",
+      "post_modified": "2026-12-03T14:50:34.000Z",
       "cve_ids": [
         "CVE-2026-132165",
         "CVE-2026-136716"
@@ -660,7 +660,7 @@
       "alert_url": "https://cyber-threat.net/azure-api-management-classic-secrets-exploited/",
       "published_date": "2026-11-24",
       "last_updated": "",
-      "post_modified": "2026-12-02T14:51:06.000Z",
+      "post_modified": "2026-12-03T14:51:12.000Z",
       "cve_ids": [],
       "vendor_product": "",
       "kev_vendor": [],
@@ -687,7 +687,7 @@
       "alert_url": "https://cyber-threat.net/nginx-http2-cve-2026-123007-123633/",
       "published_date": "2026-11-24",
       "last_updated": "2026-11-23",
-      "post_modified": "2026-12-02T14:52:34.000Z",
+      "post_modified": "2026-12-03T14:52:39.000Z",
       "cve_ids": [
         "CVE-2026-123007",
         "CVE-2026-123633",
@@ -825,7 +825,7 @@
       "alert_url": "https://cyber-threat.net/redcap-cve-2026-90817-exploited/",
       "published_date": "2026-11-22",
       "last_updated": "2026-11-22",
-      "post_modified": "2026-11-30T16:45:06.000Z",
+      "post_modified": "2026-12-03T08:53:55.000Z",
       "cve_ids": [
         "CVE-2026-90817"
       ],
@@ -870,7 +870,7 @@
       "alert_url": "https://cyber-threat.net/cisco-expressway-cve-2026-76466-exploited/",
       "published_date": "2026-11-22",
       "last_updated": "2026-11-23",
-      "post_modified": "2026-12-02T14:52:43.000Z",
+      "post_modified": "2026-12-03T14:52:48.000Z",
       "cve_ids": [
         "CVE-2026-76466"
       ],
@@ -925,7 +925,7 @@
       "alert_url": "https://cyber-threat.net/sap-netweaver-portal-cve-2025-42884-kev/",
       "published_date": "2026-11-22",
       "last_updated": "2026-11-22",
-      "post_modified": "2026-11-30T16:44:41.000Z",
+      "post_modified": "2026-12-03T08:52:15.000Z",
       "cve_ids": [
         "CVE-2025-42884"
       ],
@@ -979,7 +979,7 @@
       "alert_url": "https://cyber-threat.net/vmware-vcenter-cve-2026-123890-armory-castle/",
       "published_date": "2026-11-20",
       "last_updated": "2026-11-22",
-      "post_modified": "2026-12-02T14:51:47.000Z",
+      "post_modified": "2026-12-03T14:51:51.000Z",
       "cve_ids": [
         "CVE-2026-123890"
       ],
@@ -1189,7 +1189,7 @@
       "alert_url": "https://cyber-threat.net/cisa-kev-litellm-cve-2026-40217/",
       "published_date": "2026-11-19",
       "last_updated": "2026-11-19",
-      "post_modified": "2026-11-30T08:55:01.000Z",
+      "post_modified": "2026-12-03T08:52:26.000Z",
       "cve_ids": [
         "CVE-2026-40217",
         "CVE-2024-10441",
@@ -1287,7 +1287,7 @@
       "alert_url": "https://cyber-threat.net/apache-roller-cve-2026-129448-xml-rpc-rce-exploited/",
       "published_date": "2026-11-19",
       "last_updated": "2026-11-23",
-      "post_modified": "2026-12-02T11:54:51.000Z",
+      "post_modified": "2026-12-03T11:54:54.000Z",
       "cve_ids": [
         "CVE-2026-129448"
       ],
@@ -1333,7 +1333,7 @@
       "alert_url": "https://cyber-threat.net/java4shell-cve-2026-114938/",
       "published_date": "2026-11-18",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-02T15:38:18.000Z",
+      "post_modified": "2026-12-03T14:50:17.000Z",
       "cve_ids": [
         "CVE-2026-114938"
       ],
@@ -1429,7 +1429,7 @@
       "alert_url": "https://cyber-threat.net/puppet-server-cve-2026-115731-kev/",
       "published_date": "2026-11-18",
       "last_updated": "2026-11-18",
-      "post_modified": "2026-11-30T00:05:09.000Z",
+      "post_modified": "2026-12-03T08:52:35.000Z",
       "cve_ids": [
         "CVE-2026-115731"
       ],
@@ -1484,7 +1484,7 @@
       "alert_url": "https://cyber-threat.net/noisytcp-cve-2026-99288-linux-tcp-crash/",
       "published_date": "2026-11-17",
       "last_updated": "2026-11-17",
-      "post_modified": "2026-11-30T00:06:09.000Z",
+      "post_modified": "2026-12-03T08:52:52.000Z",
       "cve_ids": [
         "CVE-2026-99288"
       ],
@@ -1532,7 +1532,7 @@
       "alert_url": "https://cyber-threat.net/optimizely-supply-chain-attack-check-scripts/",
       "published_date": "2026-11-17",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-02T14:50:29.000Z",
+      "post_modified": "2026-12-03T14:50:26.000Z",
       "cve_ids": [
         "CVE-2026-132224"
       ],
@@ -1676,7 +1676,7 @@
       "alert_url": "https://cyber-threat.net/cisco-broadworks-cve-2026-20320-kev-xxe/",
       "published_date": "2026-11-16",
       "last_updated": "2026-11-16",
-      "post_modified": "2026-11-30T00:06:45.000Z",
+      "post_modified": "2026-12-03T08:54:05.000Z",
       "cve_ids": [
         "CVE-2026-20320"
       ],
@@ -1923,7 +1923,7 @@
       "alert_url": "https://cyber-threat.net/apache-httpd-cve-2026-119618-mod-http2-exposure-check/",
       "published_date": "2026-11-13",
       "last_updated": "2026-12-01",
-      "post_modified": "2026-12-02T14:54:26.000Z",
+      "post_modified": "2026-12-03T14:54:30.000Z",
       "cve_ids": [
         "CVE-2026-119618"
       ],
@@ -2022,7 +2022,7 @@
       "alert_url": "https://cyber-threat.net/php2shell-check-point-gateways-webshells-tsga-esxi-wiper/",
       "published_date": "2026-11-13",
       "last_updated": "2026-11-14",
-      "post_modified": "2026-12-02T14:50:55.000Z",
+      "post_modified": "2026-12-03T14:51:01.000Z",
       "cve_ids": [
         "CVE-2026-109618",
         "CVE-2026-109619",
@@ -2221,7 +2221,7 @@
       "alert_url": "https://cyber-threat.net/turla-cereal-exchange-government-mail-espionage/",
       "published_date": "2026-11-12",
       "last_updated": "2026-11-12",
-      "post_modified": "2026-12-02T14:53:30.000Z",
+      "post_modified": "2026-12-03T14:53:35.000Z",
       "cve_ids": [],
       "vendor_product": "Microsoft Exchange (Cereal toolset, reported by ESET)",
       "kev_vendor": [],
@@ -2365,7 +2365,7 @@
       "alert_url": "https://cyber-threat.net/november-2026-patch-tuesday-outlook-zero-day/",
       "published_date": "2026-11-11",
       "last_updated": "2026-11-11",
-      "post_modified": "2026-12-02T14:51:59.000Z",
+      "post_modified": "2026-12-03T14:52:03.000Z",
       "cve_ids": [
         "CVE-2026-124194"
       ],
@@ -2536,7 +2536,7 @@
       "alert_url": "https://cyber-threat.net/qubole-aws-trust-abuse-customer-secrets/",
       "published_date": "2026-11-10",
       "last_updated": "2026-11-10",
-      "post_modified": "2026-11-29T22:22:58.000Z",
+      "post_modified": "2026-12-03T08:54:21.000Z",
       "cve_ids": [],
       "vendor_product": "Qubole AWS integrations",
       "kev_vendor": [],
@@ -2571,7 +2571,7 @@
       "alert_url": "https://cyber-threat.net/chrome-cve-2026-125350-xml-zero-day-fleet-check/",
       "published_date": "2026-11-10",
       "last_updated": "2026-12-01",
-      "post_modified": "2026-12-02T14:51:26.000Z",
+      "post_modified": "2026-12-03T14:51:32.000Z",
       "cve_ids": [
         "CVE-2026-125350"
       ],
@@ -2755,7 +2755,7 @@
       "alert_url": "https://cyber-threat.net/sonicwall-sonicos-cve-2026-19868-saml-mfa-bypass/",
       "published_date": "2026-11-08",
       "last_updated": "2026-11-08",
-      "post_modified": "2026-12-02T14:54:36.000Z",
+      "post_modified": "2026-12-03T14:54:41.000Z",
       "cve_ids": [
         "CVE-2026-19868"
       ],
@@ -3010,7 +3010,7 @@
       "alert_url": "https://cyber-threat.net/openssh-sshole-cve-2026-123158-musl-alpine/",
       "published_date": "2026-11-06",
       "last_updated": "2026-11-09",
-      "post_modified": "2026-12-02T14:53:12.000Z",
+      "post_modified": "2026-12-03T14:53:16.000Z",
       "cve_ids": [
         "CVE-2026-123158"
       ],
@@ -3065,7 +3065,7 @@
       "alert_url": "https://cyber-threat.net/metabase-cve-2026-72898-sql-injection-admin/",
       "published_date": "2026-11-06",
       "last_updated": "2026-11-06",
-      "post_modified": "2026-11-29T22:20:31.000Z",
+      "post_modified": "2026-12-03T08:54:31.000Z",
       "cve_ids": [
         "CVE-2026-72898"
       ],
@@ -3111,7 +3111,7 @@
       "alert_url": "https://cyber-threat.net/apt-cve-2026-109518-mitm-package-swap/",
       "published_date": "2026-11-06",
       "last_updated": "",
-      "post_modified": "2026-11-29T22:19:28.000Z",
+      "post_modified": "2026-12-03T08:53:00.000Z",
       "cve_ids": [
         "CVE-2026-109518"
       ],
@@ -3150,7 +3150,7 @@
       "alert_url": "https://cyber-threat.net/arkea-cyberattack-supplier-platform-bank-funds/",
       "published_date": "2026-11-06",
       "last_updated": "",
-      "post_modified": "2026-11-29T22:19:43.000Z",
+      "post_modified": "2026-12-03T08:53:10.000Z",
       "cve_ids": [],
       "vendor_product": "",
       "kev_vendor": [],
@@ -3177,7 +3177,7 @@
       "alert_url": "https://cyber-threat.net/crafty-falcon-cert-in-ciad-2026-0058/",
       "published_date": "2026-11-05",
       "last_updated": "",
-      "post_modified": "2026-11-29T22:19:52.000Z",
+      "post_modified": "2026-12-03T08:53:19.000Z",
       "cve_ids": [],
       "vendor_product": "Indian BFSI / fintech (NBFCs, lenders, payment aggregators, crypto exchanges); CERT-In CIAD-2026-0058",
       "kev_vendor": [],
@@ -3263,7 +3263,7 @@
       "alert_url": "https://cyber-threat.net/apple-cve-2024-27834-kev-pointer-auth/",
       "published_date": "2026-11-05",
       "last_updated": "",
-      "post_modified": "2026-12-02T14:53:40.000Z",
+      "post_modified": "2026-12-03T14:53:43.000Z",
       "cve_ids": [
         "CVE-2024-27834"
       ],
@@ -3309,7 +3309,7 @@
       "alert_url": "https://cyber-threat.net/zyxel-gs1900-cve-2026-107441-patch-3/",
       "published_date": "2026-11-05",
       "last_updated": "",
-      "post_modified": "2026-12-02T14:53:50.000Z",
+      "post_modified": "2026-12-03T14:53:54.000Z",
       "cve_ids": [
         "CVE-2026-107441",
         "CVE-2026-7273"
@@ -3365,7 +3365,7 @@
       "alert_url": "https://cyber-threat.net/synology-c3rb3r-ransomware-outdated-dsm/",
       "published_date": "2026-11-03",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-11-30T16:42:01.000Z",
+      "post_modified": "2026-12-03T08:54:39.000Z",
       "cve_ids": [
         "CVE-2024-10441",
         "CVE-2024-50629",
@@ -3440,7 +3440,7 @@
       "alert_url": "https://cyber-threat.net/btcpay-server-hot-wallet-thefts-2-4-1/",
       "published_date": "2026-11-03",
       "last_updated": "",
-      "post_modified": "2026-12-02T14:51:17.000Z",
+      "post_modified": "2026-12-03T14:51:22.000Z",
       "cve_ids": [],
       "vendor_product": "BTCPay Server 2.4.1 and earlier (hot wallets; LND credentials before 2.4.2)",
       "kev_vendor": [],
@@ -3469,7 +3469,7 @@
       "alert_url": "https://cyber-threat.net/siemens-iot2050-node-red-cve-2026-58115-exploited/",
       "published_date": "2026-11-03",
       "last_updated": "",
-      "post_modified": "2026-11-29T22:20:02.000Z",
+      "post_modified": "2026-12-03T08:53:27.000Z",
       "cve_ids": [
         "CVE-2026-58115"
       ],
@@ -3941,7 +3941,7 @@
       "alert_url": "https://cyber-threat.net/linux-cve-2026-98432-tcp-race-remote-root/",
       "published_date": "2026-10-30",
       "last_updated": "2026-10-30",
-      "post_modified": "2026-12-02T11:55:01.000Z",
+      "post_modified": "2026-12-03T08:51:35.000Z",
       "cve_ids": [
         "CVE-2026-98432"
       ],
@@ -4009,7 +4009,7 @@
       "alert_url": "https://cyber-threat.net/gitlab-cve-2026-97229-ci-regex-rce-kev/",
       "published_date": "2026-10-30",
       "last_updated": "2026-11-02",
-      "post_modified": "2026-12-02T14:53:21.000Z",
+      "post_modified": "2026-12-03T14:53:26.000Z",
       "cve_ids": [
         "CVE-2026-97229"
       ],
@@ -4122,7 +4122,7 @@
       "alert_url": "https://cyber-threat.net/cisco-sdwan-keydrift-cve-2026-20127-uat-11473/",
       "published_date": "2026-10-29",
       "last_updated": "2026-10-29",
-      "post_modified": "2026-11-29T22:20:12.000Z",
+      "post_modified": "2026-12-03T08:53:37.000Z",
       "cve_ids": [
         "CVE-2026-20127"
       ],
@@ -4262,7 +4262,7 @@
       "alert_url": "https://cyber-threat.net/edk2-pxe-cve-2026-97631-restrict-network-boot/",
       "published_date": "2026-10-29",
       "last_updated": "2026-10-29",
-      "post_modified": "2026-12-02T14:52:08.000Z",
+      "post_modified": "2026-12-03T14:52:12.000Z",
       "cve_ids": [
         "CVE-2026-97631"
       ],
@@ -4301,7 +4301,7 @@
       "alert_url": "https://cyber-threat.net/esxi-cve-2026-41709-kev-logging-gap-zero-day/",
       "published_date": "2026-10-29",
       "last_updated": "2026-10-29",
-      "post_modified": "2026-12-02T14:54:09.000Z",
+      "post_modified": "2026-12-03T14:54:12.000Z",
       "cve_ids": [
         "CVE-2026-41709"
       ],
@@ -4383,7 +4383,7 @@
       "alert_url": "https://cyber-threat.net/php2shell-fragnesia-dream-25-rooted-servers/",
       "published_date": "2026-10-28",
       "last_updated": "2026-11-02",
-      "post_modified": "2026-12-02T14:51:38.000Z",
+      "post_modified": "2026-12-03T14:51:41.000Z",
       "cve_ids": [
         "CVE-2026-109618",
         "CVE-2026-109619",
@@ -4474,7 +4474,7 @@
       "alert_url": "https://cyber-threat.net/chrome-156-cve-2026-118306-filesystem-sandbox-escape/",
       "published_date": "2026-10-28",
       "last_updated": "2026-11-02",
-      "post_modified": "2026-11-30T08:54:16.000Z",
+      "post_modified": "2026-12-03T08:51:44.000Z",
       "cve_ids": [
         "CVE-2026-118306",
         "CVE-2026-118331",
@@ -4553,7 +4553,7 @@
       "alert_url": "https://cyber-threat.net/ivanti-connect-secure-cve-2026-104935-auth-bypass/",
       "published_date": "2026-10-28",
       "last_updated": "2026-11-02",
-      "post_modified": "2026-12-02T14:54:17.000Z",
+      "post_modified": "2026-12-03T14:54:20.000Z",
       "cve_ids": [
         "CVE-2026-104935",
         "CVE-2026-111357",
@@ -4628,7 +4628,7 @@
       "alert_url": "https://cyber-threat.net/beyondtrust-remote-support-cve-2026-102764-armory-castle/",
       "published_date": "2026-10-28",
       "last_updated": "2026-10-28",
-      "post_modified": "2026-12-02T14:52:16.000Z",
+      "post_modified": "2026-12-03T14:52:21.000Z",
       "cve_ids": [
         "CVE-2026-102764"
       ],
@@ -4683,7 +4683,7 @@
       "alert_url": "https://cyber-threat.net/oracle-ebs-cve-2026-101767-probes-sqli-rce/",
       "published_date": "2026-10-28",
       "last_updated": "2026-10-28",
-      "post_modified": "2026-11-29T22:20:22.000Z",
+      "post_modified": "2026-12-03T08:53:46.000Z",
       "cve_ids": [
         "CVE-2026-101767"
       ],
@@ -4724,7 +4724,7 @@
       "alert_url": "https://cyber-threat.net/patch-now-apple-kev-mlflow-aruba/",
       "published_date": "2026-10-28",
       "last_updated": "2026-10-28",
-      "post_modified": "2026-12-02T14:52:25.000Z",
+      "post_modified": "2026-12-03T14:52:30.000Z",
       "cve_ids": [
         "CVE-2026-86950",
         "CVE-2026-116692",
@@ -4869,7 +4869,7 @@
       "alert_url": "https://cyber-threat.net/peoplesoft-cve-2026-35273-ssrf-rce-mass-exploited/",
       "published_date": "2026-10-28",
       "last_updated": "2026-10-28",
-      "post_modified": "2026-12-02T14:52:54.000Z",
+      "post_modified": "2026-12-03T14:52:59.000Z",
       "cve_ids": [
         "CVE-2026-35273"
       ],
@@ -4924,7 +4924,7 @@
       "alert_url": "https://cyber-threat.net/adobe-commerce-magento-cve-2026-48356-polyshell-exploited/",
       "published_date": "2026-10-28",
       "last_updated": "2026-10-27",
-      "post_modified": "2026-12-02T14:54:46.000Z",
+      "post_modified": "2026-12-03T14:54:51.000Z",
       "cve_ids": [
         "CVE-2026-48356"
       ],
@@ -5124,7 +5124,7 @@
       "alert_url": "https://cyber-threat.net/siteguard-server-edition-cve-2026-106931-exploited/",
       "published_date": "2026-10-26",
       "last_updated": "2026-10-26",
-      "post_modified": "2026-11-29T22:20:50.000Z",
+      "post_modified": "2026-12-03T08:54:57.000Z",
       "cve_ids": [
         "CVE-2026-106931"
       ],
