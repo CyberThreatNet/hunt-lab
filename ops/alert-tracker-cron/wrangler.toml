@@ -1,0 +1,8 @@
+# Source for the hunt-lab-alert-tracker-cron Worker. The Cloudflare account
+# id and the HUNT_LAB_ACTIONS_PAT secret are not stored here.
+name = "hunt-lab-alert-tracker-cron"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+
+[triggers]
+crons = ["18 5,11,17,23 * * *"]

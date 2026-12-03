@@ -2,6 +2,8 @@ name: Alert Tracker feed
 
 # Builds the machine-readable Alert Tracker feed (JSON, CSV, STIX 2.1) from live sources and
 # publishes it to the alert-tracker-data branch. Pull requests build and validate only.
+# The GitHub schedule is kept. A Cloudflare Worker cron (ops/alert-tracker-cron) is the
+# backstop: it fires workflow_dispatch on main a few minutes later if no run has started.
 on:
   schedule:
     - cron: "13 5 * * *"
@@ -9,6 +11,8 @@ on:
     - cron: "13 17 * * *"
     - cron: "13 23 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [alert-tracker-feed-schedule]
   pull_request:
     paths:
       - scripts/alert_tracker_feed.py
