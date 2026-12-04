@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--8281fccc-0be1-5286-9a2e-5b85f0c46c6c",
+  "id": "bundle--89a5046b-5698-5270-8b94-e9c153218789",
   "objects": [
     {
       "type": "identity",
@@ -30,9 +30,104 @@
     {
       "type": "report",
       "spec_version": "2.1",
+      "id": "report--cbfb37b0-d91b-586b-9f56-321cbccdaedf",
+      "created": "2026-12-04T16:26:40.000Z",
+      "modified": "2026-12-04T17:30:12.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "TeamCity CVE-2026-136858 exploited a day after disclosure",
+      "published": "2026-12-04T16:26:40.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--e52bd494-7ed7-5c85-9c55-d25f48ba6346"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/teamcity-cve-2026-136858-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "JetBrains TeamCity On-Premises (all versions before 2026.1.7, 2026.2.3 and 2026.3); Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--83157150-eaa2-55eb-823f-e60c6eb88383",
+      "created": "2026-12-04T16:25:21.000Z",
+      "modified": "2026-12-04T17:30:35.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Acronis Backup plugin zero-day CVE-2026-87887 exploited, patch now",
+      "published": "2026-12-04T16:25:21.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--3170bde8-17a7-5ce8-a363-3efb125eb944"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/acronis-backup-plugin-cve-2026-87887-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Acronis Backup plugin for cPanel & WHM before 1.9.3.1031 and 1.9.4 up to 1.9.4.1022; Acronis Backup extension for Plesk before 1.8.12.659; Patch available (cPanel and WHM 1.9.3.1031; Plesk 1.8.12.659; 1.9.4 builds up to 1.9.4.1022 have no fix yet, downgrade to 1.9.3). Exploited in the wild (Acronis SEC-12645, 3 December 2026). In KEV: Yes, added 3 December 2026, due 17 December 2026, ransomware use Unknown (catalogue 2026.12.03, checked 4 December 2026).",
+      "labels": [
+        "severity:high",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--c86c2c91-08df-5053-b932-ae0538b01939",
+      "created": "2026-12-04T16:24:50.000Z",
+      "modified": "2026-12-04T17:30:47.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Veeam Service Provider Console flaws patched in August now exploited",
+      "published": "2026-12-04T16:24:50.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--ee033161-5a3c-5ef7-8dc3-025818983dc8",
+        "vulnerability--181f499c-abe7-5330-b695-5ab2e450faea"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/veeam-spc-cve-2026-58072-58073-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds; Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
       "id": "report--03fd1e60-3d1e-5d32-8229-3b678ef0249f",
       "created": "2026-12-02T15:43:33.000Z",
-      "modified": "2026-12-04T11:31:25.000Z",
+      "modified": "2026-12-04T17:32:15.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Rejetto HFS flaw CVE-2026-61500 exploited, CISA adds it to KEV",
       "published": "2026-12-02T15:43:33.000Z",
@@ -64,7 +159,7 @@
       "spec_version": "2.1",
       "id": "report--d3fb7717-93f6-508f-ba69-36c480bb87b7",
       "created": "2026-12-02T15:42:57.000Z",
-      "modified": "2026-12-04T11:31:55.000Z",
+      "modified": "2026-12-04T17:32:36.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "TYPO3 flaw CVE-2026-125160 exploited in attacks, CISA adds it to KEV",
       "published": "2026-12-02T15:42:57.000Z",
@@ -96,7 +191,7 @@
       "spec_version": "2.1",
       "id": "report--cfb80b47-8f05-594e-933e-08edc20d17c6",
       "created": "2026-12-01T16:11:26.000Z",
-      "modified": "2026-12-04T11:32:43.000Z",
+      "modified": "2026-12-04T17:35:09.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "React2Keys steals 50,000 secrets from 19,000 victims via React2Shell",
       "published": "2026-12-01T16:11:26.000Z",
@@ -133,7 +228,7 @@
       "spec_version": "2.1",
       "id": "report--5f4da06d-06a4-583c-8b6a-d81730ef5347",
       "created": "2026-12-01T16:10:58.000Z",
-      "modified": "2026-12-04T11:34:38.000Z",
+      "modified": "2026-12-04T17:36:32.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Cacti 4HTTP2SHELL: apply the 1.2.31 patch, disable Guest",
       "published": "2026-12-01T16:10:58.000Z",
@@ -164,7 +259,7 @@
       "spec_version": "2.1",
       "id": "report--fe2c9721-791a-51b4-b32b-c90328ed0f1f",
       "created": "2026-12-01T16:10:27.000Z",
-      "modified": "2026-12-04T11:35:14.000Z",
+      "modified": "2026-12-04T17:36:16.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "WP Rocket flaw CVE-2026-125812 exploited to take over WordPress sites",
       "published": "2026-12-01T16:10:27.000Z",
@@ -195,7 +290,7 @@
       "spec_version": "2.1",
       "id": "report--383fea09-49f3-52e2-b4de-f83c6f9758ee",
       "created": "2026-11-30T16:32:47.000Z",
-      "modified": "2026-12-04T11:38:22.000Z",
+      "modified": "2026-12-04T17:41:31.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Critical SQL injection flaw in India’s DIGIT e-government platform",
       "published": "2026-11-30T16:32:47.000Z",
@@ -225,7 +320,7 @@
       "spec_version": "2.1",
       "id": "report--f8bb4aa4-31a9-50d4-9255-bea89d7cd9bf",
       "created": "2026-11-30T16:32:27.000Z",
-      "modified": "2026-12-04T11:37:57.000Z",
+      "modified": "2026-12-04T17:40:09.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Two new GeoServer flaws are under active attack",
       "published": "2026-11-30T16:32:27.000Z",
@@ -298,7 +393,7 @@
       "spec_version": "2.1",
       "id": "report--2914b3e8-bd00-558c-9103-fabc48f961f1",
       "created": "2026-11-26T16:15:33.000Z",
-      "modified": "2026-12-04T11:54:38.000Z",
+      "modified": "2026-12-04T14:54:42.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Juniper Session Smart Conductor flaw CVE-2026-103406 exploited for root access",
       "published": "2026-11-26T16:15:33.000Z",
@@ -330,7 +425,7 @@
       "spec_version": "2.1",
       "id": "report--8b0f4e1d-1399-5f47-93b8-669508901312",
       "created": "2026-11-25T16:51:33.000Z",
-      "modified": "2026-12-04T11:53:37.000Z",
+      "modified": "2026-12-04T17:54:50.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "MONAI Label 0.8.6 fixes exploited path traversal flaw",
       "published": "2026-11-25T16:51:33.000Z",
@@ -397,7 +492,7 @@
       "spec_version": "2.1",
       "id": "report--55f7b1af-a28b-5342-9400-b0caaf3e0b9a",
       "created": "2026-11-25T16:46:28.000Z",
-      "modified": "2026-12-04T11:49:06.000Z",
+      "modified": "2026-12-04T17:50:16.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Drupal core CVE-2026-132165 exploited: installer flaw lets attackers take over sites",
       "published": "2026-11-25T16:46:28.000Z",
@@ -430,7 +525,7 @@
       "spec_version": "2.1",
       "id": "report--5889d840-da7d-5d6f-8613-af853dc349bb",
       "created": "2026-11-24T16:43:33.000Z",
-      "modified": "2026-12-04T11:49:43.000Z",
+      "modified": "2026-12-04T17:50:54.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Azure API Management flaw exploited to steal secrets",
       "published": "2026-11-24T16:43:33.000Z",
@@ -459,7 +554,7 @@
       "spec_version": "2.1",
       "id": "report--e8fc9f26-b015-539d-8fbe-40b03a563a06",
       "created": "2026-11-24T16:42:39.000Z",
-      "modified": "2026-12-04T11:51:09.000Z",
+      "modified": "2026-12-04T17:52:20.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "NGINX HTTP/2 memory flaws force emergency patch",
       "published": "2026-11-24T16:42:39.000Z",
@@ -503,7 +598,7 @@
       "spec_version": "2.1",
       "id": "report--5ae35694-7eb4-5955-9adb-12cddf01cf6e",
       "created": "2026-11-22T19:55:37.000Z",
-      "modified": "2026-12-03T08:53:55.000Z",
+      "modified": "2026-12-04T16:27:18.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "REDCap CVE-2026-90817 exploited: unauthenticated code execution via public surveys",
       "published": "2026-11-22T19:55:37.000Z",
@@ -535,7 +630,7 @@
       "spec_version": "2.1",
       "id": "report--bda4e561-78c9-5e17-a1ba-8161f299ea3d",
       "created": "2026-11-22T19:54:53.000Z",
-      "modified": "2026-12-04T11:51:19.000Z",
+      "modified": "2026-12-04T17:52:30.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Cisco Expressway flaw exploited soon after public exploit",
       "published": "2026-11-22T19:54:53.000Z",
@@ -572,7 +667,7 @@
       "spec_version": "2.1",
       "id": "report--c75f7274-ea8a-50ae-97bc-0686d607a879",
       "created": "2026-11-22T19:53:55.000Z",
-      "modified": "2026-12-04T11:54:49.000Z",
+      "modified": "2026-12-04T14:54:53.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CISA adds SAP Portal flaw to KEV",
       "published": "2026-11-22T19:53:55.000Z",
@@ -609,7 +704,7 @@
       "spec_version": "2.1",
       "id": "report--e3962314-62d4-5770-bef3-c89df1372954",
       "created": "2026-11-20T16:50:47.000Z",
-      "modified": "2026-12-04T11:50:20.000Z",
+      "modified": "2026-12-04T17:51:33.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "VMware vCenter zero-day exploited by suspected China-nexus hackers",
       "published": "2026-11-20T16:50:47.000Z",
@@ -760,7 +855,7 @@
       "spec_version": "2.1",
       "id": "report--b72ea0a0-f4a2-5693-a5ac-560b28f2759d",
       "created": "2026-11-19T08:07:24.000Z",
-      "modified": "2026-12-04T11:53:46.000Z",
+      "modified": "2026-12-04T17:55:00.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Apache Roller CVE-2026-129448 exploited: upgrade to 6.1.7 now",
       "published": "2026-11-19T08:07:24.000Z",
@@ -792,7 +887,7 @@
       "spec_version": "2.1",
       "id": "report--878d1354-827b-5806-ab6e-3aab9aaf9b76",
       "created": "2026-11-18T10:29:03.000Z",
-      "modified": "2026-12-04T11:48:50.000Z",
+      "modified": "2026-12-04T17:49:59.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Java4Shell (CVE-2026-114938): Critical JVM Overflow Requires Immediate Patching",
       "published": "2026-11-18T10:29:03.000Z",
@@ -862,7 +957,7 @@
       "spec_version": "2.1",
       "id": "report--442c6efc-71b5-519c-92af-d5eaf55d6de3",
       "created": "2026-11-18T00:25:51.000Z",
-      "modified": "2026-12-03T08:52:35.000Z",
+      "modified": "2026-12-04T16:28:01.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Puppet Server CVE-2026-115731 now in CISA KEV: patch and check autosigning",
       "published": "2026-11-18T00:25:51.000Z",
@@ -899,7 +994,7 @@
       "spec_version": "2.1",
       "id": "report--4cc2d8a2-15c2-531c-adf8-d9769af9ff99",
       "created": "2026-11-17T16:24:59.000Z",
-      "modified": "2026-12-03T08:52:52.000Z",
+      "modified": "2026-12-04T16:28:10.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "NoisyTCP CVE-2026-99288: patch Linux hosts against remote crash",
       "published": "2026-11-17T16:24:59.000Z",
@@ -934,7 +1029,7 @@
       "spec_version": "2.1",
       "id": "report--c2ce2b03-4abd-5b98-9477-1af5895e8e82",
       "created": "2026-11-17T16:24:42.000Z",
-      "modified": "2026-12-04T11:48:58.000Z",
+      "modified": "2026-12-04T17:50:08.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Optimizely supply-chain attack: check your scripts and your visitors",
       "published": "2026-11-17T16:24:42.000Z",
@@ -1044,7 +1139,7 @@
       "spec_version": "2.1",
       "id": "report--cbb1b1a2-1a65-57e7-a192-2b9795adfeff",
       "created": "2026-11-16T16:19:14.000Z",
-      "modified": "2026-12-03T08:54:05.000Z",
+      "modified": "2026-12-04T16:28:33.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Cisco BroadWorks CVE-2026-20320: XXE flaw now in CISA KEV",
       "published": "2026-11-16T16:19:14.000Z",
@@ -1220,7 +1315,7 @@
       "spec_version": "2.1",
       "id": "report--2cf36910-621c-5ce3-9d5f-8a40b6305df9",
       "created": "2026-11-13T10:45:03.000Z",
-      "modified": "2026-12-04T11:52:58.000Z",
+      "modified": "2026-12-04T17:54:12.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Apache httpd CVE-2026-119618: find HTTP/2 servers and patch to 2.4.71",
       "published": "2026-11-13T10:45:03.000Z",
@@ -1287,7 +1382,7 @@
       "spec_version": "2.1",
       "id": "report--e744f24f-8db7-5c97-a91b-b099cf36ff13",
       "created": "2026-11-13T10:43:31.000Z",
-      "modified": "2026-12-04T11:49:33.000Z",
+      "modified": "2026-12-04T17:50:44.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "PHP2Shell on Check Point gateways: hunt webshells, TSGA and a wiper",
       "published": "2026-11-13T10:43:31.000Z",
@@ -1399,7 +1494,7 @@
       "spec_version": "2.1",
       "id": "report--f0ca8d36-fa58-53c7-896b-9d065f031553",
       "created": "2026-11-12T10:18:35.000Z",
-      "modified": "2026-12-04T11:52:05.000Z",
+      "modified": "2026-12-04T17:53:18.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Turla Cereal: Exchange used to spy on government mail",
       "published": "2026-11-12T10:18:35.000Z",
@@ -1495,7 +1590,7 @@
       "spec_version": "2.1",
       "id": "report--84584618-dc8d-5d07-b7d3-a8b8dd7758d2",
       "created": "2026-11-11T10:24:21.000Z",
-      "modified": "2026-12-04T11:50:32.000Z",
+      "modified": "2026-12-04T17:51:45.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "November Patch Tuesday: patch the Outlook zero-day first",
       "published": "2026-11-11T10:24:21.000Z",
@@ -1606,7 +1701,7 @@
       "spec_version": "2.1",
       "id": "report--f8a51b49-9210-5329-8dce-9f4869f87b28",
       "created": "2026-11-10T10:38:39.000Z",
-      "modified": "2026-12-04T11:50:03.000Z",
+      "modified": "2026-12-04T17:51:14.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Chrome CVE-2026-125350: exploited XML flaw, check the fleet",
       "published": "2026-11-10T10:38:39.000Z",
@@ -1734,7 +1829,7 @@
       "spec_version": "2.1",
       "id": "report--c00a64c1-0fc5-586e-ab37-90958a44e779",
       "created": "2026-11-08T08:52:44.000Z",
-      "modified": "2026-12-04T11:53:08.000Z",
+      "modified": "2026-12-04T17:54:22.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "SonicWall CVE-2026-19868: exploited SSL-VPN SAML and MFA bypass",
       "published": "2026-11-08T08:52:44.000Z",
@@ -1936,7 +2031,7 @@
       "spec_version": "2.1",
       "id": "report--c88d0db8-d368-5ba1-8857-48b071cecabf",
       "created": "2026-11-06T10:56:08.000Z",
-      "modified": "2026-12-04T11:51:47.000Z",
+      "modified": "2026-12-04T17:52:58.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "OpenSSH *sshole CVE-2026-123158: musl Alpine password bypass",
       "published": "2026-11-06T10:56:08.000Z",
@@ -2131,7 +2226,7 @@
       "spec_version": "2.1",
       "id": "report--19a7ea55-e13e-517c-8da3-a56762fcf040",
       "created": "2026-11-05T09:46:02.000Z",
-      "modified": "2026-12-04T11:52:13.000Z",
+      "modified": "2026-12-04T17:53:26.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Apple CVE-2024-27834 added to CISA KEV after active use",
       "published": "2026-11-05T09:46:02.000Z",
@@ -2163,7 +2258,7 @@
       "spec_version": "2.1",
       "id": "report--3dba9f21-07f5-57fd-bf25-a80b297a5e6f",
       "created": "2026-11-05T09:44:59.000Z",
-      "modified": "2026-12-04T11:52:23.000Z",
+      "modified": "2026-12-04T17:53:36.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Zyxel GS1900 CVE-2026-107441: Patch 2 does not stop the exploit",
       "published": "2026-11-05T09:44:59.000Z",
@@ -2235,7 +2330,7 @@
       "spec_version": "2.1",
       "id": "report--5f79f87b-0b71-52a1-a70e-8f02782f2f2f",
       "created": "2026-11-03T09:43:19.000Z",
-      "modified": "2026-12-04T11:49:54.000Z",
+      "modified": "2026-12-04T17:51:06.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "BTCPay Server hot wallets drained on 2.4.1 and older",
       "published": "2026-11-03T09:43:19.000Z",
@@ -2591,7 +2686,7 @@
       "spec_version": "2.1",
       "id": "report--1402b7a2-6354-5255-9e87-39071c06feda",
       "created": "2026-10-30T08:57:57.000Z",
-      "modified": "2026-12-04T11:53:55.000Z",
+      "modified": "2026-12-04T14:53:59.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Linux CVE-2026-98432: research PoC shows unauth remote root",
       "published": "2026-10-30T08:57:57.000Z",
@@ -2652,7 +2747,7 @@
       "spec_version": "2.1",
       "id": "report--e5ab523d-3f60-5115-a313-17797f723b53",
       "created": "2026-10-30T08:53:39.000Z",
-      "modified": "2026-12-04T11:51:56.000Z",
+      "modified": "2026-12-04T17:53:08.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "GitLab CVE-2026-97229: CISA deadline passed 1 Nov",
       "published": "2026-10-30T08:53:39.000Z",
@@ -2824,7 +2919,7 @@
       "spec_version": "2.1",
       "id": "report--553be617-32d0-5a32-901b-744966ed93aa",
       "created": "2026-10-29T09:02:18.000Z",
-      "modified": "2026-12-04T11:50:42.000Z",
+      "modified": "2026-12-04T17:51:54.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "EDK II PXE pre-boot RCE: restrict network boot now",
       "published": "2026-10-29T09:02:18.000Z",
@@ -2854,7 +2949,7 @@
       "spec_version": "2.1",
       "id": "report--af95b264-e583-558e-a6bc-bcbbfee79bbe",
       "created": "2026-10-29T09:01:58.000Z",
-      "modified": "2026-12-04T11:52:40.000Z",
+      "modified": "2026-12-04T17:53:55.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "ESXi CVE-2026-41709: KEV logging gap used as zero-day",
       "published": "2026-10-29T09:01:58.000Z",
@@ -2921,7 +3016,7 @@
       "spec_version": "2.1",
       "id": "report--8ae4051d-66b9-5f3d-9efd-494e20b396ae",
       "created": "2026-10-28T20:42:13.000Z",
-      "modified": "2026-12-04T11:50:12.000Z",
+      "modified": "2026-12-04T17:51:23.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "PHP2Shell + Fragnesia: Dream finds 25 rooted servers",
       "published": "2026-10-28T20:42:13.000Z",
@@ -2970,7 +3065,7 @@
       "spec_version": "2.1",
       "id": "report--9415f260-9502-5b87-9e94-093b5c311309",
       "created": "2026-10-28T20:20:00.000Z",
-      "modified": "2026-12-04T11:54:04.000Z",
+      "modified": "2026-12-04T14:54:08.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Chrome 156: FileSystem RCE outside the sandbox (CVE-2026-118306)",
       "published": "2026-10-28T20:20:00.000Z",
@@ -3004,7 +3099,7 @@
       "spec_version": "2.1",
       "id": "report--c346156a-dd04-5446-bef7-2340bef87201",
       "created": "2026-10-28T13:35:21.000Z",
-      "modified": "2026-12-04T11:52:49.000Z",
+      "modified": "2026-12-04T17:54:03.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Ivanti Connect Secure CVE-2026-104935: auth bypass to RCE",
       "published": "2026-10-28T13:35:21.000Z",
@@ -3043,7 +3138,7 @@
       "spec_version": "2.1",
       "id": "report--aace8e7a-9463-5829-a67f-4bea39c96a49",
       "created": "2026-10-28T13:35:08.000Z",
-      "modified": "2026-12-04T11:50:51.000Z",
+      "modified": "2026-12-04T17:52:02.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "BeyondTrust RS CVE-2026-102764: ARMORY CASTLE zero-day",
       "published": "2026-10-28T13:35:08.000Z",
@@ -3111,7 +3206,7 @@
       "spec_version": "2.1",
       "id": "report--3f9e1175-6197-5168-9ae4-e56f3e2d0efd",
       "created": "2026-10-28T09:17:21.000Z",
-      "modified": "2026-12-04T11:51:00.000Z",
+      "modified": "2026-12-04T17:52:12.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Patch now: Apple KEV flaw, MLflow RCE, eight Aruba 10.0s",
       "published": "2026-10-28T09:17:21.000Z",
@@ -3157,7 +3252,7 @@
       "spec_version": "2.1",
       "id": "report--82419291-b5be-5891-8f19-238cb5ec6dcd",
       "created": "2026-10-28T09:08:07.000Z",
-      "modified": "2026-12-04T11:51:29.000Z",
+      "modified": "2026-12-04T17:52:41.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "PeopleSoft CVE-2026-35273: SSRF to RCE, still mass-exploited",
       "published": "2026-10-28T09:08:07.000Z",
@@ -3194,7 +3289,7 @@
       "spec_version": "2.1",
       "id": "report--c4b29003-a12a-57f2-b2e0-f685a38950cf",
       "created": "2026-10-28T00:11:33.000Z",
-      "modified": "2026-12-04T11:53:19.000Z",
+      "modified": "2026-12-04T17:54:31.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Magento PolyShell CVE-2026-48356: KEV and webshell hunt",
       "published": "2026-10-28T00:11:33.000Z",
@@ -6121,6 +6216,28 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--e52bd494-7ed7-5c85-9c55-d25f48ba6346",
+      "created": "2026-12-04T16:26:40.000Z",
+      "modified": "2026-12-04T16:26:40.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-136858",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-136858"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--41a54066-7703-5da3-baa4-d835eaf96eaf",
       "created": "2026-11-08T08:52:44.000Z",
       "modified": "2026-11-08T08:52:44.000Z",
@@ -6288,6 +6405,50 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48356"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--ee033161-5a3c-5ef7-8dc3-025818983dc8",
+      "created": "2026-12-04T16:24:50.000Z",
+      "modified": "2026-12-04T16:24:50.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-58072",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-58072"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--181f499c-abe7-5330-b695-5ab2e450faea",
+      "created": "2026-12-04T16:24:50.000Z",
+      "modified": "2026-12-04T16:24:50.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-58073",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-58073"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
         }
       ],
       "object_marking_refs": [
@@ -6794,6 +6955,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86950"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--3170bde8-17a7-5ce8-a363-3efb125eb944",
+      "created": "2026-12-04T16:25:21.000Z",
+      "modified": "2026-12-04T16:25:21.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-87887",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-87887"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
         }
       ],
       "object_marking_refs": [
