@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-04T09:49:06Z",
-  "data_sha256": "efdceaf54a4acfbf30acc9ed2478c1460c866971f017dd7f4b7e92889676009e",
+  "generated_at": "2026-12-04T11:32:39Z",
+  "data_sha256": "b202eea96227748be4d60409782bf820d3840976720e6a8d33bfe1b79be87f2c",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -27,7 +27,7 @@
       "alert_url": "https://cyber-threat.net/hfs-cve-2026-61500-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-03T16:22:05.000Z",
+      "post_modified": "2026-12-04T11:31:25.000Z",
       "cve_ids": [
         "CVE-2026-61500"
       ],
@@ -73,7 +73,7 @@
       "alert_url": "https://cyber-threat.net/typo3-cve-2026-125160-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-03T14:31:30.000Z",
+      "post_modified": "2026-12-04T11:31:55.000Z",
       "cve_ids": [
         "CVE-2026-125160"
       ],

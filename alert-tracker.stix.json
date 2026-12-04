@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--1375fd0d-4a80-5135-bbd8-7c767dca0262",
+  "id": "bundle--4c1a16ba-d909-592e-a7cb-3dcfe3470c52",
   "objects": [
     {
       "type": "identity",
@@ -32,7 +32,7 @@
       "spec_version": "2.1",
       "id": "report--03fd1e60-3d1e-5d32-8229-3b678ef0249f",
       "created": "2026-12-02T15:43:33.000Z",
-      "modified": "2026-12-03T16:22:05.000Z",
+      "modified": "2026-12-04T11:31:25.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Rejetto HFS flaw CVE-2026-61500 exploited, CISA adds it to KEV",
       "published": "2026-12-02T15:43:33.000Z",
@@ -64,7 +64,7 @@
       "spec_version": "2.1",
       "id": "report--d3fb7717-93f6-508f-ba69-36c480bb87b7",
       "created": "2026-12-02T15:42:57.000Z",
-      "modified": "2026-12-03T14:31:30.000Z",
+      "modified": "2026-12-04T11:31:55.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "TYPO3 flaw CVE-2026-125160 exploited in attacks, CISA adds it to KEV",
       "published": "2026-12-02T15:42:57.000Z",
