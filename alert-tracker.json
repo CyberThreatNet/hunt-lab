@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-07T09:42:24Z",
-  "data_sha256": "b94387dccd055c736879986abc961eea14038564c5464f2915882aa101da7b56",
+  "generated_at": "2026-12-07T11:18:53Z",
+  "data_sha256": "878ceb81599f6877d72903ac6e6e0d793437b7127a227ee43f76e22db5cf852f",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -165,7 +165,7 @@
       "alert_url": "https://cyber-threat.net/hfs-cve-2026-61500-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-07T08:39:30.000Z",
+      "post_modified": "2026-12-07T09:53:25.000Z",
       "cve_ids": [
         "CVE-2026-61500"
       ],
@@ -211,7 +211,7 @@
       "alert_url": "https://cyber-threat.net/typo3-cve-2026-125160-exploited/",
       "published_date": "2026-12-02",
       "last_updated": "2026-12-02",
-      "post_modified": "2026-12-07T08:41:03.000Z",
+      "post_modified": "2026-12-07T09:53:36.000Z",
       "cve_ids": [
         "CVE-2026-125160"
       ],
@@ -420,7 +420,7 @@
       "alert_url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-07T08:46:17.000Z",
+      "post_modified": "2026-12-07T09:54:13.000Z",
       "cve_ids": [
         "CVE-2026-120705",
         "CVE-2026-129243",
@@ -602,7 +602,7 @@
       "alert_url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
       "published_date": "2026-11-26",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-07T08:54:39.000Z",
+      "post_modified": "2026-12-07T09:54:45.000Z",
       "cve_ids": [
         "CVE-2026-103406"
       ],
@@ -648,7 +648,7 @@
       "alert_url": "https://cyber-threat.net/monai-label-cve-2026-133968/",
       "published_date": "2026-11-25",
       "last_updated": "2026-11-25",
-      "post_modified": "2026-12-07T08:53:33.000Z",
+      "post_modified": "2026-12-07T09:54:33.000Z",
       "cve_ids": [
         "CVE-2026-133968"
       ],
@@ -1172,7 +1172,7 @@
       "alert_url": "https://cyber-threat.net/apache-axis-cve-2026-90436-exploited/",
       "published_date": "2026-11-20",
       "last_updated": "2026-11-19",
-      "post_modified": "2026-11-30T00:03:58.000Z",
+      "post_modified": "2026-12-07T09:54:56.000Z",
       "cve_ids": [
         "CVE-2026-90436"
       ],
@@ -1723,7 +1723,7 @@
       "alert_url": "https://cyber-threat.net/wfx-phantom-github-actions-secret-stealer/",
       "published_date": "2026-11-17",
       "last_updated": "2026-11-17",
-      "post_modified": "2026-11-30T00:06:26.000Z",
+      "post_modified": "2026-12-07T09:56:22.000Z",
       "cve_ids": [],
       "vendor_product": "GitHub Actions repositories reachable by stolen developer or bot tokens (wfx-loot / WFX Phantom campaign)",
       "kev_vendor": [],
@@ -1760,7 +1760,7 @@
       "alert_url": "https://cyber-threat.net/openwave-webtop-media-transcoder-cve-2026-111793-kev/",
       "published_date": "2026-11-16",
       "last_updated": "2026-11-16",
-      "post_modified": "2026-11-30T00:06:36.000Z",
+      "post_modified": "2026-12-07T09:55:06.000Z",
       "cve_ids": [
         "CVE-2026-111793"
       ],
@@ -1868,7 +1868,7 @@
       "alert_url": "https://cyber-threat.net/fake-m365-outage-notices-ex1550543/",
       "published_date": "2026-11-16",
       "last_updated": "",
-      "post_modified": "2026-11-30T00:07:10.000Z",
+      "post_modified": "2026-12-07T09:55:16.000Z",
       "cve_ids": [],
       "vendor_product": "",
       "kev_vendor": [],
@@ -1895,7 +1895,7 @@
       "alert_url": "https://cyber-threat.net/citrix-netscaler-console-cve-2026-120869/",
       "published_date": "2026-11-14",
       "last_updated": "2026-11-14",
-      "post_modified": "2026-11-30T00:07:20.000Z",
+      "post_modified": "2026-12-07T09:55:45.000Z",
       "cve_ids": [
         "CVE-2026-120869"
       ],
@@ -2015,7 +2015,7 @@
       "alert_url": "https://cyber-threat.net/unrealircd-cve-2026-114713-kev-server-command-injection/",
       "published_date": "2026-11-14",
       "last_updated": "2026-11-14",
-      "post_modified": "2026-11-30T00:07:40.000Z",
+      "post_modified": "2026-12-07T09:55:28.000Z",
       "cve_ids": [
         "CVE-2026-114713"
       ],
@@ -2111,7 +2111,7 @@
       "alert_url": "https://cyber-threat.net/synology-dsm-cve-2026-76954-auth-api-sqli/",
       "published_date": "2026-11-13",
       "last_updated": "2026-11-13",
-      "post_modified": "2026-11-30T00:08:00.000Z",
+      "post_modified": "2026-12-07T09:56:03.000Z",
       "cve_ids": [
         "CVE-2026-76954",
         "CVE-2026-85101"
@@ -2300,7 +2300,7 @@
       "alert_url": "https://cyber-threat.net/fortinet-fortimanager-cve-2026-126261-fgfm-rce/",
       "published_date": "2026-11-12",
       "last_updated": "2026-11-12",
-      "post_modified": "2026-11-29T22:22:51.000Z",
+      "post_modified": "2026-12-07T09:55:55.000Z",
       "cve_ids": [
         "CVE-2026-126261",
         "CVE-2026-126257",
@@ -2388,7 +2388,7 @@
       "alert_url": "https://cyber-threat.net/sap-november-2026-patch-day-four-cvss-10-netweaver/",
       "published_date": "2026-11-11",
       "last_updated": "2026-11-11",
-      "post_modified": "2026-11-29T22:23:43.000Z",
+      "post_modified": "2026-12-07T09:55:38.000Z",
       "cve_ids": [
         "CVE-2026-76964",
         "CVE-2026-89126",
@@ -2457,7 +2457,7 @@
       "alert_url": "https://cyber-threat.net/xen-orchestra-vsa-2026-062-auth-bypass-exploited/",
       "published_date": "2026-11-11",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-11-30T16:44:11.000Z",
+      "post_modified": "2026-12-07T09:56:13.000Z",
       "cve_ids": [
         "CVE-2026-133469"
       ],
