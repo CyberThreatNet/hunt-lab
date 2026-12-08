@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--9df743d4-655a-5924-ad1e-64f188e13af2",
+  "id": "bundle--70d387d4-ceb9-5193-8b3f-7fbc1077eecf",
   "objects": [
     {
       "type": "identity",
@@ -290,7 +290,7 @@
       "spec_version": "2.1",
       "id": "report--383fea09-49f3-52e2-b4de-f83c6f9758ee",
       "created": "2026-11-30T16:32:47.000Z",
-      "modified": "2026-12-06T17:47:21.000Z",
+      "modified": "2026-12-08T11:30:27.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Critical SQL injection flaw in India’s DIGIT e-government platform",
       "published": "2026-11-30T16:32:47.000Z",
@@ -320,7 +320,7 @@
       "spec_version": "2.1",
       "id": "report--f8bb4aa4-31a9-50d4-9255-bea89d7cd9bf",
       "created": "2026-11-30T16:32:27.000Z",
-      "modified": "2026-12-07T09:54:13.000Z",
+      "modified": "2026-12-08T11:30:11.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Two new GeoServer flaws are under active attack",
       "published": "2026-11-30T16:32:27.000Z",

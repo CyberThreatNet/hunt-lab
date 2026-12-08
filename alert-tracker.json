@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-07T23:18:44Z",
-  "data_sha256": "76126fc7f98efcc7489a0aee2e60e0faf08aa21b1163958f273d5804e69a5d71",
+  "generated_at": "2026-12-08T16:37:30Z",
+  "data_sha256": "650d6cb1217bc8f206dbbf7a33f5059eff6ac344d86614c35b7ef1fda73b9cb2",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -381,7 +381,7 @@
       "alert_url": "https://cyber-threat.net/digit-core-sql-injection-cve-2026-136706/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-06T17:47:21.000Z",
+      "post_modified": "2026-12-08T11:30:27.000Z",
       "cve_ids": [
         "CVE-2026-136706"
       ],
@@ -420,7 +420,7 @@
       "alert_url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-07T09:54:13.000Z",
+      "post_modified": "2026-12-08T11:30:11.000Z",
       "cve_ids": [
         "CVE-2026-120705",
         "CVE-2026-129243",
