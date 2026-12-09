@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-08T22:21:33Z",
-  "data_sha256": "abb693b2b62f3c4db6805668982df88ef4ae323e28239030462a2f22c842605e",
+  "generated_at": "2026-12-09T17:18:44Z",
+  "data_sha256": "af70eb57d7bc1f8ce159114c1d0ef71a02b9088422ec45109dff7604537b7c74",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -602,7 +602,7 @@
       "alert_url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
       "published_date": "2026-11-26",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-07T09:54:45.000Z",
+      "post_modified": "2026-12-09T11:30:26.000Z",
       "cve_ids": [
         "CVE-2026-103406"
       ],
