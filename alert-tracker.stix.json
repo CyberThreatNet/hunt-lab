@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--6b8fd622-ec89-5fb3-8eb1-eebf590b7f59",
+  "id": "bundle--3fbff889-cbc8-5c99-8451-c487dbd9dc83",
   "objects": [
     {
       "type": "identity",
@@ -55,7 +55,8 @@
       "description": "JetBrains TeamCity On-Premises (all versions before 2026.1.7, 2026.2.3 and 2026.3); Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
       "labels": [
         "severity:critical",
-        "exploited"
+        "exploited",
+        "cisa-kev"
       ]
     },
     {

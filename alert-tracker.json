@@ -8,14 +8,14 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-10T11:17:05Z",
-  "data_sha256": "53a99d427975a537cbb2ad5129ae8cb9d6d984dd92338ec6243a190d69c82c79",
+  "generated_at": "2026-12-10T17:18:43Z",
+  "data_sha256": "1397a29f039bb040f5bd57317e8ca50775b65dae3489c863f564bd3f323b2269",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
     "cisa_kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "cisa_kev_catalogue_version": "2026.12.09",
-    "cisa_kev_date_released": "2026-12-09T20:16:27.4496Z",
+    "cisa_kev_catalogue_version": "2026.12.10",
+    "cisa_kev_date_released": "2026-12-10T16:22:50.0671Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
   "row_count": 108,
@@ -32,31 +32,36 @@
         "CVE-2026-136858"
       ],
       "vendor_product": "JetBrains TeamCity On-Premises (all versions before 2026.1.7, 2026.2.3 and 2026.3)",
-      "kev_vendor": [],
-      "kev_product": [],
+      "kev_vendor": [
+        "JetBrains"
+      ],
+      "kev_product": [
+        "TeamCity"
+      ],
       "severity": "Critical",
       "severity_note": "Critical (CVSS 3.1 9.1, JetBrains)",
       "status": "Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
       "exploited": true,
       "exploited_sources": [
+        "cisa_kev",
         "alert_status"
       ],
-      "in_kev": false,
+      "in_kev": true,
       "kev": [
         {
           "cve": "CVE-2026-136858",
-          "in_kev": false,
-          "date_added": null,
-          "due_date": null,
-          "ransomware_use": null,
-          "vendor": null,
-          "product": null
+          "in_kev": true,
+          "date_added": "2026-12-10",
+          "due_date": "2026-12-13",
+          "ransomware_use": "Unknown",
+          "vendor": "JetBrains",
+          "product": "TeamCity"
         }
       ],
-      "kev_date_added": "",
-      "kev_due_date": "",
-      "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_date_added": "2026-12-10",
+      "kev_due_date": "2026-12-13",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -102,7 +107,7 @@
       "kev_date_added": "2026-12-03",
       "kev_due_date": "2026-12-17",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -153,7 +158,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -199,7 +204,7 @@
       "kev_date_added": "2026-11-30",
       "kev_due_date": "2026-12-03",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -245,7 +250,7 @@
       "kev_date_added": "2026-11-30",
       "kev_due_date": "2026-12-14",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -291,7 +296,7 @@
       "kev_date_added": "2025-12-05",
       "kev_due_date": "2025-12-12",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -328,7 +333,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -369,7 +374,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -408,7 +413,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -504,7 +509,7 @@
       "kev_date_added": "2026-11-27",
       "kev_due_date": "2026-11-30",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -590,7 +595,7 @@
       "kev_date_added": "2026-11-25",
       "kev_due_date": "2026-11-28",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -636,7 +641,7 @@
       "kev_date_added": "2026-11-25",
       "kev_due_date": "2026-11-28",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -682,7 +687,7 @@
       "kev_date_added": "2026-11-23",
       "kev_due_date": "2026-11-26",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -730,7 +735,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -786,7 +791,7 @@
       "kev_date_added": "2026-11-24",
       "kev_due_date": "2026-11-27",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -813,7 +818,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -942,7 +947,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -996,7 +1001,7 @@
       "kev_date_added": "2026-11-18",
       "kev_due_date": "2026-11-21",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -1042,7 +1047,7 @@
       "kev_date_added": "2026-11-20",
       "kev_due_date": "2026-11-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1096,7 +1101,7 @@
       "kev_date_added": "2026-11-20",
       "kev_due_date": "2026-11-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1151,7 +1156,7 @@
       "kev_date_added": "2026-11-20",
       "kev_due_date": "2026-11-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1206,7 +1211,7 @@
       "kev_date_added": "2026-11-18",
       "kev_due_date": "2026-11-21",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -1315,7 +1320,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -1397,7 +1402,7 @@
       "kev_date_added": "2026-11-18",
       "kev_due_date": "2026-11-21",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1459,7 +1464,7 @@
       "kev_date_added": "2026-11-20",
       "kev_due_date": "2026-11-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -1498,7 +1503,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1546,7 +1551,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1601,7 +1606,7 @@
       "kev_date_added": "2026-11-17",
       "kev_due_date": "2026-12-01",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1649,7 +1654,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1703,7 +1708,7 @@
       "kev_date_added": "2026-11-24",
       "kev_due_date": "2026-11-27",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1740,7 +1745,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1794,7 +1799,7 @@
       "kev_date_added": "2026-11-10",
       "kev_due_date": "2026-11-24",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1848,7 +1853,7 @@
       "kev_date_added": "2026-11-10",
       "kev_due_date": "2026-11-24",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1883,7 +1888,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -1922,7 +1927,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -1987,7 +1992,7 @@
       "kev_date_added": "2026-09-11",
       "kev_due_date": "2026-09-14",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2049,7 +2054,7 @@
       "kev_date_added": "2026-11-13",
       "kev_due_date": "2026-11-16",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2090,7 +2095,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2148,7 +2153,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2216,7 +2221,7 @@
       "kev_date_added": "2026-10-26",
       "kev_due_date": "2026-10-29",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2288,7 +2293,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2347,7 +2352,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2376,7 +2381,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2445,7 +2450,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2491,7 +2496,7 @@
       "kev_date_added": "2026-11-25",
       "kev_due_date": "2026-11-28",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2537,7 +2542,7 @@
       "kev_date_added": "2026-11-10",
       "kev_due_date": "2026-11-24",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2662,7 +2667,7 @@
       "kev_date_added": "2026-11-18",
       "kev_due_date": "2026-11-21",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2689,7 +2694,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2743,7 +2748,7 @@
       "kev_date_added": "2026-11-10",
       "kev_due_date": "2026-11-24",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2789,7 +2794,7 @@
       "kev_date_added": "2026-11-09",
       "kev_due_date": "2026-11-12",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2835,7 +2840,7 @@
       "kev_date_added": "2026-11-09",
       "kev_due_date": "2026-11-12",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2881,7 +2886,7 @@
       "kev_date_added": "2026-11-09",
       "kev_due_date": "2026-11-12",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2927,7 +2932,7 @@
       "kev_date_added": "2026-11-06",
       "kev_due_date": "2026-11-20",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -2965,7 +2970,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -2992,7 +2997,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3033,7 +3038,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3062,7 +3067,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3127,7 +3132,7 @@
       "kev_date_added": "2026-11-10",
       "kev_due_date": "2026-11-13",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3182,7 +3187,7 @@
       "kev_date_added": "2026-11-09",
       "kev_due_date": "2026-11-12",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3237,7 +3242,7 @@
       "kev_date_added": "2026-08-11",
       "kev_due_date": "2026-08-14",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3276,7 +3281,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3303,7 +3308,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3332,7 +3337,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3389,7 +3394,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3435,7 +3440,7 @@
       "kev_date_added": "2026-11-04",
       "kev_due_date": "2026-11-18",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3491,7 +3496,7 @@
       "kev_date_added": "2026-09-21",
       "kev_due_date": "2026-09-24",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3557,7 +3562,7 @@
       "kev_date_added": "2026-11-18",
       "kev_due_date": "2026-11-21",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3595,7 +3600,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3636,7 +3641,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3705,7 +3710,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3744,7 +3749,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -3780,7 +3785,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3807,7 +3812,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3836,7 +3841,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3882,7 +3887,7 @@
       "kev_date_added": "2026-11-03",
       "kev_due_date": "2026-11-06",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3923,7 +3928,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -3950,7 +3955,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4067,7 +4072,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4106,7 +4111,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4135,7 +4140,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4181,7 +4186,7 @@
       "kev_date_added": "2026-10-29",
       "kev_due_date": "2026-11-01",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4239,7 +4244,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4294,7 +4299,7 @@
       "kev_date_added": "2026-02-25",
       "kev_due_date": "2026-02-27",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4349,7 +4354,7 @@
       "kev_date_added": "2026-10-29",
       "kev_due_date": "2026-11-01",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4388,7 +4393,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4427,7 +4432,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4473,7 +4478,7 @@
       "kev_date_added": "2026-10-28",
       "kev_due_date": "2026-11-11",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4509,7 +4514,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4577,7 +4582,7 @@
       "kev_date_added": "2026-10-26",
       "kev_due_date": "2026-10-29",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4679,7 +4684,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4745,7 +4750,7 @@
       "kev_date_added": "2026-10-13",
       "kev_due_date": "2026-10-16",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4800,7 +4805,7 @@
       "kev_date_added": "2026-10-16",
       "kev_due_date": "2026-10-19",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -4850,7 +4855,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -4986,7 +4991,7 @@
       "kev_date_added": "2026-09-29",
       "kev_due_date": "2026-10-13",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5041,7 +5046,7 @@
       "kev_date_added": "2026-06-12",
       "kev_due_date": "2026-06-15",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5096,7 +5101,7 @@
       "kev_date_added": "2026-10-27",
       "kev_due_date": "2026-11-10",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5141,7 +5146,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5195,7 +5200,7 @@
       "kev_date_added": "2026-10-27",
       "kev_due_date": "2026-11-10",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5250,7 +5255,7 @@
       "kev_date_added": "2026-10-20",
       "kev_due_date": "2026-11-03",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5296,7 +5301,7 @@
       "kev_date_added": "2026-10-20",
       "kev_due_date": "2026-10-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5342,7 +5347,7 @@
       "kev_date_added": "2026-10-23",
       "kev_due_date": "2026-10-26",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5388,7 +5393,7 @@
       "kev_date_added": "2026-10-23",
       "kev_due_date": "2026-10-26",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5434,7 +5439,7 @@
       "kev_date_added": "2026-06-09",
       "kev_due_date": "2026-06-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5472,7 +5477,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
@@ -5571,7 +5576,7 @@
       "kev_date_added": "2023-08-22",
       "kev_due_date": "2023-09-12",
       "kev_ransomware_use": "Known",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5647,7 +5652,7 @@
       "kev_date_added": "2026-10-20",
       "kev_due_date": "2026-10-23",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5674,7 +5679,7 @@
       "kev_date_added": "",
       "kev_due_date": "",
       "kev_ransomware_use": "",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": []
@@ -5730,7 +5735,7 @@
       "kev_date_added": "2026-10-26",
       "kev_due_date": "2026-10-29",
       "kev_ransomware_use": "Unknown",
-      "kev_catalogue_version": "2026.12.09",
+      "kev_catalogue_version": "2026.12.10",
       "affected_versions": "",
       "fixed_versions": "",
       "hunt_packs": [
