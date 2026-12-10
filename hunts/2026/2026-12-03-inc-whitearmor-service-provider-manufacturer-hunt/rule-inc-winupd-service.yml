@@ -1,0 +1,35 @@
+title: Service Named winupd Installed (PsExec Renamed, Reported for INC Ransom)
+id: be5abcfe-acc7-43ea-ba6a-630524cc592e
+status: experimental
+description: |
+    Detects the Windows service install record that Huntress and MITRE report for INC Ransom,
+    where PsExec was renamed winupd and ran the file encryption tool as a service under
+    LocalSystem. The name and path are reported for INC Ransom affiliates. A different
+    group can reuse them, and INC can change them, so a miss is not an all clear.
+references:
+    - https://www.huntress.com/blog/investigating-new-inc-ransom-group-activity
+    - https://attack.mitre.org/groups/G1032/
+    - https://attack.mitre.org/techniques/T1569/002/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+tags:
+    - attack.execution
+    - attack.t1569.002
+    - attack.stealth
+    - attack.t1036.005
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    selection_name:
+        ServiceName: 'winupd'
+    selection_path:
+        ImagePath|endswith: '\winupd.exe'
+    condition: selection_event and (selection_name or selection_path)
+falsepositives:
+    - A locally written service that happens to be called winupd (rare; confirm with the change record)
+level: high

@@ -1,0 +1,37 @@
+title: Archive Command With File Type Exclusions Used to Stage Data (Reported for INC Ransom)
+id: 90104c2c-f097-40f8-9da7-6cedf8f353b0
+status: experimental
+description: |
+    Huntress saw INC Ransom staging data on a server with an archive command that excluded
+    executables and large media files, for example a 7-Zip command with the -xr! switch.
+    The tool name in the Huntress case was a renamed copy, so this rule keys on the command line
+    and not the file name. It is a staging hunt that can fire on legitimate backup scripts.
+references:
+    - https://www.huntress.com/blog/investigating-new-inc-ransom-group-activity
+    - https://attack.mitre.org/techniques/T1074/
+    - https://attack.mitre.org/techniques/T1560/001/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+tags:
+    - attack.collection
+    - attack.t1560.001
+    - attack.t1074
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_add:
+        CommandLine|contains: ' a '
+    selection_excl_exe:
+        CommandLine|contains: '-xr!*.exe'
+    selection_excl_media:
+        CommandLine|contains:
+            - '-xr!*.mp4'
+            - '-xr!*.mov'
+            - '-xr!*.avi'
+            - '-xr!*.vhd'
+    condition: all of selection_*
+falsepositives:
+    - Backup or archive scripts that exclude executables and media (compare with the scheduled task or service account that runs them)
+level: medium

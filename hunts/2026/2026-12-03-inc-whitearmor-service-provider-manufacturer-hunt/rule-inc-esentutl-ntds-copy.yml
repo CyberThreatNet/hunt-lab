@@ -1,0 +1,37 @@
+title: esentutl Copying the NTDS Directory Database
+id: 51cc0483-f03f-4857-bb07-5cb690b8ce6d
+status: experimental
+description: |
+    MITRE lists esentutl among the tools used by INC Ransom. Attackers use esentutl to copy
+    the locked Active Directory database, ntds.dit, often from a shadow copy, to read every
+    account's password hash offline. The behaviour is generic and is also used by other ransomware
+    groups, so it is a hunt for the credential theft step, not an INC signature.
+references:
+    - https://attack.mitre.org/groups/G1032/
+    - https://attack.mitre.org/software/S0404/
+    - https://attack.mitre.org/techniques/T1003/003/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+tags:
+    - attack.credential-access
+    - attack.t1003.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        - Image|endswith: '\esentutl.exe'
+        - OriginalFileName: 'esentutl.exe'
+    selection_ntds:
+        CommandLine|contains: 'ntds'
+    selection_copy:
+        CommandLine|contains:
+            - ' /y'
+            - ' -y'
+            - ' /vss'
+            - ' -vss'
+    condition: all of selection_*
+falsepositives:
+    - A planned domain controller backup or recovery test that copies ntds.dit (confirm with the change record)
+level: high

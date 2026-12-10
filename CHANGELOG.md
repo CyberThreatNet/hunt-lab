@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `attack/attack-techniques.json`: a compact copy of the ATT&CK Enterprise technique names (v20.1); refresh with `--refresh-techniques`.
 - CI fails if the coverage files are stale or a tag is not a current technique. Offline tests in `scripts/tests/test_attack_coverage.py`.
 
+**INC Ransom and WhiteArmor: intrusions at service providers and manufacturers (3 December 2026)**
+- `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/`
+- Seven Sigma rules for behaviour reported for INC Ransom and WhiteArmor: the renamed PsExec service winupd (service install and process), Defender settings changed with SystemSettingsAdminFlows.exe, esentutl copies of the Active Directory database, 7-Zip archives that exclude executables and media, rclone and MEGAsync cloud copy tools, and PostgreSQL starting a shell on Linux. Hand-written KQL and SPL cover AWS CloudTrail, IIS and Fortinet logs.
+- The Defender tamper rule is derived from the MIT-licensed Huntress Sigma rule `proc_creation_win_disable_defender_threat_protection_settings.yml` (id `ad44351e-89c4-4b1c-8cb0-676c55bf11ce`), credited in the pack README.
+- Status: experimental, untested. Companion article is in review on Cyber-Threat.net.
+
 **React2Keys: Node.js env and .env secret theft after React2Shell (1 December 2026)**
 - `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/`
 - Sigma for the SSH foothold key and comment CloudSEK published, Sigma and KQL for a Node.js process collecting `.env` files through a child tool, a read-only host check, and a key-rotation checklist. Companion Alert is in review on Cyber-Threat.net.

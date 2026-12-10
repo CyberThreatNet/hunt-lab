@@ -1,0 +1,107 @@
+// Cyber-Threat.net Hunt Lab, 3 December 2026. MIT licence.
+// INC Ransom and WhiteArmor: hunts for service providers and manufacturers.
+// Draft for review: untested against a live tenant. Blocks marked CONVERTED come from sigma-cli (pysigma-backend-kusto 1.0.1, microsoft_xdr pipeline).
+// Blocks marked HAND-WRITTEN were written by hand: confirm table and column names in your tenant before use.
+// No indicators are invented. Behaviour is taken from the sources in sources.md.
+
+// CONVERTED from rule-inc-winupd-process.yml
+DeviceProcessEvents
+| where (FolderPath endswith "\\winupd.exe" and InitiatingProcessFolderPath endswith "\\services.exe") or ProcessCommandLine contains " -r winupd"
+
+// CONVERTED from rule-inc-defender-tamper-systemsettingsadminflows.yml
+DeviceProcessEvents
+| where ((FolderPath endswith "\\SystemSettingsAdminFlows.exe" or ProcessVersionInfoOriginalFileName =~ "SystemSettingsAdminFlows.EXE") and (ProcessCommandLine contains "Defender DisableEnhancedNotifications" or ProcessCommandLine contains "Defender SubmitSamplesConsent" or ProcessCommandLine contains "Defender SpynetReporting" or ProcessCommandLine contains "Defender RTP")) and (not(InitiatingProcessFolderPath endswith "\\SystemSettings.exe"))
+
+// CONVERTED from rule-inc-esentutl-ntds-copy.yml
+DeviceProcessEvents
+| where (FolderPath endswith "\\esentutl.exe" or ProcessVersionInfoOriginalFileName =~ "esentutl.exe") and ProcessCommandLine contains "ntds" and (ProcessCommandLine contains " /y" or ProcessCommandLine contains " -y" or ProcessCommandLine contains " /vss" or ProcessCommandLine contains " -vss")
+
+// CONVERTED from rule-inc-7zip-exclusion-staging.yml
+DeviceProcessEvents
+| where ProcessCommandLine contains " a " and ProcessCommandLine matches regex ".*-xr!.*\\.exe.*" and ((ProcessCommandLine contains "-xr!" and ProcessCommandLine contains ".mp4") or (ProcessCommandLine contains "-xr!" and ProcessCommandLine contains ".mov") or (ProcessCommandLine contains "-xr!" and ProcessCommandLine contains ".avi") or (ProcessCommandLine contains "-xr!" and ProcessCommandLine contains ".vhd"))
+
+// CONVERTED from rule-inc-whitearmor-cloud-copy-tools.yml
+DeviceProcessEvents
+| where ((FolderPath endswith "\\rclone.exe" or ProcessVersionInfoOriginalFileName =~ "rclone.exe") and (ProcessCommandLine contains " copy " or ProcessCommandLine contains " sync " or ProcessCommandLine contains " move ")) or FolderPath endswith "\\MEGAsync.exe"
+
+// HAND-WRITTEN: new service named winupd (Defender XDR). Reported for INC Ransom (Huntress, MITRE).
+// ATT&CK: T1569.002 Service Execution, T1036.005 Masquerading
+DeviceEvents
+| where Timestamp > ago(90d)
+| where ActionType == "ServiceInstalled"
+| where AdditionalFields has "winupd"
+| project Timestamp, DeviceName, ActionType, AdditionalFields, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName
+
+// HAND-WRITTEN: service install record 7045 with winupd (Sentinel, Windows System log through the Event table).
+Event
+| where TimeGenerated > ago(90d)
+| where EventLog == "System" and EventID == 7045
+| where EventData has "winupd"
+| project TimeGenerated, Computer, EventID, RenderedDescription
+
+// HAND-WRITTEN: Defender setting change records (event 5007) on hosts that also ran SystemSettingsAdminFlows.exe.
+// ATT&CK: T1685 Disable or Modify Tools
+let tampered = DeviceProcessEvents
+    | where Timestamp > ago(30d)
+    | where FileName =~ "SystemSettingsAdminFlows.exe"
+    | where InitiatingProcessFileName !~ "SystemSettings.exe"
+    | distinct DeviceName;
+Event
+| where TimeGenerated > ago(30d)
+| where EventLog == "Microsoft-Windows-Windows Defender/Operational" and EventID == 5007
+| where Computer has_any (tampered)
+| project TimeGenerated, Computer, RenderedDescription
+
+// HAND-WRITTEN: MEGA traffic or rclone and MEGAsync network activity from servers (Defender XDR).
+// ATT&CK: T1567.002 Exfiltration to Cloud Storage, T1537 Transfer Data to Cloud Account
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any ("mega.nz", "mega.io", "mega.co.nz")
+    or InitiatingProcessFileName in~ ("MEGAsync.exe", "rclone.exe")
+| summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Urls = make_set(RemoteUrl, 10) by DeviceName, InitiatingProcessFileName, InitiatingProcessAccountName
+| order by Connections desc
+
+// HAND-WRITTEN: service provider pattern. Cloud keys used from an address not seen in the previous 30 days (Sentinel, AWS CloudTrail connector).
+// ATT&CK: T1078.004 Cloud Accounts. Needs the AWSCloudTrail table.
+let lookback = 30d;
+let recent = 1d;
+let known = AWSCloudTrail
+    | where TimeGenerated between (ago(lookback) .. ago(recent))
+    | where isnotempty(UserIdentityAccessKeyId)
+    | summarize by UserIdentityAccessKeyId, SourceIpAddress;
+AWSCloudTrail
+| where TimeGenerated > ago(recent)
+| where isnotempty(UserIdentityAccessKeyId)
+| join kind=leftanti known on UserIdentityAccessKeyId, SourceIpAddress
+| summarize Calls = count(), Events = make_set(EventName, 20), FirstSeen = min(TimeGenerated) by UserIdentityAccessKeyId, UserIdentityArn, SourceIpAddress
+| order by Calls desc
+
+// HAND-WRITTEN: service provider pattern. Large numbers of S3 object reads by one key in an hour (Sentinel, AWS CloudTrail).
+// ATT&CK: T1530 Data from Cloud Storage. S3 object reads appear only if CloudTrail data events are enabled for the buckets.
+// Tune the threshold of 1000 to your normal volume.
+AWSCloudTrail
+| where TimeGenerated > ago(1d)
+| where EventSource == "s3.amazonaws.com" and EventName == "GetObject"
+| extend Bucket = tostring(parse_json(RequestParameters).bucketName)
+| summarize Reads = count(), Buckets = dcount(Bucket), Addresses = make_set(SourceIpAddress, 10) by UserIdentityAccessKeyId, UserIdentityArn, bin(TimeGenerated, 1h)
+| where Reads > 1000
+| order by Reads desc
+
+// HAND-WRITTEN: manufacturer pattern. Clients pulling large volumes from an internet-facing web application (IIS logs in Sentinel).
+// ATT&CK: T1213 Data from Information Repositories. Needs the W3CIISLog table. Tune the threshold of 500 MB.
+W3CIISLog
+| where TimeGenerated > ago(1d)
+| where csMethod == "GET" and scStatus == 200
+| summarize Requests = count(), MegabytesSent = sum(scBytes) / 1048576.0, Paths = dcount(csUriStem) by cIP, sSiteName
+| where MegabytesSent > 500
+| order by MegabytesSent desc
+
+// HAND-WRITTEN: edge device pattern. Firewall administrator account names that Fortinet says to check after FortiBleed.
+// ATT&CK: T1136 Create Account. Needs Fortinet logs in CommonSecurityLog. Field layout varies by connector: confirm Message and AdditionalExtensions.
+// The name forticloud can also appear in legitimate FortiCloud log lines, so confirm each hit.
+let names = dynamic(["forticloud", "fortiuser", "fortinet-support", "fortinet-tech-support"]);
+CommonSecurityLog
+| where TimeGenerated > ago(90d)
+| where DeviceVendor =~ "Fortinet"
+| where Message has_any (names) or AdditionalExtensions has_any (names)
+| project TimeGenerated, DeviceProduct, DeviceName, Activity, SourceUserName, DestinationUserName, Message, AdditionalExtensions

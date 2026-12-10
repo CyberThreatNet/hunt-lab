@@ -8,19 +8,19 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 56 of 105 | 49 |
-| Sentinel ASIM (KQL) | 55 of 105 | 50 |
-| Splunk (SPL) | 105 of 105 | 0 |
-| Elastic (ES&#124;QL or EQL) | 46 of 105 | 59 |
+| Defender XDR (KQL) | 62 of 112 | 50 |
+| Sentinel ASIM (KQL) | 58 of 112 | 54 |
+| Splunk (SPL) | 112 of 112 | 0 |
+| Elastic (ES&#124;QL or EQL) | 53 of 112 | 59 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 56 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 5 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 41 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 55 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 88 rules
-- Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 17 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 62 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 6 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 47 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 58 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 89 rules
+- Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 23 rules
 
 ## Conversions not produced
 
@@ -187,3 +187,8 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Defender XDR (KQL) | `kusto -p microsoft_xdr`: Invalid SigmaDetectionItem field name encountered: FileContents. |
 | `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: FileContents. |
 | `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml` | category:file_event | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (CommandLine, FileContents: not mapped by pipelines/ecs-process-creation.yml for logsource category file_event) |
+| `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-defender-tamper-systemsettingsadminflows.yml` | product:windows category:process_creation | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. |
+| `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-esentutl-ntds-copy.yml` | product:windows category:process_creation | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. |
+| `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml` | product:windows category:process_creation | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. |
+| `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml` | product:windows service:system | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml` | product:windows service:system | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: no table for this log source in the pipeline. |

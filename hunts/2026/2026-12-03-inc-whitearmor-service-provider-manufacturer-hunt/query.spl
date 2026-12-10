@@ -1,0 +1,51 @@
+# Cyber-Threat.net Hunt Lab, 3 December 2026. MIT licence.
+# INC Ransom and WhiteArmor: hunts for service providers and manufacturers.
+# Draft for review: untested against live data. CONVERTED blocks come from sigma-cli (pysigma-backend-splunk 2.1.0).
+# HAND-WRITTEN blocks need their index, sourcetype and field names confirmed in your deployment.
+
+# CONVERTED from rule-inc-winupd-service.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+Provider_Name="Service Control Manager" EventID=7045 ServiceName="winupd" OR ImagePath="*\\winupd.exe"
+
+# CONVERTED from rule-inc-winupd-process.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+(Image="*\\winupd.exe" ParentImage="*\\services.exe") OR CommandLine="* -r winupd*"
+
+# CONVERTED from rule-inc-defender-tamper-systemsettingsadminflows.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+Image="*\\SystemSettingsAdminFlows.exe" OR OriginalFileName="SystemSettingsAdminFlows.EXE" CommandLine IN ("*Defender DisableEnhancedNotifications*", "*Defender SubmitSamplesConsent*", "*Defender SpynetReporting*", "*Defender RTP*") NOT ParentImage="*\\SystemSettings.exe"
+
+# CONVERTED from rule-inc-esentutl-ntds-copy.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+Image="*\\esentutl.exe" OR OriginalFileName="esentutl.exe" CommandLine="*ntds*" CommandLine IN ("* /y*", "* -y*", "* /vss*", "* -vss*")
+
+# CONVERTED from rule-inc-7zip-exclusion-staging.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+CommandLine="* a *" CommandLine="*-xr!*.exe*" CommandLine IN ("*-xr!*.mp4*", "*-xr!*.mov*", "*-xr!*.avi*", "*-xr!*.vhd*")
+
+# CONVERTED from rule-inc-whitearmor-cloud-copy-tools.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+(Image="*\\rclone.exe" OR OriginalFileName="rclone.exe" CommandLine IN ("* copy *", "* sync *", "* move *")) OR Image="*\\MEGAsync.exe"
+
+# CONVERTED from rule-postgres-process-spawns-shell-linux.yml (sigma convert -t splunk --without-pipeline, then add your own index and sourcetype)
+ParentImage="*/postgres" Image IN ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget", "*/nc", "*/python3", "*/perl") NOT CommandLine="*pg_wal/*"
+
+# HAND-WRITTEN: service provider pattern. Cloud keys used from an address not seen in the previous 30 days (Splunk Add-on for AWS, aws:cloudtrail).
+# ATT&CK: T1078.004 Cloud Accounts
+index=aws sourcetype=aws:cloudtrail userIdentity.accessKeyId=* earliest=-31d
+| eval key='userIdentity.accessKeyId', ip=sourceIPAddress
+| stats earliest(_time) AS first_seen latest(_time) AS last_seen count AS calls values(eventName) AS events BY key ip
+| where first_seen > relative_time(now(), "-1d")
+| sort - calls
+
+# HAND-WRITTEN: service provider pattern. Large numbers of S3 object reads by one key in an hour.
+# ATT&CK: T1530 Data from Cloud Storage. S3 object reads appear only if CloudTrail data events are enabled. Tune the threshold of 1000.
+index=aws sourcetype=aws:cloudtrail eventSource="s3.amazonaws.com" eventName=GetObject earliest=-1d
+| bin _time span=1h
+| stats count AS reads dc(requestParameters.bucketName) AS buckets values(sourceIPAddress) AS addresses BY userIdentity.accessKeyId _time
+| where reads > 1000
+| sort - reads
+
+# HAND-WRITTEN: edge device pattern. Firewall administrator account names that Fortinet says to check after FortiBleed.
+# ATT&CK: T1136 Create Account. Replace the index with your firewall index. The name forticloud can also appear in legitimate FortiCloud lines, so confirm each hit.
+index=<your_firewall_index> ("forticloud" OR "fortiuser" OR "fortinet-support" OR "fortinet-tech-support") earliest=-90d
+| table _time host sourcetype _raw
+
+# HAND-WRITTEN: MEGA traffic from servers (needs proxy or DNS logs mapped to the Web or Network Resolution data models).
+# ATT&CK: T1567.002 Exfiltration to Cloud Storage
+| tstats count FROM datamodel=Web WHERE (Web.url="*mega.nz*" OR Web.url="*mega.io*" OR Web.url="*mega.co.nz*") BY Web.src Web.user Web.url
+| sort - count

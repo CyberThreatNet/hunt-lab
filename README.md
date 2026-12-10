@@ -21,6 +21,7 @@ Repository: <https://github.com/CyberThreatNet/hunt-lab>
 
 | Date | Hunt | CVE | ATT&CK | Write-up | Folder |
 |---|---|---|---|---|---|
+| 2026-12-03 | INC Ransom and WhiteArmor: intrusions at service providers and manufacturers | n/a (context: CVE-2026-15409, CVE-2026-15410) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | In review | [`2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt`](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) |
 | 2026-12-01 | React2Keys: theft of env and .env secrets after React2Shell | CVE-2025-55182 | T1190, T1552.001, T1098.004 | In review | [`2026-12-01-react2keys-nodejs-env-secret-theft`](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) |
 | 2026-12-01 | Cacti 4HTTP2SHELL: settings_user audit (GHSA-5x85-g4vc-gq53) | None | T1190, T1078 | In review | [`2026-12-01-cacti-4http2shell-settings-audit`](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) |
 | 2026-11-22 | MONAI Label CVE-2026-133968: exposure checklist and Amazon indicators | CVE-2026-133968 | T1190 | [Article](https://cyber-threat.net/monai-label-cve-2026-133968/) | [`2026-11-22-monai-label-cve-2026-133968-exposure`](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) |
@@ -111,6 +112,7 @@ hunt-lab/
 
 | Date | Hunt | ATT&CK | Status |
 |---|---|---|---|
+| 2026-12-03 | [INC Ransom and WhiteArmor: intrusions at service providers and manufacturers](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | Experimental, draft, untested |
 | 2026-12-01 | [React2Keys: theft of env and .env secrets after React2Shell](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) | T1190, T1552.001, T1098.004 | Experimental, draft, untested |
 | 2026-12-01 | [Cacti 4HTTP2SHELL: settings_user audit (GHSA-5x85-g4vc-gq53)](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) | T1190, T1078 | Experimental, draft, untested |
 | 2026-11-22 | [MONAI Label CVE-2026-133968: exposure checklist and Amazon indicators](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) | T1190 | Experimental, draft, untested |
@@ -276,6 +278,8 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-11-22-monai-label-cve-2026-133968-exposure](hunts/2026/2026-11-22-monai-label-cve-2026-133968-exposure/) | CVE-2026-133968 | Yes | 2026-11-23 | 2026-11-26 | Unknown | 0.27157 | 98.50 | 2026-11-26 (KEV catalogue 2026.11.25) |
 | [2026-12-01-cacti-4http2shell-settings-audit](hunts/2026/2026-12-01-cacti-4http2shell-settings-audit/) | n/a (no CVE) | n/a | | | | | | |
 | [2026-12-01-react2keys-nodejs-env-secret-theft](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) | CVE-2025-55182 | Yes | 2025-12-05 | 2025-12-12 | Known | 0.53814 | 99.24 | 2026-12-01 (KEV catalogue 2026.11.30) |
+| [2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | CVE-2026-15409 | Yes | 2026-07-14 | 2026-07-17 | Known | 0.91476 | 99.81 | 2026-12-10 (KEV catalogue 2026.12.10) |
+| [2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | CVE-2026-15410 | Yes | 2026-07-14 | 2026-07-17 | Known | 0.83314 | 99.69 | 2026-12-10 (KEV catalogue 2026.12.10) |
 
 <!-- kev-epss:end -->
 

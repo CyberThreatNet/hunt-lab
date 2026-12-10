@@ -1,0 +1,44 @@
+title: PostgreSQL Server Process Starting a Shell or Download Tool (Linux)
+id: 23a51eb7-be70-41ca-a40b-75eb9a65ba8e
+status: experimental
+description: |
+    Proven Data reports that WhiteArmor says it used the PostgreSQL COPY TO PROGRAM feature,
+    run as the postgres user, against a clinic application. That is the group's own claim and
+    no victim has confirmed it. The rule is a generic behaviour hunt for a database server
+    process starting a shell or transfer tool, which should be rare on a healthy server. It is
+    not evidence that WhiteArmor was involved in any incident.
+references:
+    - https://www.provendata.com/blog/whitearmor-extortion-group
+    - https://attack.mitre.org/techniques/T1190/
+    - https://attack.mitre.org/techniques/T1059/004/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith: '/postgres'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/python3'
+            - '/perl'
+    filter_archive:
+        CommandLine|contains: 'pg_wal/'
+    condition: all of selection_* and not filter_archive
+falsepositives:
+    - Archive, backup or replication commands configured in PostgreSQL that start a shell (extend the filter to match your own archive_command)
+    - Database extensions or maintenance jobs that start helper programs
+level: medium
