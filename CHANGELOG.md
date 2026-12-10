@@ -13,6 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `attack/attack-techniques.json`: a compact copy of the ATT&CK Enterprise technique names (v20.1); refresh with `--refresh-techniques`.
 - CI fails if the coverage files are stale or a tag is not a current technique. Offline tests in `scripts/tests/test_attack_coverage.py`.
 
+**Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748 (10 December 2026)**
+- `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/`
+- Five Sigma rules for the mass exploitation of CVE-2026-142748 reported from 9 December 2026: the IIS worker process spawning the Visual Basic compiler vbc.exe, w3wp.exe spawning shell or discovery commands, WinSxS path traversal with repeated /.../ segments in IIS logs, command lines that reference machineKey, and Defender exclusions for C:\ProgramData\netsvc. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`.
+- Status: experimental, untested.
+
 **React2Keys: Node.js env and .env secret theft after React2Shell (1 December 2026)**
 - `hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/`
 - Sigma for the SSH foothold key and comment CloudSEK published, Sigma and KQL for a Node.js process collecting `.env` files through a child tool, a read-only host check, and a key-rotation checklist. Companion Alert is in review on Cyber-Threat.net.
