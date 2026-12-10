@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--56676ab2-daed-550b-b276-49b680d88691",
+  "id": "bundle--6b8fd622-ec89-5fb3-8eb1-eebf590b7f59",
   "objects": [
     {
       "type": "identity",
@@ -393,7 +393,7 @@
       "spec_version": "2.1",
       "id": "report--2914b3e8-bd00-558c-9103-fabc48f961f1",
       "created": "2026-11-26T16:15:33.000Z",
-      "modified": "2026-12-09T11:30:26.000Z",
+      "modified": "2026-12-10T08:30:10.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Juniper Session Smart Conductor flaw CVE-2026-103406 exploited for root access",
       "published": "2026-11-26T16:15:33.000Z",
@@ -425,7 +425,7 @@
       "spec_version": "2.1",
       "id": "report--8b0f4e1d-1399-5f47-93b8-669508901312",
       "created": "2026-11-25T16:51:33.000Z",
-      "modified": "2026-12-07T09:54:33.000Z",
+      "modified": "2026-12-10T08:30:25.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "MONAI Label 0.8.6 fixes exploited path traversal flaw",
       "published": "2026-11-25T16:51:33.000Z",

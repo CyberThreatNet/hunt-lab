@@ -8,14 +8,14 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-09T18:53:39Z",
-  "data_sha256": "bcc12d7c9861c17c92670dbd96d1e1c59c7710146100f6ab0f6ca4a9ee0fe58b",
+  "generated_at": "2026-12-10T11:17:05Z",
+  "data_sha256": "53a99d427975a537cbb2ad5129ae8cb9d6d984dd92338ec6243a190d69c82c79",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
     "cisa_kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "cisa_kev_catalogue_version": "2026.12.09",
-    "cisa_kev_date_released": "2026-12-09T17:20:06.1523Z",
+    "cisa_kev_date_released": "2026-12-09T20:16:27.4496Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
   "row_count": 108,
@@ -602,7 +602,7 @@
       "alert_url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
       "published_date": "2026-11-26",
       "last_updated": "2026-11-26",
-      "post_modified": "2026-12-09T11:30:26.000Z",
+      "post_modified": "2026-12-10T08:30:10.000Z",
       "cve_ids": [
         "CVE-2026-103406"
       ],
@@ -648,7 +648,7 @@
       "alert_url": "https://cyber-threat.net/monai-label-cve-2026-133968/",
       "published_date": "2026-11-25",
       "last_updated": "2026-11-25",
-      "post_modified": "2026-12-07T09:54:33.000Z",
+      "post_modified": "2026-12-10T08:30:25.000Z",
       "cve_ids": [
         "CVE-2026-133968"
       ],
