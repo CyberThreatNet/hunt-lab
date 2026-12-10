@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 112,
- "rules_with_techniques": 111,
- "pack_count": 51,
- "technique_count": 87,
+ "rule_count": 117,
+ "rules_with_techniques": 116,
+ "pack_count": 52,
+ "technique_count": 89,
  "techniques": [
   {
    "id": "T1003",
@@ -484,10 +484,16 @@
      "file": "hunts/2026/2026-10-26-node2shell-brotli/rule.yml",
      "title": "Shell or Download Tool Spawned by a Node.js or Bun Server Process",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-10-26-node2shell-brotli/rule.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml",
+     "title": "IIS Worker Process Spawns Shell or Discovery Commands",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-10-26-node2shell-brotli"
+    "hunts/2026/2026-10-26-node2shell-brotli",
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
    ]
   },
   {
@@ -914,10 +920,16 @@
      "file": "hunts/2026/2026-11-02-agentic-intrusion-machine-speed/rule.yml",
      "title": "Linux Discovery Commands Spawned By A Script Interpreter",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-02-agentic-intrusion-machine-speed/rule.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml",
+     "title": "IIS Worker Process Spawns Shell or Discovery Commands",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-11-02-agentic-intrusion-machine-speed"
+    "hunts/2026/2026-11-02-agentic-intrusion-machine-speed",
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
    ]
   },
   {
@@ -1383,6 +1395,21 @@
      "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml",
      "title": "PostgreSQL Server Process Starting a Shell or Download Tool (Linux)",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml",
+     "title": "IIS Worker Process Spawns Shell or Discovery Commands",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-spawns-vbc-compiler.yml",
+     "title": "IIS Worker Process Starts the Visual Basic Compiler",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-spawns-vbc-compiler.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-winsxs-traversal-request.yml",
+     "title": "IIS Request Path Traverses to WinSxS ASP.NET Web Administration Page",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-winsxs-traversal-request.yml"
     }
    ],
    "packs": [
@@ -1410,7 +1437,8 @@
     "hunts/2026/2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup",
     "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
     "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
-    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt",
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
    ]
   },
   {
@@ -1997,6 +2025,24 @@
    ]
   },
   {
+   "id": "T1552.004",
+   "name": "Private Keys",
+   "url": "https://attack.mitre.org/techniques/T1552/004/",
+   "tactics": [
+    "credential-access"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-machinekey-command-line.yml",
+     "title": "Command Line Targets ASP.NET machineKey From IIS Worker",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-machinekey-command-line.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
+   ]
+  },
+  {
    "id": "T1553.004",
    "name": "Install Root Certificate",
    "url": "https://attack.mitre.org/techniques/T1553/004/",
@@ -2129,6 +2175,24 @@
    ],
    "packs": [
     "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+   ]
+  },
+  {
+   "id": "T1564.012",
+   "name": "File/Path Exclusions",
+   "url": "https://attack.mitre.org/techniques/T1564/012/",
+   "tactics": [
+    "stealth"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-defender-exclusion-programdata-netsvc.yml",
+     "title": "Defender Exclusion Added for ProgramData netsvc Folder",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-defender-exclusion-programdata-netsvc.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
    ]
   },
   {
@@ -3077,6 +3141,20 @@
     "T1685"
    ],
    "rules": 7
+  },
+  {
+   "pack": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
+   "title": "Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748 (mass exploitation from 9 December 2026): IIS worker process abuse, web log traces and machineKey theft",
+   "writeups": [],
+   "techniques": [
+    "T1059.003",
+    "T1082",
+    "T1190",
+    "T1552.004",
+    "T1564.012"
+   ],
+   "rules": 5
   }
  ]
 }
