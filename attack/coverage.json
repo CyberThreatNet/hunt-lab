@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 105,
- "rules_with_techniques": 104,
- "pack_count": 50,
- "technique_count": 79,
+ "rule_count": 112,
+ "rules_with_techniques": 111,
+ "pack_count": 51,
+ "technique_count": 87,
  "techniques": [
   {
    "id": "T1003",
@@ -47,6 +47,24 @@
    "packs": [
     "hunts/2026/2026-10-25-lsass-dump-via-lolbins",
     "hunts/2026/2026-11-16-bo-team-log4shell-vcenter"
+   ]
+  },
+  {
+   "id": "T1003.003",
+   "name": "NTDS",
+   "url": "https://attack.mitre.org/techniques/T1003/003/",
+   "tactics": [
+    "credential-access"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-esentutl-ntds-copy.yml",
+     "title": "esentutl Copying the NTDS Directory Database",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-esentutl-ntds-copy.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -210,10 +228,21 @@
      "file": "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper/rule-cp-tsga-process.yml",
      "title": "TSGA Backdoor Process Started on a Check Point Gateway",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper/rule-cp-tsga-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml",
+     "title": "winupd.exe Started by Service Control Manager, or PsExec Run With a winupd Service Name",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml",
+     "title": "Service Named winupd Installed (PsExec Renamed, Reported for INC Ransom)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper"
+    "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper",
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -528,6 +557,11 @@
      "file": "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-linux-armory-castle-tool-paths.yml",
      "title": "ARMORY CASTLE vCenter Campaign Tool Paths Executed",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-linux-armory-castle-tool-paths.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml",
+     "title": "PostgreSQL Server Process Starting a Shell or Download Tool (Linux)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml"
     }
    ],
    "packs": [
@@ -542,7 +576,8 @@
     "hunts/2026/2026-11-18-puppet-server-cve-2026-115731-report-rce",
     "hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
     "hunts/2026/2026-11-19-nginx-http2-cve-2026-123007-123633",
-    "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle"
+    "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -764,6 +799,24 @@
    "packs": [
     "hunts/2026/2026-11-12-sckit-screenconnect-rogue-client",
     "hunts/2026/2026-11-14-sckit-screenconnect-partner-access"
+   ]
+  },
+  {
+   "id": "T1074",
+   "name": "Data Staged",
+   "url": "https://attack.mitre.org/techniques/T1074/",
+   "tactics": [
+    "collection"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-7zip-exclusion-staging.yml",
+     "title": "Archive Command With File Type Exclusions Used to Stage Data (Reported for INC Ransom)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-7zip-exclusion-staging.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -1325,6 +1378,11 @@
      "file": "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml",
      "title": "React2Keys SSH Foothold Key or Comment in authorized_keys",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-react2keys-ssh-foothold.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml",
+     "title": "PostgreSQL Server Process Starting a Shell or Download Tool (Linux)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml"
     }
    ],
    "packs": [
@@ -1351,7 +1409,8 @@
     "hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
     "hunts/2026/2026-11-20-cisco-expressway-cve-2026-76466-erlang-nodeup",
     "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
-    "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft"
+    "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -1674,6 +1733,24 @@
     "hunts/2026/2026-10-28-peoplesoft-psigw-psemhub",
     "hunts/2026/2026-10-28-php2shell-fragnesia-chain",
     "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper"
+   ]
+  },
+  {
+   "id": "T1537",
+   "name": "Transfer Data to Cloud Account",
+   "url": "https://attack.mitre.org/techniques/T1537/",
+   "tactics": [
+    "exfiltration"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml",
+     "title": "rclone Copy or Sync, or MEGAsync, Started on a Server (Data Exfiltration Tools)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -2037,6 +2114,24 @@
    ]
   },
   {
+   "id": "T1560.001",
+   "name": "Archive via Utility",
+   "url": "https://attack.mitre.org/techniques/T1560/001/",
+   "tactics": [
+    "collection"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-7zip-exclusion-staging.yml",
+     "title": "Archive Command With File Type Exclusions Used to Stage Data (Reported for INC Ransom)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-7zip-exclusion-staging.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+   ]
+  },
+  {
    "id": "T1567",
    "name": "Exfiltration Over Web Service",
    "url": "https://attack.mitre.org/techniques/T1567/",
@@ -2052,6 +2147,65 @@
    ],
    "packs": [
     "hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer"
+   ]
+  },
+  {
+   "id": "T1567.002",
+   "name": "Exfiltration to Cloud Storage",
+   "url": "https://attack.mitre.org/techniques/T1567/002/",
+   "tactics": [
+    "exfiltration"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml",
+     "title": "rclone Copy or Sync, or MEGAsync, Started on a Server (Data Exfiltration Tools)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+   ]
+  },
+  {
+   "id": "T1569.002",
+   "name": "Service Execution",
+   "url": "https://attack.mitre.org/techniques/T1569/002/",
+   "tactics": [
+    "execution"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml",
+     "title": "winupd.exe Started by Service Control Manager, or PsExec Run With a winupd Service Name",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml",
+     "title": "Service Named winupd Installed (PsExec Renamed, Reported for INC Ransom)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+   ]
+  },
+  {
+   "id": "T1570",
+   "name": "Lateral Tool Transfer",
+   "url": "https://attack.mitre.org/techniques/T1570/",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml",
+     "title": "winupd.exe Started by Service Control Manager, or PsExec Run With a winupd Service Name",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-process.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   },
   {
@@ -2170,6 +2324,24 @@
    ],
    "packs": [
     "hunts/2026/2026-11-05-crafty-falcon-bfsi"
+   ]
+  },
+  {
+   "id": "T1685",
+   "name": "Disable or Modify Tools",
+   "url": "https://attack.mitre.org/techniques/T1685/",
+   "tactics": [
+    "defense-impairment"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-defender-tamper-systemsettingsadminflows.yml",
+     "title": "Microsoft Defender Settings Changed With SystemSettingsAdminFlows.exe Outside Settings (Reported for INC Ransom)",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-defender-tamper-systemsettingsadminflows.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
    ]
   }
  ],
@@ -2885,6 +3057,26 @@
     "T1552.001"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt",
+   "title": "INC Ransom and WhiteArmor, intrusions at service providers and manufacturers",
+   "writeups": [],
+   "techniques": [
+    "T1003.003",
+    "T1036.005",
+    "T1059.004",
+    "T1074",
+    "T1190",
+    "T1537",
+    "T1560.001",
+    "T1567.002",
+    "T1569.002",
+    "T1570",
+    "T1685"
+   ],
+   "rules": 7
   }
  ]
 }

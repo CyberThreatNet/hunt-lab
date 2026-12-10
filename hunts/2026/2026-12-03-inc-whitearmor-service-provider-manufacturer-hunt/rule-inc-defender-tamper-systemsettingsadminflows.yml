@@ -1,0 +1,41 @@
+title: Microsoft Defender Settings Changed With SystemSettingsAdminFlows.exe Outside Settings (Reported for INC Ransom)
+id: 289c2a1c-dc17-4678-a684-f7e237c54324
+status: experimental
+description: |
+    Huntress reported INC Ransom affiliates using SystemSettingsAdminFlows.exe, a built-in
+    Windows tool, to switch off Microsoft Defender settings from a command line. Normal use
+    comes from the Windows Settings app, which starts the tool from SystemSettings.exe. This
+    rule flags Defender setting changes where the parent is anything else. The same behaviour
+    is not specific to INC, so pivot to the account and the host.
+references:
+    - https://www.huntress.com/blog/lolbin-to-inc-ransomware
+    - https://attack.mitre.org/groups/G1032/
+    - https://attack.mitre.org/techniques/T1685/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+related:
+    - id: ad44351e-89c4-4b1c-8cb0-676c55bf11ce
+      type: derived
+tags:
+    - attack.stealth
+    - attack.t1685
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        - Image|endswith: '\SystemSettingsAdminFlows.exe'
+        - OriginalFileName: 'SystemSettingsAdminFlows.EXE'
+    selection_cli:
+        CommandLine|contains:
+            - 'Defender DisableEnhancedNotifications'
+            - 'Defender SubmitSamplesConsent'
+            - 'Defender SpynetReporting'
+            - 'Defender RTP'
+    filter_parent:
+        ParentImage|endswith: '\SystemSettings.exe'
+    condition: all of selection_* and not filter_parent
+falsepositives:
+    - An administrator changing Defender settings from a script (confirm with the change record)
+level: medium

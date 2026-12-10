@@ -1,0 +1,10 @@
+# CI converts every rule in this folder with each target below.
+# rule-inc-winupd-service.yml reads the Windows System log (service 7045). The microsoft_xdr Kusto
+# pipeline has no table for that log source, and the Elastic ECS pipeline maps process creation
+# fields only, so:
+#   microsoft_xdr omitted: no table for the System log. Hand-written KQL for that rule is in query.kql.
+#   esql omitted: the ECS process creation pipeline does not map EventID, Provider_Name, ServiceName or ImagePath.
+#   ASIM omitted: the sentinel_asim pipeline cannot map OriginalFileName.
+#   The Windows process creation rules also convert with microsoft_xdr and ES|QL (see CONVERSIONS.md).
+-t splunk --without-pipeline
+-t splunk -p splunk_windows

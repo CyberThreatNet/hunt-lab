@@ -1,0 +1,40 @@
+title: rclone Copy or Sync, or MEGAsync, Started on a Server (Data Exfiltration Tools)
+id: 8b9ee183-df80-4970-8797-fc7172760ae4
+status: experimental
+description: |
+    The Australian Cyber Security Centre, MITRE and Huntress report INC Ransom affiliates using
+    rclone and MEGAsync to copy stolen data to cloud storage. WhiteArmor says it steals data
+    and Foxconn found no encryption, so the copy step may be the only visible sign. Flags rclone
+    with a copy, sync or move command, matched on the original file name so a renamed binary
+    is still caught, and any start of MEGAsync. Both tools are also used legitimately.
+references:
+    - https://www.cyber.gov.au/advisory/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks
+    - https://attack.mitre.org/groups/G1032/
+    - https://www.huntress.com/blog/lolbin-to-inc-ransomware
+    - https://attack.mitre.org/techniques/T1567/002/
+    - https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-03
+tags:
+    - attack.exfiltration
+    - attack.t1567.002
+    - attack.t1537
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_rclone_img:
+        - Image|endswith: '\rclone.exe'
+        - OriginalFileName: 'rclone.exe'
+    selection_rclone_cli:
+        CommandLine|contains:
+            - ' copy '
+            - ' sync '
+            - ' move '
+    selection_mega:
+        Image|endswith: '\MEGAsync.exe'
+    condition: all of selection_rclone_* or selection_mega
+falsepositives:
+    - Approved backup or migration jobs that use rclone (compare with the owner of the job)
+    - Staff running MEGAsync on a workstation, which is a policy matter, not necessarily an intrusion
+level: medium
