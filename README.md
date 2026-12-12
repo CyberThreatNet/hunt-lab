@@ -21,6 +21,7 @@ Repository: <https://github.com/CyberThreatNet/hunt-lab>
 
 | Date | Hunt | CVE | ATT&CK | Write-up | Folder |
 |---|---|---|---|---|---|
+| 2026-12-11 | Microsoft IIS CVE-2026-105519 (exploited, out-of-band fix): path equivalence requests, anonymous access to protected paths and exposure check | CVE-2026-105519 | T1190 | In review | [`2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth`](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) |
 | 2026-12-10 | Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748: IIS worker process abuse, web log traces and machineKey theft | CVE-2026-142748 | T1190, T1059.003, T1505.003, T1082, T1552.004, T1564.012 | In review | [`2026-12-10-nemesiis-iis-aspnet-cve-2026-142748`](hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/) |
 | 2026-12-03 | INC Ransom and WhiteArmor: intrusions at service providers and manufacturers | n/a (context: CVE-2026-15409, CVE-2026-15410) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | In review | [`2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt`](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) |
 | 2026-12-01 | React2Keys: theft of env and .env secrets after React2Shell | CVE-2025-55182 | T1190, T1552.001, T1098.004 | In review | [`2026-12-01-react2keys-nodejs-env-secret-theft`](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) |
@@ -113,6 +114,7 @@ hunt-lab/
 
 | Date | Hunt | ATT&CK | Status |
 |---|---|---|---|
+| 2026-12-11 | [Microsoft IIS CVE-2026-105519 (exploited, out-of-band fix): path equivalence requests, anonymous access to protected paths and exposure check](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) | T1190 | Experimental, draft, untested |
 | 2026-12-10 | [Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748: IIS worker process abuse, web log traces and machineKey theft](hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/) | T1190, T1059.003, T1505.003, T1082, T1552.004, T1564.012 | Experimental, draft, untested |
 | 2026-12-03 | [INC Ransom and WhiteArmor: intrusions at service providers and manufacturers](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | Experimental, draft, untested |
 | 2026-12-01 | [React2Keys: theft of env and .env secrets after React2Shell](hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/) | T1190, T1552.001, T1098.004 | Experimental, draft, untested |
@@ -283,6 +285,7 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | CVE-2026-15409 | Yes | 2026-07-14 | 2026-07-17 | Known | 0.91476 | 99.81 | 2026-12-10 (KEV catalogue 2026.12.10) |
 | [2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | CVE-2026-15410 | Yes | 2026-07-14 | 2026-07-17 | Known | 0.83314 | 99.69 | 2026-12-10 (KEV catalogue 2026.12.10) |
 | [2026-12-10-nemesiis-iis-aspnet-cve-2026-142748](hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/) | CVE-2026-142748 | Yes | 2026-12-09 | 2026-12-12 | Unknown | 0.09176 | 95.51 | 2026-12-10 (KEV catalogue 2026.12.09) |
+| [2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) | CVE-2026-105519 | Yes | 2026-12-10 | 2026-12-13 | Unknown | not yet scored | – | 2026-12-11 (KEV catalogue 2026.12.10) |
 
 <!-- kev-epss:end -->
 
