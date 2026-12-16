@@ -1,0 +1,12 @@
+# Cyber-Threat.net Hunt Lab, 6 January 2027. MIT licence. Draft for review: untested.
+
+# Query 1: Successful SSH logins by unknown accounts on COP appliances
+index=* sourcetype=syslog ("Accepted publickey" OR "Accepted password")
+| rex field=message "for (?<account>\w+) from"
+| search account!=known_cop_admins
+| stats count by host account source
+
+# Query 2: No SPL equivalent if your firewall logs are not indexed.
+# As a note instead: verify that firewall rules restrict SSH (TCP 22) to the
+# dedicated management VLAN subnet and that no rule permits inbound SSH from
+# untrusted zones. Review firewall configuration directly.

@@ -1,0 +1,36 @@
+title: New OAuth Authorisation Granting Broad Mail Scope to Unapproved Client
+id: d6a0f5b4-2e7a-4d1b-e9f8-a5b4c3d6e7f8
+status: experimental
+description: |
+    Detects a new OAuth authorisation in Google Workspace logs where the granted
+    scope includes broad mail access and the client_id is not in your approved
+    client list. GTIG reports COLD RELIC used stolen OAuth tokens to sync email
+    to external clients after initial compromise. The hunter must populate the
+    filter_approved list with your organisation's approved OAuth client IDs before
+    deployment. Licence: DRL 1.1.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-formerly-coldriver-unc4057
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-18
+tags:
+    - attack.collection
+    - attack.t1114.002
+    - attack.t1528
+    - detection.emerging-threats
+logsource:
+    product: google-workspace
+    category: administration
+detection:
+    selection_event:
+        eventName: 'Authorize'
+    selection_scope:
+        eventDetail|contains: 'https://mail.google.com/'
+    # Tuning: exclude your approved OAuth client IDs, for example
+    #   filter_approved:
+    #       client_id:
+    #           - '00000000-0000-0000-0000-000000000000'  # example approved client ID
+    # and change the condition to: selection_event and selection_scope and not filter_approved
+    condition: selection_event and selection_scope
+falsepositives:
+    - Users installing approved email clients; maintain an allowlist of approved OAuth clients for your organisation.
+level: high
