@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-16T10:12:35Z",
-  "data_sha256": "6a4648e09ded0e8a72217adc2a49399911af563500f12cba5238b080f0d67052",
+  "generated_at": "2026-12-16T15:56:06Z",
+  "data_sha256": "df2cceb34fdb43393d5019ffb9ec59b16f81438965fc8fe3c67a1c9c09dfd768",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -18,8 +18,223 @@
     "cisa_kev_date_released": "2026-12-15T17:48:53.3599Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
-  "row_count": 108,
+  "row_count": 112,
   "rows": [
+    {
+      "id": "ctnet-alert-2650",
+      "alert_post_id": 2650,
+      "title": "CVE-2026-145693: Exchange OWA flaw exploited, no patch yet",
+      "alert_url": "https://cyber-threat.net/cve-2026-145693-exchange-owa-exploited-no-patch/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T13:06:26.000Z",
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "vendor_product": "Microsoft Exchange Server Subscription Edition, all update levels (Exchange 2016 and 2019 are unsupported and permanently vulnerable)",
+      "kev_vendor": [
+        "Microsoft"
+      ],
+      "kev_product": [
+        "Exchange Server"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.3, Microsoft)",
+      "status": "No permanent fix yet (checked 16 December 2026); mitigation via Exchange Emergency Mitigation Service or EOMT. Exploited. In CISA KEV: Yes, added 7 December 2026, due 10 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-145693",
+          "in_kev": true,
+          "date_added": "2026-12-07",
+          "due_date": "2026-12-10",
+          "ransomware_use": "Unknown",
+          "vendor": "Microsoft",
+          "product": "Exchange Server"
+        }
+      ],
+      "kev_date_added": "2026-12-07",
+      "kev_due_date": "2026-12-10",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.15",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-exchange-owa-cve-2026-145693-mailbox-takeover",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-exchange-owa-cve-2026-145693-mailbox-takeover",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2648",
+      "alert_post_id": 2648,
+      "title": "CVE-2026-145717: F5 BIG-IP APM flaw exploited for code execution",
+      "alert_url": "https://cyber-threat.net/cve-2026-145717-f5-big-ip-apm-exploited/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T13:06:17.000Z",
+      "cve_ids": [
+        "CVE-2026-145717"
+      ],
+      "vendor_product": "F5 BIG-IP APM 21.1.0, 17.5.0 to 17.5.1 and 17.1.0 to 17.1.3 with a VDI profile configured",
+      "kev_vendor": [
+        "F5"
+      ],
+      "kev_product": [
+        "BIG-IP APM"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, CVSS 4.0 9.3, F5)",
+      "status": "Engineering hotfixes available; iRule mitigation from F5 Support. Exploited (F5, BSI). In CISA KEV: Yes, added 9 December 2026, due 12 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-145717",
+          "in_kev": true,
+          "date_added": "2026-12-09",
+          "due_date": "2026-12-12",
+          "ransomware_use": "Unknown",
+          "vendor": "F5",
+          "product": "BIG-IP APM"
+        }
+      ],
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.15",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-f5-big-ip-apm-cve-2026-145717-triage",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-f5-big-ip-apm-cve-2026-145717-triage",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2646",
+      "alert_post_id": 2646,
+      "title": "CVE-2026-131530: Cisco Email Gateway flaw exploited for root",
+      "alert_url": "https://cyber-threat.net/cve-2026-131530-cisco-secure-email-gateway-exploited/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T13:06:08.000Z",
+      "cve_ids": [
+        "CVE-2026-131530"
+      ],
+      "vendor_product": "Cisco Secure Email Gateway, physical and virtual, with an Anti-Spam engine earlier than 3.13.3-118",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "Secure Email Gateway"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (Cisco Security Impact Rating; CVSS 3.1 6.5)",
+      "status": "Fixed in Anti-Spam engine 3.13.3-118 and later; no workarounds. Exploited (Cisco aware since December 2026). In CISA KEV: Yes, added 9 December 2026, due 12 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-131530",
+          "in_kev": true,
+          "date_added": "2026-12-09",
+          "due_date": "2026-12-12",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "Secure Email Gateway"
+        }
+      ],
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.15",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-cisco-secure-email-gateway-cve-2026-131530-triage",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-cisco-secure-email-gateway-cve-2026-131530-triage",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2644",
+      "alert_post_id": 2644,
+      "title": "CVE-2026-142748: NemesIIS ASP.NET flaw under mass attack",
+      "alert_url": "https://cyber-threat.net/cve-2026-142748-nemesiis-aspnet-iis-exploited/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T13:05:53.000Z",
+      "cve_ids": [
+        "CVE-2026-142748"
+      ],
+      "vendor_product": "Microsoft .NET Framework 3.5 and 4.6.2 to 4.8.1 (ASP.NET applications on IIS)",
+      "kev_vendor": [
+        "Microsoft"
+      ],
+      "kev_product": [
+        ".NET Framework"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Microsoft)",
+      "status": "Patch available (8 December 2026 .NET Framework security update; restart required). Mass exploitation since 9 December 2026. In CISA KEV: Yes, added 9 December 2026, due 12 December 2026, known ransomware use (catalogue 2026.12.15, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-142748",
+          "in_kev": true,
+          "date_added": "2026-12-09",
+          "due_date": "2026-12-12",
+          "ransomware_use": "Known",
+          "vendor": "Microsoft",
+          "product": ".NET Framework"
+        }
+      ],
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_ransomware_use": "Known",
+      "kev_catalogue_version": "2026.12.15",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
     {
       "id": "ctnet-alert-2620",
       "alert_post_id": 2620,
@@ -465,7 +680,7 @@
       "alert_url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
       "published_date": "2026-11-30",
       "last_updated": "2026-11-30",
-      "post_modified": "2026-12-08T11:30:11.000Z",
+      "post_modified": "2026-12-16T11:30:36.000Z",
       "cve_ids": [
         "CVE-2026-120705",
         "CVE-2026-129243",

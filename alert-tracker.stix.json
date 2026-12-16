@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--c4d7284f-5a5c-5756-afe7-006c1758a711",
+  "id": "bundle--c9eaf077-dd18-531b-b5b0-325d50f9c960",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,154 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--4784bed7-6b85-5e96-bbe3-fc1efe321b49",
+      "created": "2026-12-16T13:06:26.000Z",
+      "modified": "2026-12-16T13:06:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-145693: Exchange OWA flaw exploited, no patch yet",
+      "published": "2026-12-16T13:06:26.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--8316ae38-0ce8-50c7-8ffa-289a3f3d08d6"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/cve-2026-145693-exchange-owa-exploited-no-patch/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-exchange-owa-cve-2026-145693-mailbox-takeover",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Microsoft Exchange Server Subscription Edition, all update levels (Exchange 2016 and 2019 are unsupported and permanently vulnerable); No permanent fix yet (checked 16 December 2026); mitigation via Exchange Emergency Mitigation Service or EOMT. Exploited. In CISA KEV: Yes, added 7 December 2026, due 10 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--2f8254ff-94b1-563e-a772-cb98af6822fe",
+      "created": "2026-12-16T13:06:17.000Z",
+      "modified": "2026-12-16T13:06:17.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-145717: F5 BIG-IP APM flaw exploited for code execution",
+      "published": "2026-12-16T13:06:17.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--5c1768fd-72d3-5267-8769-d4a3edc22463"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/cve-2026-145717-f5-big-ip-apm-exploited/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-f5-big-ip-apm-cve-2026-145717-triage",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "F5 BIG-IP APM 21.1.0, 17.5.0 to 17.5.1 and 17.1.0 to 17.1.3 with a VDI profile configured; Engineering hotfixes available; iRule mitigation from F5 Support. Exploited (F5, BSI). In CISA KEV: Yes, added 9 December 2026, due 12 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--ca874f1c-e411-5d91-8c07-f508de07788b",
+      "created": "2026-12-16T13:06:08.000Z",
+      "modified": "2026-12-16T13:06:08.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131530: Cisco Email Gateway flaw exploited for root",
+      "published": "2026-12-16T13:06:08.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--c1adafc0-0913-5023-a21d-3d27cedbbbc8"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/cve-2026-131530-cisco-secure-email-gateway-exploited/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-cisco-secure-email-gateway-cve-2026-131530-triage",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Cisco Secure Email Gateway, physical and virtual, with an Anti-Spam engine earlier than 3.13.3-118; Fixed in Anti-Spam engine 3.13.3-118 and later; no workarounds. Exploited (Cisco aware since December 2026). In CISA KEV: Yes, added 9 December 2026, due 12 December 2026 (catalogue 2026.12.15, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--ff682299-95ad-52cb-96c3-0ce2adde5b1c",
+      "created": "2026-12-16T13:05:53.000Z",
+      "modified": "2026-12-16T13:05:53.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-142748: NemesIIS ASP.NET flaw under mass attack",
+      "published": "2026-12-16T13:05:53.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--ba23a817-33e2-525e-abd1-1724a3b27388"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/cve-2026-142748-nemesiis-aspnet-iis-exploited/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Microsoft .NET Framework 3.5 and 4.6.2 to 4.8.1 (ASP.NET applications on IIS); Patch available (8 December 2026 .NET Framework security update; restart required). Mass exploitation since 9 December 2026. In CISA KEV: Yes, added 9 December 2026, due 12 December 2026, known ransomware use (catalogue 2026.12.15, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -346,7 +494,7 @@
       "spec_version": "2.1",
       "id": "report--f8bb4aa4-31a9-50d4-9255-bea89d7cd9bf",
       "created": "2026-11-30T16:32:27.000Z",
-      "modified": "2026-12-08T11:30:11.000Z",
+      "modified": "2026-12-16T11:30:36.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Two new GeoServer flaws are under active attack",
       "published": "2026-11-30T16:32:27.000Z",
@@ -6150,6 +6298,28 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--c1adafc0-0913-5023-a21d-3d27cedbbbc8",
+      "created": "2026-12-16T13:06:08.000Z",
+      "modified": "2026-12-16T13:06:08.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131530",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131530"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--16ebb817-e8b3-5b26-8605-7e0fec6877d4",
       "created": "2026-11-25T16:46:28.000Z",
       "modified": "2026-11-25T16:46:28.000Z",
@@ -6405,6 +6575,72 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--ba23a817-33e2-525e-abd1-1724a3b27388",
+      "created": "2026-12-16T13:05:53.000Z",
+      "modified": "2026-12-16T13:05:53.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-142748",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-142748"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--8316ae38-0ce8-50c7-8ffa-289a3f3d08d6",
+      "created": "2026-12-16T13:06:26.000Z",
+      "modified": "2026-12-16T13:06:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-145693",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-145693"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--5c1768fd-72d3-5267-8769-d4a3edc22463",
+      "created": "2026-12-16T13:06:17.000Z",
+      "modified": "2026-12-16T13:06:17.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-145717",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-145717"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
         }
       ],
       "object_marking_refs": [
