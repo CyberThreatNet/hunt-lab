@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--2cf63d82-09cd-5ac8-8c06-9569a587935d",
+  "id": "bundle--3785b537-7e28-5bd7-ac7c-e88d5a99abf8",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,80 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--e1ac7324-5d7a-5e9b-8a75-a367ee14f2fb",
+      "created": "2026-12-16T23:11:56.000Z",
+      "modified": "2026-12-16T23:12:03.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Vite dev server flaw exploited to plant Havoc malware: patch now",
+      "published": "2026-12-16T23:11:56.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--da24948a-22a2-5a5d-83b2-56e69b1f3fde"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/vite-cve-2026-140097-exploited-dev-servers/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6; vite-plus up to 1.5.0 (dev server reachable over the network); Fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7 and vite-plus 1.5.1. Exploited (Unit 42, 10 December 2026). In CISA KEV: Yes, added 11 December 2026, due 14 December 2026 (catalogue 2026.12.16, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--356a4103-d628-50b2-acc9-b279ff873245",
+      "created": "2026-12-16T23:08:30.000Z",
+      "modified": "2026-12-16T23:08:38.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "vCenter flaw CVE-2026-123903 exploited to seize SSO: patch now",
+      "published": "2026-12-16T23:08:30.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--2ae0dc54-4c86-5bbd-a624-760b36855b26"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/vcenter-cve-2026-123903-exploited-sso/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "description": "Broadcom VMware vCenter Server before 8.0 U3m, 9.0.2.0300 and 9.1.2; VMware Cloud Foundation 5.x before 5.2.5; vCenter 7.0 (fix via extended support only); Fixed in VMSA-2026-0011 (24 November 2026); no workaround. Exploited since 29 November 2026 (Hive Pro). In CISA KEV: Yes, added 15 December 2026, due 18 December 2026, forensic triage required (catalogue 2026.12.16, checked 16 December 2026).",
+      "labels": [
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -5874,6 +5948,28 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--2ae0dc54-4c86-5bbd-a624-760b36855b26",
+      "created": "2026-12-16T23:08:30.000Z",
+      "modified": "2026-12-16T23:08:30.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-123903",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-123903"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--48fbb0ce-cf23-50f6-af43-7c652a54da6c",
       "created": "2026-11-11T10:24:21.000Z",
       "modified": "2026-11-11T10:24:21.000Z",
@@ -6613,6 +6709,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--da24948a-22a2-5a5d-83b2-56e69b1f3fde",
+      "created": "2026-12-16T23:11:56.000Z",
+      "modified": "2026-12-16T23:11:56.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-140097",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-140097"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
         }
       ],
       "object_marking_refs": [

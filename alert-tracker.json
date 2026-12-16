@@ -8,18 +8,126 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-16T20:16:11Z",
-  "data_sha256": "dc31c708067c769487164e0c710ec222c9cd04d76dec512ed282eb32530c2590",
+  "generated_at": "2026-12-16T23:18:46Z",
+  "data_sha256": "0b78e1abc85625e850906c818043ec5840617b51c8d2bdaf753ca220f5f79fa9",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
     "cisa_kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "cisa_kev_catalogue_version": "2026.12.16",
-    "cisa_kev_date_released": "2026-12-16T17:50:52.8355Z",
+    "cisa_kev_date_released": "2026-12-16T20:17:57.528Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
-  "row_count": 112,
+  "row_count": 114,
   "rows": [
+    {
+      "id": "ctnet-alert-2680",
+      "alert_post_id": 2680,
+      "title": "Vite dev server flaw exploited to plant Havoc malware: patch now",
+      "alert_url": "https://cyber-threat.net/vite-cve-2026-140097-exploited-dev-servers/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T23:12:03.000Z",
+      "cve_ids": [
+        "CVE-2026-140097"
+      ],
+      "vendor_product": "Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6; vite-plus up to 1.5.0 (dev server reachable over the network)",
+      "kev_vendor": [
+        "Vite"
+      ],
+      "kev_product": [
+        "Vite"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 4.0 9.1, GitHub)",
+      "status": "Fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7 and vite-plus 1.5.1. Exploited (Unit 42, 10 December 2026). In CISA KEV: Yes, added 11 December 2026, due 14 December 2026 (catalogue 2026.12.16, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-140097",
+          "in_kev": true,
+          "date_added": "2026-12-11",
+          "due_date": "2026-12-14",
+          "ransomware_use": "Unknown",
+          "vendor": "Vite",
+          "product": "Vite"
+        }
+      ],
+      "kev_date_added": "2026-12-11",
+      "kev_due_date": "2026-12-14",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.16",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctnet-alert-2675",
+      "alert_post_id": 2675,
+      "title": "vCenter flaw CVE-2026-123903 exploited to seize SSO: patch now",
+      "alert_url": "https://cyber-threat.net/vcenter-cve-2026-123903-exploited-sso/",
+      "published_date": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "post_modified": "2026-12-16T23:08:38.000Z",
+      "cve_ids": [
+        "CVE-2026-123903"
+      ],
+      "vendor_product": "Broadcom VMware vCenter Server before 8.0 U3m, 9.0.2.0300 and 9.1.2; VMware Cloud Foundation 5.x before 5.2.5; vCenter 7.0 (fix via extended support only)",
+      "kev_vendor": [
+        "Broadcom"
+      ],
+      "kev_product": [
+        "VMware vCenter Server"
+      ],
+      "severity": "Critical",
+      "severity_note": "Critical (CVSS 3.1 9.8, Broadcom)",
+      "status": "Fixed in VMSA-2026-0011 (24 November 2026); no workaround. Exploited since 29 November 2026 (Hive Pro). In CISA KEV: Yes, added 15 December 2026, due 18 December 2026, forensic triage required (catalogue 2026.12.16, checked 16 December 2026).",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev",
+        "alert_status"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-123903",
+          "in_kev": true,
+          "date_added": "2026-12-15",
+          "due_date": "2026-12-18",
+          "ransomware_use": "Unknown",
+          "vendor": "Broadcom",
+          "product": "VMware vCenter Server"
+        }
+      ],
+      "kev_date_added": "2026-12-15",
+      "kev_due_date": "2026-12-18",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.16",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
     {
       "id": "ctnet-alert-2650",
       "alert_post_id": 2650,
