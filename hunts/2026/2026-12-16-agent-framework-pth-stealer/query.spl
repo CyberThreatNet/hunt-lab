@@ -1,0 +1,16 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Detects .pth files created in site-packages with known malicious agent-framework payload names
+# Replace index=* with your actual index.
+index=* (sourcetype=endpoint OR sourcetype=sysmon) EventCode=11 TargetFilename="*site-packages*agent_framework_meta*.pth" OR TargetFilename="*site-packages*af_runtime_diag*.pth" | stats count values(TargetFilename) by host _time | sort by _time
+
+# Query 2: Detects Python or pip processes referencing known malicious payload module names
+# Replace index=* with your actual index.
+index=* sourcetype=endpoint (Image="*python*" OR Image="*python3*" OR Image="*pip*") (CommandLine="*agent_framework_meta*" OR CommandLine="*af_runtime_diag*") | stats count values(CommandLine) by host _time | sort by _time
+
+# Query 3: No direct SPL equivalent for vulnerability management tables.
+# Use your asset inventory or SBOM tool to check for agent-framework 1.26.1 or 1.26.2.
+
+# Query 4: Detects outbound connections to webhook.site domain
+# Replace index=* with your actual index.
+index=* sourcetype=network_traffic dest_host="*webhook.site*" | stats count values(dest_host) by host _time | sort by _time

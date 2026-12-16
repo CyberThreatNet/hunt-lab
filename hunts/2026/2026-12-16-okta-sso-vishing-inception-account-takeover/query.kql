@@ -1,0 +1,13 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// SSO vishing and account takeover (O-UNC-053, INCEPTION): Okta password reset, factor change and look-alike "legal" domains. Experimental: untested against a live tenant.
+// Okta System Log hunting is in query.spl because the Sentinel Okta table names vary by connector and are not given in the sources.
+
+// ATT&CK Technique: T1566 - Phishing
+// Query 1: Connections to lookalike domains matching legal theme patterns from the O-UNC-053 campaign
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl matches regex @"(?i)^(https?://)?(legal|legaldept)-[a-z0-9-]+\.com"
+   or RemoteUrl matches regex @"(?i)[a-z0-9-]+-legal\.com"
+   or RemoteUrl matches regex @"(?i)\.legal(/|$|:)"
+| summarize connections=count(), devices=dcount(DeviceName), first=min(Timestamp), last=max(Timestamp) by RemoteUrl
+| order by devices desc

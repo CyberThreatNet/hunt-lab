@@ -1,0 +1,48 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// WordPress 7.1.4 upgrade-window remote code execution CVE-2026-119977: probing the wp-content/upgrade staging path and post-exploitation indicators. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Requests targeting setup-config.php under wp-content/upgrade
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriStem contains "wp-content/upgrade"
+| where csUriStem contains "setup-config.php"
+| project TimeGenerated, Computer, cIP, csUriStem, scStatus
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 2: High volume of requests to wp-content/upgrade path
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriStem contains "wp-content/upgrade"
+| summarize Requests=count(), UniqueIPs=dcount(cIP) by Computer, bin(TimeGenerated, 1h)
+| where Requests > 100
+| order by Requests desc
+
+// ATT&CK Technique: T1505.003 - Web Shell
+// Query 3: PHP files created under wp-content/upgrade
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath contains "wp-content/upgrade"
+| where FileName endswith ".php"
+| where ActionType == "FileCreated"
+| project Timestamp, DeviceName, FolderPath, FileName, InitiatingProcessFileName
+
+// ATT&CK Technique: T1505.003 - Web Shell
+// Query 4a: Unexpected PHP files under wp-content written by IIS worker process (Windows)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath contains "wp-content"
+| where FileName endswith ".php"
+| where ActionType == "FileCreated"
+| where InitiatingProcessFileName in~ ("w3wp.exe")
+| project Timestamp, DeviceName, FolderPath, FileName
+
+// ATT&CK Technique: T1505.003 - Web Shell
+// Query 4b: Unexpected PHP files under wp-content written by Linux web server processes
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath contains "wp-content"
+| where FileName endswith ".php"
+| where ActionType == "FileCreated"
+| where InitiatingProcessFileName in~ ("httpd", "nginx", "php-cgi")
+| project Timestamp, DeviceName, FolderPath, FileName

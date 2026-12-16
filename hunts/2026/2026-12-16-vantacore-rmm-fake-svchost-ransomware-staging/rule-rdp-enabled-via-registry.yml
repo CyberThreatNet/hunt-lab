@@ -1,0 +1,28 @@
+title: RDP Enabled Through fDenyTSConnections Registry Value
+id: c1e4a9b2-7d63-4f85-a0c3-5b7e2d1f9a64
+status: experimental
+description: |
+    Detects a registry write setting fDenyTSConnections to 0 under
+    Terminal Server, enabling Remote Desktop. Reported by Kaspersky as a
+    post-exploitation step used by the VantaCore group. Licence: DRL 1.1.
+references:
+    - https://securelist.ru/tr/vantacore/117830/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.lateral-movement
+    - attack.t1021.001
+    - attack.stealth
+    - detection.emerging-threats
+logsource:
+    category: registry_set
+detection:
+    selection:
+        TargetObject|endswith: '\Control\Terminal Server\fDenyTSConnections'
+        Details: 'DWORD (0x00000000)'
+    condition: selection
+falsepositives:
+    - Administrators enabling RDP.
+    - Build or imaging processes.
+    - Group policy applying RDP settings.
+level: medium

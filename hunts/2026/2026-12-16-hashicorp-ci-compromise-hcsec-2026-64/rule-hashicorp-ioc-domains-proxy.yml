@@ -1,0 +1,26 @@
+title: Proxy Or DNS Request To Domains Published In HashiCorp CI Incident Bulletin
+id: a3e7f1b2-9c4d-4e8a-b6f0-1d2c3e4a5b6c
+status: experimental
+description: |
+    Detects proxy or DNS requests to domains published as indicators of compromise in HashiCorp security bulletin HCSEC-2026-64. These domains are associated with the HashiCorp CI compromise reported on 7 December 2026. Licence: DRL 1.1.
+references:
+    - https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: proxy
+detection:
+    selection:
+        cs-host|endswith:
+            - 'euploading.com'
+            - 'app.lhr.life'
+    condition: selection
+falsepositives:
+    - app.lhr.life is a tunnelling service domain that HashiCorp lists as an indicator; developers using that service for legitimate testing would also match.
+    - euploading.com should have no legitimate use known to the source; the bulletin gives no detail on its role.
+level: high

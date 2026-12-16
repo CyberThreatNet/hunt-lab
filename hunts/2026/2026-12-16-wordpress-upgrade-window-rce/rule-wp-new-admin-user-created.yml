@@ -1,0 +1,34 @@
+title: New WordPress Admin User Created
+id: c1a8f3e5-7d2b-4c9a-e6f4-8b5d1a3c7e2f
+status: experimental
+description: |
+    Detects new admin users created on a WordPress site. New admin users
+    created after an exploited upgrade window may indicate attacker
+    persistence. Review against change management records to rule out
+    legitimate administrative actions.
+    This rule is a template. WordPress does not produce a standardised
+    audit log schema. Adapt the logsource, field names and detection
+    logic to your specific WordPress logging solution (for example a
+    database audit log, a custom SIEM table, or a plugin-generated
+    audit trail). Licence: DRL 1.1.
+references:
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-119977
+    - https://www.wordfence.com/blog/2026/10/wordpress-7-1-4-security-release-rce/
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - cve.2026-119977
+    - detection.emerging-threats
+logsource:
+    category: database
+    product: mysql
+detection:
+    selection_create_admin:
+        UserAction: 'create_admin_user'
+    condition: selection_create_admin
+falsepositives:
+    - Legitimate site administrators creating new admin accounts; review against change management records.
+level: medium

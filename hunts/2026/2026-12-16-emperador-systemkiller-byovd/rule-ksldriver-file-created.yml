@@ -1,0 +1,27 @@
+title: KSLDriver.sys Written to Disk
+id: c5f9e4a3-1d6f-4c8e-0a7b-3f4e5d6c7b8a
+status: experimental
+description: |
+    Detects the file KSLDriver.sys being written to disk. The SystemKiller tool
+    decrypts the driver and writes it to a temporary folder. The driver is a
+    signed Microsoft driver from 2011 and may exist legitimately. Check the hash
+    in the hash sweep query before acting.
+    Licence: DRL 1.1.
+references:
+    - https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.privilege-escalation
+    - attack.t1068
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith: '\KSLDriver.sys'
+    condition: selection
+falsepositives:
+    - The driver is a signed Microsoft driver from 2011 and may exist legitimately. Compare the SHA-256 hash against the published value before acting.
+level: high

@@ -1,0 +1,41 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// RubyGems.org and Hex.pm registry incidents: gem-push YAML tag injection, Erlang term deserialisation and supply chain follow-on checks. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Shows blocked gem push attempts using the !ruby/regexp YAML tag
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriStem contains "/api/v1/gems"
+    and csUriQuery contains "!ruby/regexp"
+    and scStatus == 422
+| project TimeGenerated, Computer, cIP, csUriQuery
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 2: Shows blocked Erlang term deserialisation attempts containing __struct__
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriStem contains "/api/"
+    and csUriQuery contains "__struct__"
+    and scStatus == 400
+| project TimeGenerated, Computer, cIP
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 3: Confirms the Hex client update was run
+DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where FileName endswith "mix"
+    and ProcessCommandLine contains "local.hex"
+    and ProcessCommandLine contains "--force"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 4: Lists systems with vulnerable library versions
+// NOTE: Replace InstalledProducts with the correct table for your data connector (e.g. SoftwareUpdate).
+InstalledProducts
+NEW: // Query 4: Lists systems with vulnerable library versions
+// NOTE: Replace InstalledProducts with the correct table for your data connector (e.g. SoftwareUpdate).
+InstalledProducts
+| where TimeGenerated > ago(30d)
+| where PackageName in~ ("ash", "db_connection", "flop")
+| where Version in~ ("3.31.3", "3.32.0", "3.33.0", "3.34.0", "3.35.0", "3.36.0", "3.37.0", "1.1.0", "2.10.2", "0.8.0", "0.26.6", "0.27.2", "0.28.0", "0.29.1")
+| project TimeGenerated, DeviceName, PackageName, Version

@@ -1,0 +1,21 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// F5 BIG-IP six critical TMM buffer overflow CVEs: inventory, hotfix deployment and TMM restart monitoring. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Baseline normal TMM restart patterns for your environment.
+BigIP_LTM_Logs
+| where MessageType == "Notice" and Message contains "tmm" and Message contains "restart"
+| project TimeGenerated, Computer, Message
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 2: Multiple TMM restarts in a short period may indicate exploitation attempt.
+BigIP_LTM_Logs
+| where MessageType == "Notice" and Message contains "tmm" and Message contains "restart"
+| summarize RestartCount=count() by Computer, bin(TimeGenerated, 5m)
+| where RestartCount > 3
+
+// Inventory: Verify all systems are patched to the hotfix versions listed in [S4].
+// TEMPLATE: Replace BigIP_System_Status, Component, and Detail with your actual inventory table and column names.
+BigIP_System_Status
+| where Component == "version"
+| summarize by Computer, Detail

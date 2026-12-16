@@ -1,0 +1,33 @@
+title: Hex.pm Request Body Contains __struct__ Key in Erlang Term Format
+id: a3f7c2e1-8b4d-4f6a-9e3c-5d7b1a2c4e8f
+status: experimental
+description: |
+    Detects HTTP 400 responses where the request body contains "__struct__",
+    indicating a blocked Erlang term deserialisation attempt against a Hex API
+    endpoint. CVE-2026-129514 is an unauthenticated deserialisation in the
+    application/vnd.hex+erlang request body parser; the fix rejects any decoded
+    map with a __struct__ key. Requires a log source that captures POST body
+    content. Licence: DRL 1.1.
+references:
+    - https://hex.pm/blog/security-incident-on-hexpm
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-129514
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_uri:
+        cs-uri-stem|contains: '/api/'
+    selection_struct:
+        RequestBody|contains: '__struct__'
+    selection_status:
+        sc-status: 400
+    condition: selection_uri and selection_struct and selection_status
+falsepositives:
+    - Legitimate Hex API calls should not contain __struct__ in the request body.
+    - If your infrastructure uses a different parser, adjust the field names.
+    - Requires a log source that captures POST body content; standard web server logs typically do not include this.

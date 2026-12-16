@@ -1,0 +1,31 @@
+title: SystemKiller Security Tool Killer Command Line
+id: a3f7c2e1-9b4d-4a6c-8e5f-1d2c3b4a5e6f
+status: experimental
+description: |
+    Detects the SystemKiller security tool killer being run with the --kill-svc
+    option. Symantec reports the tool is run as systemkiller.exe once --kill-svc
+    before encryption. File names vary across builds.
+    Licence: DRL 1.1.
+references:
+    - https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/
+    - https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.defense-impairment
+    - attack.t1068
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\systemkiller.exe'
+    selection_cli:
+        CommandLine|contains|all:
+            - ' once'
+            - '--kill-svc'
+    condition: selection_image or selection_cli
+falsepositives:
+    - None expected for the --kill-svc combination.
+level: high

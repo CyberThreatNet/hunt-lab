@@ -1,0 +1,21 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Requests targeting setup-config.php under wp-content/upgrade
+# Replace index=* with your web log index.
+index=* sourcetype=access_combined uri="*wp-content/upgrade*setup-config.php*" | stats count values(status) by clientip host | sort -count
+
+# Query 2: High volume of requests to wp-content/upgrade path
+# Replace index=* with your web log index.
+index=* sourcetype=access_combined uri="*wp-content/upgrade*" | stats count by clientip host | where count > 100
+
+# Query 3: PHP files created under wp-content/upgrade (Windows Sysmon)
+# Replace index=* with your endpoint telemetry index.
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11 TargetFilename="*\wp-content\upgrade\*.php" | stats count values(TargetFilename) by Image host
+
+# Query 4: Unexpected PHP files under wp-content written by web server processes (Windows Sysmon)
+# Replace index=* with your endpoint telemetry index.
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11 TargetFilename="*\wp-content\*.php" Image IN ("w3wp.exe", "php-cgi.exe") | stats count values(TargetFilename) by Image host
+
+# Query 5: PHP files created under wp-content/upgrade (Linux auditd)
+# Replace index=* with your Linux audit telemetry index.
+index=* sourcetype=linux_audit type=CREATE name="*wp-content/upgrade/*.php" | stats count values(name) by auid exe host

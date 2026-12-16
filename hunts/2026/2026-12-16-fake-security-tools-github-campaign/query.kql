@@ -1,0 +1,55 @@
+// Cyber-Threat.net Hunt Lab. MIT licence.
+// Fake security tools on GitHub campaign: PowerShell loader retrieval, suspicious files under ProgramData and correlation with build processes. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1059.001 - Windows Command Shell via PowerShell
+// Query 1: PowerShell processes referencing Microsoft.exe
+DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where FileName =~ "powershell.exe"
+| where ProcessCommandLine has "Microsoft.exe"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+// Microsoft.exe alone is not enough to establish infection, correlate with other indicators.
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 2: Files created under C:\ProgramData\Windows.Microsoft.Photos
+DeviceFileEvents
+| where TimeGenerated > ago(30d)
+| where ActionType == "FileCreated"
+| where FolderPath startswith "C:\ProgramData\Windows.Microsoft.Photos"
+| project Timestamp, DeviceName, FolderPath, FileName
+// Investigate further before concluding compromise.
+
+// ATT&CK Technique: T1562.001 - Impair Deficiencies: Disable or Modify Tools
+// Query 3: Defender exclusions added via PowerShell or cmd
+DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where FileName in~ ("powershell.exe", "cmd.exe")
+| where ProcessCommandLine has_any ("Add-MpPreference", "-ExclusionPath", "-ExclusionProcess", "-ExclusionExtension")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+// Verify against change management before escalating.
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 4: Network connections to campaign indicators
+DeviceNetworkEvents
+| where TimeGenerated > ago(30d)
+| where RemoteUrl in~ ("muckanthropic.com", "muckduck.duckdns.org", "muckcoding.com", "muckdeveloper.com") or RemoteIP == "130.12.182.172"
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, InitiatingProcessFileName
+// Historical matches need context, do not visit the destinations.
+
+// ATT&CK Technique: T1059.001 - Windows Command Shell via PowerShell
+// Query 5: Correlation of PowerShell loader retrieval with Defender exclusion additions on the same device
+let loader = DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where FileName =~ "powershell.exe"
+| where ProcessCommandLine has "Microsoft.exe"
+| project DeviceName, LoaderTime = Timestamp;
+let exclusions = DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where FileName in~ ("powershell.exe", "cmd.exe")
+| where ProcessCommandLine has_any ("Add-MpPreference", "-ExclusionPath")
+| project DeviceName, ExclTime = Timestamp;
+loader
+| join kind=inner exclusions on DeviceName
+| where ExclTime between (LoaderTime .. (LoaderTime + 30m))
+// The 30 minute window is a starting point to tune.
+// Note: the join uses DeviceName (hostname). Unrelated processes on the same device will correlate. Add AccountName or InitiatingProcessFileName to the join key to reduce false correlations.

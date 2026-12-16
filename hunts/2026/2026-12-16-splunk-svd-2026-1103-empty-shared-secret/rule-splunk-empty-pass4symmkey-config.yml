@@ -1,0 +1,37 @@
+title: Splunk Enterprise server.conf Missing or Empty pass4SymmKey
+id: a3f1c7e2-9b4d-4a6e-8c5f-1d2e3f4a5b6c
+status: experimental
+description: |
+    Detects when a Splunk Enterprise server.conf configuration file has a missing
+    or empty pass4SymmKey value. Both CVE-2026-76536 and CVE-2026-76535 rely on
+    an empty or missing shared secret being accepted by Splunk Enterprise. A
+    correctly configured instance should always have a non-empty pass4SymmKey.
+    Licence: DRL 1.1.
+references:
+    - https://advisory.splunk.com/advisories/SVD-2026-1103
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-76536
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-76535
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.credential-access
+    - attack.t1078.001
+    - cve.2026-76536
+    - cve.2026-76535
+    - detection.emerging-threats
+logsource:
+    product: splunk
+    service: configuration_audit
+detection:
+    selection_file:
+        file_path|contains: 'etc/system/local/server.conf'
+    selection_key:
+        config_key: 'pass4SymmKey'
+    selection_empty:
+        config_value: ''
+    condition: selection_file and selection_key and selection_empty
+falsepositives:
+    - Instances with a non-empty pass4SymmKey set outside the [clustering] stanza, or during a configuration migration.
+level: high

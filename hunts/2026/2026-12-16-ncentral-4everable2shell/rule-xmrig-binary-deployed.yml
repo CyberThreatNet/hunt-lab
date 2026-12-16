@@ -1,0 +1,30 @@
+title: XMRig Monero Miner Binary Written to Disk
+id: a3f7c2e1-9b4d-4a8e-b6c5-d2e9f1a7b3c4
+status: experimental
+description: |
+    Detects when an XMRig Monero miner binary is written to disk. The 4EverAble2Shell
+    chain installs XMRig after escalating to root. The miner is named after the victim
+    IP address, so the filename may vary; this rule covers the default name.
+    Licence: DRL 1.1.
+references:
+    - https://www.securityweek.com/hackers-exploit-new-n-central-zero-day-hours-after-poc-publication/
+    - https://huntback.io/blog/ncentral-4everable2shell-miners-on-live-servers
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.impact
+    - attack.t1496
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '\xmrig.exe'
+            - '\xmrig'
+            - '\xmrig-no-nvml.exe'
+    condition: selection
+falsepositives:
+    - Security researchers analysing the malware in a lab. Exclude known analysis hosts.
+level: critical

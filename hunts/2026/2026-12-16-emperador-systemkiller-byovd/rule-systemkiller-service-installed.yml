@@ -1,0 +1,30 @@
+title: Kernel Driver Service Named SystemKiller Installed
+id: b4e8d3f2-0c5e-4b7d-9f6a-2e3d4c5b6a7f
+status: experimental
+description: |
+    Detects a new Windows service named SystemKiller or a service whose image path
+    ends with KSLDriver.sys. Symantec reports the tool loads its driver as a
+    kernel service named SystemKiller.
+    Licence: DRL 1.1.
+references:
+    - https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.privilege-escalation
+    - attack.t1543.003
+    - attack.defense-impairment
+    - detection.emerging-threats
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+        ServiceName:
+            - 'SystemKiller'
+        ImagePath|endswith: '\KSLDriver.sys'
+    condition: selection
+falsepositives:
+    - None expected. The service name could change in later builds.
+level: high

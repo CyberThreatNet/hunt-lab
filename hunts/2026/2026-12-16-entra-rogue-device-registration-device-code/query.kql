@@ -1,0 +1,32 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// Rogue Entra ID device registrations after device code phishing (ROADtools defaults, "MH-" names). Experimental: untested against a live tenant.
+// Column names should be checked against your workspace schema before use.
+
+// ATT&CK Technique: T1098.005 - Account Manipulation: Device Registration
+// Query 1: Find device registrations with ROADtools default naming patterns or default build
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName has "device"
+| where tostring(TargetResources) matches regex @"MH-[0-9A-F]{16}"
+   or tostring(TargetResources) matches regex @"DESKTOP-[A-Z0-9]{8}"
+   or tostring(TargetResources) has "10.0.19041.928"
+| extend Actor = tostring(InitiatedBy)
+| project TimeGenerated, OperationName, Result, Actor, TargetResources
+
+// ATT&CK Technique: T1078.004 - Valid Accounts: Cloud Accounts
+// Query 2: Find sign-ins using python-requests user agent or known datacentre IPs
+| union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(30d)
+| where UserAgent has "python-requests/2.32.5"
+   or IPAddress in ("181.214.147.42","92.62.251.249","37.252.11.196","146.103.38.149","193.109.193.166")
+| project TimeGenerated, UserPrincipalName, IPAddress, UserAgent, AppDisplayName, ResultType
+
+// ATT&CK Technique: T1528 - Steal Application Access Token
+// Query 3: Find successful device code flow sign-ins by user and app
+// Note: device code is legitimate for some CLI tools and TVs, so look for users with no history
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where AuthenticationProtocol == "deviceCode"
+| where ResultType == 0
+| summarize count=count(), ips=make_set(IPAddress, 10) by UserPrincipalName, AppDisplayName
+| order by count desc

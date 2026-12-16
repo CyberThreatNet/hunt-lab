@@ -1,0 +1,2 @@
+# Mixed proxy, network and Linux process rules: CI runs Splunk only. Hand KQL for Defender XDR is in query.kql.
+-t splunk --without-pipeline

@@ -1,0 +1,30 @@
+title: Scheduled Task WUCache Created to Run as SYSTEM
+id: d6a0f5b4-2e7a-4d9f-1b8c-4a5f6e7d8c9b
+status: experimental
+description: |
+    Detects creation of a scheduled task named WUCache running as SYSTEM. Symantec
+    reports the task starts the encryptor from C:\Windows\Temp\e. The task name
+    mimics Windows Update and is unusual.
+    Licence: DRL 1.1.
+references:
+    - https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.t1053.005
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains|all:
+            - '/create'
+            - 'WUCache'
+            - 'SYSTEM'
+    condition: selection
+falsepositives:
+    - Administrators who use that task name. It mimics Windows Update and is unusual.
+level: high

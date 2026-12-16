@@ -1,0 +1,40 @@
+title: Download Of crm.exe Tactical RMM Agent Component Via PowerShell Or Certutil
+id: b8d2f5a7-3e91-4c64-8a50-d92c17b3e6f8
+status: experimental
+description: |
+    Detects PowerShell or certutil downloading a file named crm.exe, a
+    component of the Tactical RMM agent deployed by the VantaCore group
+    as reported by Kaspersky. Licence: DRL 1.1.
+references:
+    - https://securelist.ru/tr/vantacore/117830/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.command-and-control
+    - attack.t1105
+    - attack.t1219
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+detection:
+    selection_ps_iwr:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains|all:
+            - 'Invoke-WebRequest'
+            - 'crm.exe'
+    selection_ps_short:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains|all:
+            - 'iwr'
+            - 'crm.exe'
+    selection_certutil:
+        Image|endswith: '\certutil.exe'
+        CommandLine|contains: 'crm.exe'
+    condition: selection_ps_iwr or selection_ps_short or selection_certutil
+falsepositives:
+    - Legitimate use of a file named crm.exe from a customer relationship management product. Check the source URL.
+level: high

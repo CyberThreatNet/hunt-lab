@@ -1,0 +1,30 @@
+title: Entra Sign-in With python-requests 2.32.5 User Agent
+id: b7d4e2a1-3c8f-4b5e-9a6d-1f3e5c7b9a2d
+status: experimental
+description: |
+    Detects Entra ID sign-ins where the user agent contains
+    python-requests/2.32.5. Huntress observed scripted sign-ins using this
+    exact user agent from datacentre IPs during a device code phishing
+    campaign in November 2026. The actor rotates IPs every few days, so this
+    rule catches the user agent even when the source IP changes. Licence: DRL 1.1.
+references:
+    - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.credential-access
+    - attack.t1528
+    - attack.initial-access
+    - attack.t1078.004
+    - detection.emerging-threats
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        UserAgent|contains: 'python-requests/2.32.5'
+    condition: selection
+falsepositives:
+    - Legitimate scripts using the requests library against Microsoft Graph or Entra with that exact version.
+    - Developer and automation accounts.
+level: medium

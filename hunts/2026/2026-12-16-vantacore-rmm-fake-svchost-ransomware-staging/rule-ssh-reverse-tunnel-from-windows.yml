@@ -1,0 +1,28 @@
+title: Windows SSH Client Reverse Port Forward
+id: d5f8c3e1-6b29-4a74-9e05-f3c7a8b2d416
+status: experimental
+description: |
+    Detects the Windows SSH client launched with a remote port forward flag,
+    a technique reported by Kaspersky used by the VantaCore group to tunnel
+    RDP traffic outbound after enabling RDP. Licence: DRL 1.1.
+references:
+    - https://securelist.ru/tr/vantacore/117830/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.command-and-control
+    - attack.t1572
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: '\ssh.exe'
+        CommandLine|contains:
+            - ' -R '
+            - ' -R:'
+    condition: selection
+falsepositives:
+    - Developers and administrators using reverse port forwards.
+    - Rare on servers.
+level: medium

@@ -1,0 +1,10 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Detect XMRig binary written to disk (T1496)
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11 (TargetFilename="*xmrig.exe" OR TargetFilename="*xmrig") | stats count by TargetFilename host
+
+# Query 2: Detect connections to Monero mining pools (T1496)
+index=* (sourcetype="stream:dns" OR sourcetype="stream:http") (url="*monero*" OR url="*xmr*" OR url="*mining*") | stats count by url src_ip
+
+# Query 3: N-central version inventory (T1190)
+# No SPL equivalent available. Use your N-central asset management or inventory system to verify that all Agents and Probes are running build 2026.4.1.40 or later.

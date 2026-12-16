@@ -1,0 +1,11 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+
+```Search 1: Proxy or DNS requests to published HashiCorp CI incident indicators```
+```Replace index=* with your proxy or DNS log index.```
+index=* (cs_host="*euploading.com" OR cs_host="*app.lhr.life" OR query="*euploading.com" OR query="*app.lhr.life" OR dest_ip IN ("154.192.25.245","32.197.127.15","84.75.40.249"))
+| stats count min(_time) max(_time) by src_ip dest_ip cs_host query
+
+```Search 2: Terraform or Packer init with upgrade flag```
+```Replace index=* with your endpoint process log index. Adjust field names to match your data.```
+index=* (process_name="terraform*" OR process_name="packer*") process="*init*" process="*-upgrade*"
+| stats count by host user process

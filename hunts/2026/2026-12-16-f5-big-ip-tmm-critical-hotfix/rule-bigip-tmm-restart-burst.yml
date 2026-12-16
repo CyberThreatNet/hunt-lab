@@ -1,0 +1,43 @@
+title: F5 BIG-IP TMM Restart Events (Baseline for Burst Detection)
+id: e8b4c2a7-3f19-4d5e-9a6b-7c0e2f4d8a13
+status: experimental
+description: |
+    Detects log lines containing both "tmm" and "restart" on F5 BIG-IP systems.
+    This rule provides a baseline of TMM restart events. To detect bursts (for example more than three restarts within a five minute window), apply a count threshold and time aggregation in your SIEM using this rule as a starting point.
+    Rapid repeated TMM restarts may indicate repeated exploitation attempts or severe system instability [S1].
+    Licence: DRL 1.1.
+references:
+    - https://my.f5.com/manage/s/article/K000164058
+    - https://my.f5.com/manage/s/article/K000163941
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-116953
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-120285
+    - https://my.f5.com/manage/s/article/K000164239
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    - https://www.bleepingcomputer.com/news/security/f5-big-ip-six-critical-flaws/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-116953
+    - cve.2026-120285
+    - cve.2026-120292
+    - cve.2026-120722
+    - cve.2026-121805
+    - cve.2026-123637
+    - detection.emerging-threats
+logsource:
+    product: bigip
+    service: ltm
+detection:
+    selection_1:
+        - 'tmm'
+    selection_2:
+        - 'restart'
+    condition: (selection_1 and selection_2)
+falsepositives:
+    - System-wide configuration reload.
+    - High availability failover events.
+    - Routine TMM process monitoring such as health checks or watchdog restarts.
+    - Correlate with change management records.
+level: critical

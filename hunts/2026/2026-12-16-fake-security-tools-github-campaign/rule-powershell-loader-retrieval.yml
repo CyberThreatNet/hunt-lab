@@ -1,0 +1,38 @@
+title: PowerShell Retrieving Suspicious Executable Named Microsoft.exe
+id: 9ea97753-73ec-4e44-a304-6d696cfcc12f
+status: experimental
+description: |
+    Detects PowerShell processes whose command line references a suspicious
+    executable named Microsoft.exe or known campaign indicators. Doctor Web
+    reports the chain used PowerShell to retrieve a loader named
+    Microsoft.exe. Microsoft.exe alone is not enough to establish infection.
+    Licence: DRL 1.1.
+references:
+    - https://news.drweb.com/show/?i=15311&lng=en
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\powershell.exe'
+    selection_cmdline:
+        CommandLine|contains:
+            - 'Microsoft.exe'
+            - 'muckanthropic'
+            - 'muckduck'
+            - 'muckcoding'
+            - 'muckdeveloper'
+            - '130.12.182.172'
+    condition: selection_image and selection_cmdline
+falsepositives:
+    - Legitimate software update processes that reference Microsoft.exe in a
+      different context.
+    - Baseline and exclude known software distribution paths.
+level: high

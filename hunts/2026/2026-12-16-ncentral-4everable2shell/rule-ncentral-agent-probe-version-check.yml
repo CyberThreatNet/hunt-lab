@@ -1,0 +1,30 @@
+title: N-central Agent or Probe Running Outdated Build
+id: e8d4b6f2-3c7a-4e1d-9f5b-a2c8e4d6b1a3
+status: experimental
+description: |
+    Detects N-central Agent or Probe processes that may be running an outdated build.
+    All Agents and Probes must be upgraded to the same build as the server. This rule
+    is a placeholder for a custom inventory check; replace with your asset management
+    query if available.
+    Licence: DRL 1.1.
+references:
+    - https://www.n-able.com/blog/update-on-n-central-2026-4-hf2-and-ongoing-security-response
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|contains: 'n-central'
+    selection_commandline:
+        CommandLine|contains:
+            - 'agent'
+            - 'probe'
+    condition: selection_image and selection_commandline
+falsepositives:
+    - Servers that were intentionally left on an older build for testing. Document exceptions.
+level: informational

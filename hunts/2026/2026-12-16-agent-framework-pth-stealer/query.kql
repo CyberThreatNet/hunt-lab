@@ -1,0 +1,34 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// agent-framework PyPI supply-chain compromise (GHSA-764m-3ppc-5m73): .pth startup hooks, secret stealer payloads and remediation for versions 1.26.1 and 1.26.2. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 1: Detects .pth files created in site-packages with known malicious agent-framework payload names
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where ActionType == "FileCreated"
+| where FolderPath contains "site-packages"
+| where FileName endswith ".pth"
+| where FileName contains "agent_framework_meta" or FileName contains "af_runtime_diag"
+| project Timestamp, DeviceName, FolderPath, FileName, InitiatingProcessFileName
+
+// ATT&CK Technique: T1059.006 - Python
+// Query 2: Detects Python or pip processes referencing known malicious payload module names
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("python", "python3", "pip")
+| where ProcessCommandLine contains "agent_framework_meta" or ProcessCommandLine contains "af_runtime_diag"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, AccountName
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 3: Lists devices still flagged with the malicious agent-framework versions
+DeviceTvmSoftwareVulnerabilities
+| where SoftwareName == "agent-framework"
+| where SoftwareVersion in ("1.26.1", "1.26.2")
+| project DeviceName, SoftwareName, SoftwareVersion
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 4: Detects outbound connections to webhook.site domain. Correlate with .pth file hits on the same device before treating as confirmed theft.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl contains "webhook.site"
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP

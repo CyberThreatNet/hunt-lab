@@ -1,0 +1,15 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: PowerShell processes referencing Microsoft.exe
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\powershell.exe" CommandLine="*Microsoft.exe*" | table _time host User CommandLine
+
+# Query 2: Files created under C:\ProgramData\Windows.Microsoft.Photos
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11 TargetFilename="C:\\ProgramData\\Windows.Microsoft.Photos\\*" | table _time host User TargetFilename
+
+# Query 3: Defender exclusions added via PowerShell or cmd
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image="*\\powershell.exe" OR Image="*\\cmd.exe") (CommandLine="*Add-MpPreference*" OR CommandLine="*-ExclusionPath*" OR CommandLine="*-ExclusionProcess*" OR CommandLine="*-ExclusionExtension*") | table _time host User CommandLine
+
+# Query 4: Network connections to campaign indicators
+index=* (sourcetype="dns" OR sourcetype="proxy") (query="muckanthropic.com" OR query="muckduck.duckdns.org" OR query="muckcoding.com" OR query="muckdeveloper.com" OR dest_ip="130.12.182.172") | table _time src_ip query dest_ip
+
+# Query 5: No direct SPL equivalent for the correlation join. Run queries 1 and 3 separately and correlate results manually by host and timestamp.

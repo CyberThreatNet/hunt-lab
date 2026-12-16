@@ -1,0 +1,30 @@
+title: Outbound Connection to webhook[.]site Domain
+id: d6a1f4b5-8e7c-4d9f-1a2b-3c5e7f9a1d4e
+status: experimental
+description: |
+    Detects outbound network connections to the webhook.site domain. The
+    agent-framework stealer sends stolen data to a webhook.site address with
+    a fixed id. A hit on the domain alone does not prove a successful
+    transfer because the free tier caps stored requests. Licence: DRL 1.1.
+references:
+    - https://github.com/advisories/GHSA-764m-3ppc-5m73
+    - https://www.wiz.io/blog/agent-framework-pypi-compromised
+    - https://stepsecurity.io/blog/agent-framework-supply-chain
+    - https://www.chainguard.dev/unchained/agent-framework-pypi-malware
+    - https://osv.dev/vulnerability/MAL-2026-20101
+    - https://socket.dev/blog/agent-framework-analysis
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: network_connection
+detection:
+    selection_destination:
+        DestinationHostname|contains: 'webhook.site'
+    condition: selection_destination
+falsepositives:
+    - webhook.site is a legitimate developer tool. Correlate with hosts that also have the .pth files present.
+level: medium

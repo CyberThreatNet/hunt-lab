@@ -1,0 +1,47 @@
+title: Elixir Application Using Vulnerable Ash, db_connection or flop Version
+id: d6a0f5b4-1e7a-4c9d-0b6f-8a0e4d5f7b1c
+status: experimental
+description: |
+    Detects Elixir applications running vulnerable versions of Ash,
+    db_connection or flop. These libraries had the same deserialisation class
+    as CVE-2026-129514. Fixed versions are ash 3.38.0, db_connection 2.10.3,
+    flop 0.26.7, 0.27.3, 0.28.1 or 0.29.2. The detection logic matches known
+    version strings; it does not enumerate every intermediate patch release.
+    Users should invert the logic to alert on any version below the fixed
+    version in their own platform. Licence: DRL 1.1.
+references:
+    - https://hex.pm/blog/security-incident-on-hexpm
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.t1195.002
+    - cve.2026-124283
+    - cve.2026-133555
+    - cve.2026-130411
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: process_creation
+    definition: 'Requires a custom inventory or package management data source. The detection logic below is a keyword-match pattern; adapt to your platform.'
+detection:
+    selection_ash:
+        - 'ash-3.31.3'
+        - 'ash-3.32'
+        - 'ash-3.33'
+        - 'ash-3.34'
+        - 'ash-3.35'
+        - 'ash-3.36'
+        - 'ash-3.37'
+    selection_db_connection:
+        - 'db_connection-1.1.0'
+        - 'db_connection-2.10.2'
+    selection_flop:
+        - 'flop-0.8.0'
+        - 'flop-0.26.6'
+        - 'flop-0.27.2'
+        - 'flop-0.28.0'
+        - 'flop-0.29.1'
+    condition: selection_ash or selection_db_connection or selection_flop
+falsepositives:
+    - Version strings may appear in build logs, dependency files or error messages. Correlate with actual runtime usage.
+    - The version list is not exhaustive. It does not cover every intermediate patch release. Invert the logic in your own platform to alert on any ash version below 3.38.0, db_connection below 2.10.3, or flop below the applicable fixed version.

@@ -1,0 +1,38 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// ClickFix to OpenCode agent and browser implant: Run dialog PowerShell, PDF Viewer extension and hourly task. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1204.004 - User Execution: Malicious Copy and Paste
+// Query 1: PowerShell from Explorer with download and execute pattern
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "explorer.exe"
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine has_any ("Invoke-WebRequest", "Invoke-RestMethod", "DownloadString", "DownloadFile", "iwr ", "irm ")
+| where ProcessCommandLine has_any ("iex", "Invoke-Expression", "Unblock-File")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+
+// ATT&CK Technique: T1053.005 - Scheduled Task/Job: Scheduled Task
+// ATT&CK Technique: T1059.001 - Command and Scripting Interpreter: PowerShell
+// Query 2: PDFViewer maintenance task or AI task runner script
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessCommandLine has_any ("PDFViewerMaintenance", @"\PDFViewer\run-ai.ps1")
+   or (FileName =~ "opencode.exe" and FolderPath has @"\PDFViewer\opencode")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+
+// ATT&CK Technique: T1071.001 - Application Layer Protocol: Web Protocols
+// Query 3: Network connections to campaign domains
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any ("wln.ink", "macbookboost.pro", "macosboost.pro", "doghodl.com")
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine
+
+// ATT&CK Technique: T1176.001 - Browser Extensions
+// ATT&CK Technique: T1074.001 - Local Data Staging
+// Query 4: PDFViewer extension folder and staged data files
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath has_any (@"\PDFViewerExt", @"\PDFViewer\ai")
+   or FolderPath has @"\rescue_stage1"
+   or (FileName startswith "stage1_" and FileName endswith ".zip")
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine

@@ -1,0 +1,15 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Baseline normal TMM restart patterns for your environment.
+# Replace index=* with your actual index.
+# Note: the wildcard pattern requires "tmm" before "restart" in the message field. If your log format places "restart" before "tmm", use two separate search clauses instead:
+# index=* sourcetype=bigip_ltm (message="*tmm*" AND message="*restart*") | stats count by host _time | timechart count by host
+
+index=* sourcetype=bigip_ltm message="*tmm*restart*" | stats count by host _time | timechart count by host
+
+# Query 2: Multiple TMM restarts in a short period may indicate exploitation attempt.
+# Replace index=* with your actual index.
+index=* sourcetype=bigip_ltm message="*tmm*restart*" | bucket _time span=5m | stats count as restarts by host | where restarts > 3
+
+# Query 3: No SPL equivalent for the inventory query.
+# Consult F5 documentation for iControl REST API inventory methods to verify all systems are patched to the hotfix versions listed in [S4].

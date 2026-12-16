@@ -1,0 +1,32 @@
+title: LocalAccountTokenFilterPolicy Set to 1 With reg add
+id: f8c2b7d6-4a9c-4f1b-3d0e-6c7b8a9f0e1d
+status: experimental
+description: |
+    Detects the LocalAccountTokenFilterPolicy registry value being set to 1 via
+    reg add. Symantec reports the value was set to 1 on about 98 machines in one
+    network. This removes a Windows restriction on remote administration by local
+    accounts, enabling pass-the-hash with shared local administrator passwords.
+    Licence: DRL 1.1.
+references:
+    - https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.lateral-movement
+    - attack.t1550.002
+    - attack.defense-impairment
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains|all:
+            - 'reg add'
+            - 'LocalAccountTokenFilterPolicy'
+            - 'REG_DWORD'
+            - '/d 1'
+    condition: selection
+falsepositives:
+    - Administrators enabling remote administration for local accounts in workgroup or lab setups. Expect it on few machines, not many in one window.
+level: medium

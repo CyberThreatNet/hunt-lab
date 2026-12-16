@@ -1,0 +1,42 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// VantaCore ransomware staging: Tactical RMM and MeshAgent, fake svchost service, RDP enablement and reverse SSH tunnel. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1105 - Ingress Tool Transfer
+// Query 1: Detects PowerShell or certutil downloading crm.exe (Tactical RMM agent component)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+    and ProcessCommandLine has "crm.exe"
+    and FileName in~ ("powershell.exe", "pwsh.exe", "certutil.exe")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine
+
+// ATT&CK Technique: T1543.003 - Create or Modify System Process: Windows Service
+// Query 2: Detects a service installed with display name "Windows svchost" (fake service by VantaCore loader). Note: verify the Defender action type and AdditionalFields content in your tenant.
+DeviceEvents
+| where ActionType == "ServiceInstalled"
+    and AdditionalFields has "Windows svchost"
+| project Timestamp, DeviceName, AdditionalFields, InitiatingProcessFileName
+
+// ATT&CK Technique: T1021.001 - Remote Services: Remote Desktop Protocol
+// Query 3: Detects fDenyTSConnections set to 0 (RDP enabled via registry, used by VantaCore)
+DeviceRegistryEvents
+| where RegistryKey endswith @"\Control\Terminal Server"
+    and RegistryValueName =~ "fDenyTSConnections"
+    and RegistryValueData == "0"
+| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessCommandLine
+
+// ATT&CK Technique: T1572 - Protocol Tunneling
+// Query 4: Detects Windows ssh.exe launched with a remote port forward flag
+DeviceProcessEvents
+| where FileName =~ "ssh.exe"
+    and ProcessCommandLine has " -R "
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, AdditionalFields
+
+// ATT&CK Technique: T1219 - Remote Access Tools (published command and control infrastructure)
+// Query 5: Sweep for VantaCore infrastructure IPs and domains from Kaspersky report
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+    and (
+        RemoteIP in ("194.180.191.70", "188.214.144.147", "194.180.191.17", "82.25.203.173", "94.158.245.25", "80.96.59.64", "143.246.222.64")
+        or RemoteUrl has_any ("edgecenter-cdn.net", "ycloud-cdn.com")
+    )
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine

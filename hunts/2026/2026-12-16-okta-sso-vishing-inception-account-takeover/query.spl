@@ -1,0 +1,15 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+
+```Search 1: Okta password reset followed by MFA factor change and new session for the same user within 30 minutes.```
+```The event types used here are generic Okta System Log event types. Confirm them in the Okta event types reference.```
+```The field for the affected user may be target rather than actor for admin-initiated resets, so test on your data.```
+```Adjust the index and sourcetype to match your Okta add-on configuration.```
+index=* sourcetype="OktaIM2:log" (eventType="user.account.reset_password" OR eventType="user.mfa.factor.activate" OR eventType="user.mfa.factor.reset_all" OR eventType="user.session.start")
+| bin _time span=30m
+| stats values(eventType) as events dc(eventType) as kinds values(client.ipAddress) as ips by _time actor.alternateId
+| where kinds>=2 AND mvfind(events,"user.account.reset_password")>=0
+
+```Search 2: Sign-ins originating from ASNs published by Okta for the O-UNC-053 campaign infrastructure.```
+```Adjust the index and sourcetype to match your Okta add-on configuration.```
+index=* sourcetype="OktaIM2:log" eventType="user.session.start" ("securityContext.asNumber"=19318 OR "securityContext.asNumber"=210558 OR "securityContext.asNumber"=399486)
+| stats count values(client.ipAddress) by actor.alternateId, securityContext.asNumber
