@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--c9eaf077-dd18-531b-b5b0-325d50f9c960",
+  "id": "bundle--2cf63d82-09cd-5ac8-8c06-9569a587935d",
   "objects": [
     {
       "type": "identity",
@@ -195,6 +195,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/teamcity-cve-2026-136858-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -265,6 +270,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/veeam-spc-cve-2026-58072-58073-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -273,7 +283,8 @@
       "description": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds; Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
       "labels": [
         "severity:critical",
-        "exploited"
+        "exploited",
+        "cisa-kev"
       ]
     },
     {
@@ -812,6 +823,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/redcap-cve-2026-90817-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1056,6 +1072,11 @@
         {
           "source_name": "Cyber-Threat.net Hunt Lab",
           "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
           "description": "Hunt pack"
         }
       ],
@@ -1784,7 +1805,9 @@
       ],
       "description": "SAP NetWeaver AS ABAP, SAP Web Dispatcher, SAP Gateway; Patch available. Not known to be exploited.",
       "labels": [
-        "severity:critical"
+        "severity:critical",
+        "exploited",
+        "cisa-kev"
       ]
     },
     {
@@ -2357,6 +2380,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/metabase-cve-2026-72898-sql-injection-admin/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2490,6 +2518,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/progress-wsftp-cve-2026-84295-credential-exposure/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -3238,6 +3271,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/edk2-pxe-cve-2026-97631-restrict-network-boot/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
