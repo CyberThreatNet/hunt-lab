@@ -8,14 +8,14 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-15T16:48:07Z",
-  "data_sha256": "858540b580d605974e85a7a1d0852e0c58fe30f6f19cfe99d3d1ded013ad9c5a",
+  "generated_at": "2026-12-16T10:12:35Z",
+  "data_sha256": "6a4648e09ded0e8a72217adc2a49399911af563500f12cba5238b080f0d67052",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
     "cisa_kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "cisa_kev_catalogue_version": "2026.12.15",
-    "cisa_kev_date_released": "2026-12-15T16:08:28.1474Z",
+    "cisa_kev_date_released": "2026-12-15T17:48:53.3599Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
   "row_count": 108,
@@ -110,7 +110,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-acronis-backup-cve-2026-87887",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-acronis-backup-cve-2026-87887",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2606",
@@ -207,7 +215,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-hfs-cve-2026-61500",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-hfs-cve-2026-61500",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2527",
@@ -253,7 +269,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-typo3-cve-2026-125160",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-typo3-cve-2026-125160",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2498",
@@ -377,7 +401,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-wp-rocket-cve-2026-125812",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2400",
@@ -416,7 +448,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-digit-core-sqli-cve-2026-136706",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-digit-core-sqli-cve-2026-136706",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2397",
@@ -512,7 +552,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-geoserver-wfs-injection-cve-2026-120705",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-geoserver-wfs-injection-cve-2026-120705",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2303",
@@ -598,7 +646,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2297",
@@ -644,7 +700,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-session-smart-conductor-cve-2026-103406",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2276",
@@ -738,7 +802,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-synology-dsm-cve-2026-120382",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-synology-dsm-cve-2026-120382",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2269",
@@ -794,7 +866,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-drupal-cve-2026-132165-install-php-takeover",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-drupal-cve-2026-132165-install-php-takeover",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2253",
@@ -1214,7 +1294,22 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-12-16-ncentral-4everable2shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2154",
@@ -1420,6 +1515,20 @@
             "link",
             "cve"
           ]
+        },
+        {
+          "name": "2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-12-16-ncentral-4everable2shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "match": [
+            "cve"
+          ]
         }
       ]
     },
@@ -1467,7 +1576,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-roller-cve-2026-129448",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-roller-cve-2026-129448",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2135",
@@ -2057,7 +2174,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-unrealircd-cve-2026-114713",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-unrealircd-cve-2026-114713",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1968",
@@ -2355,7 +2480,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-fortimanager-fgfm-cve-2026-126261",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-fortimanager-fgfm-cve-2026-126261",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1860",
@@ -2499,7 +2632,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1832",
@@ -2670,7 +2811,22 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "match": [
+            "cve"
+          ]
+        },
+        {
+          "name": "2026-12-16-ncentral-4everable2shell",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1817",
@@ -2751,7 +2907,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-chrome-cve-2026-125350-xml-use-after-free",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1813",
@@ -2797,7 +2961,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-aspera-faspex-cve-2026-123218",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-aspera-faspex-cve-2026-123218",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1740",
@@ -2843,7 +3015,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-freeswitch-cve-2026-116779",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-freeswitch-cve-2026-116779",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1730",
@@ -2889,7 +3069,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-gpustack-loopback-admin-cve-2026-102895",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1719",
@@ -3041,7 +3229,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-cryptopayment-gateway-cve-2026-81648",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-cryptopayment-gateway-cve-2026-81648",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1670",
@@ -3284,7 +3480,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-apt-cve-2026-109518-package-swap",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-apt-cve-2026-109518-package-swap",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1640",
@@ -3499,7 +3703,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-zyxel-gs1900-cve-2026-107441",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1450",
@@ -3644,7 +3856,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-iot2050-node-red-cve-2026-58115",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-iot2050-node-red-cve-2026-58115",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1444",
@@ -3713,7 +3933,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-langflow-mcp-auth-bypass",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1430",
@@ -3890,7 +4118,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-wordpress-upgrade-window-rce",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-1202",
@@ -4357,7 +4593,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-asa-ftd-vpn-dos-cve-2026-76418",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-asa-ftd-vpn-dos-cve-2026-76418",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-965",
@@ -4858,7 +5102,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-ebs-cve-2026-101767-sqli-rce",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ebs-cve-2026-101767-sqli-rce",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-575",
@@ -5304,7 +5556,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-siteguard-cve-2026-106931",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-siteguard-cve-2026-106931",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-423",
@@ -5350,7 +5610,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-collabora-code-cve-2026-110447",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-collabora-code-cve-2026-110447",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-422",
@@ -5655,7 +5923,15 @@
       "kev_catalogue_version": "2026.12.15",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-75",

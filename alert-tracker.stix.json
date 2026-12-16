@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--a9e2015c-fbf1-5275-9bde-c917f2c3a181",
+  "id": "bundle--c4d7284f-5a5c-5756-afe7-006c1758a711",
   "objects": [
     {
       "type": "identity",
@@ -79,6 +79,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/acronis-backup-plugin-cve-2026-87887-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-acronis-backup-cve-2026-87887",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -143,6 +148,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/hfs-cve-2026-61500-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-hfs-cve-2026-61500",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -175,6 +185,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/typo3-cve-2026-125160-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-typo3-cve-2026-125160",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -275,6 +290,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/wp-rocket-cve-2026-125812-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -306,6 +326,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/digit-core-sql-injection-cve-2026-136706/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-digit-core-sqli-cve-2026-136706",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -341,6 +366,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/geoserver-flaws-under-active-attack/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-geoserver-wfs-injection-cve-2026-120705",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -377,6 +407,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/mitel-micollab-zero-days-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -409,6 +444,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/juniper-session-smart-conductor-cve-2026-103406-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -478,6 +518,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/synology-dsm-cve-2026-120382-oauth-api/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-synology-dsm-cve-2026-120382",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -509,6 +554,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/drupal-core-cve-2026-132165-installer-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-drupal-cve-2026-132165-install-php-takeover",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -757,6 +807,16 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/apache-axis-cve-2026-90436-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -839,6 +899,16 @@
           "source_name": "Cyber-Threat.net Hunt Lab",
           "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
           "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -871,6 +941,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/apache-roller-cve-2026-129448-xml-rpc-rce-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-roller-cve-2026-129448",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1299,6 +1374,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/unrealircd-cve-2026-114713-kev-server-command-injection/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-unrealircd-cve-2026-114713",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1480,6 +1560,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/fortinet-fortimanager-cve-2026-126261-fgfm-rce/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-fortimanager-fgfm-cve-2026-126261",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1574,6 +1659,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/xen-orchestra-vsa-2026-062-auth-bypass-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1650,6 +1740,16 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/n-able-n-central-able2shell-outage/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1717,6 +1817,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/chrome-cve-2026-125350-xml-zero-day-fleet-check/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1749,6 +1854,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/ibm-aspera-faspex-cve-2026-123218-admin-bypass/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-aspera-faspex-cve-2026-123218",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1781,6 +1891,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/freeswitch-cve-2026-116779-sip-message-rce/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-freeswitch-cve-2026-116779",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1813,6 +1928,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/gpustack-cve-2026-102895-unauth-admin/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -1942,6 +2062,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/cryptopayment-gateway-wordpress-cve-2026-81648/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-cryptopayment-gateway-cve-2026-81648",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2116,6 +2241,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/apt-cve-2026-109518-mitm-package-swap/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-apt-cve-2026-109518-package-swap",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2275,6 +2405,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/zyxel-gs1900-cve-2026-107441-patch-3/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2377,6 +2512,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/siemens-iot2050-node-red-cve-2026-58115-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-iot2050-node-red-cve-2026-58115",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2411,6 +2551,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/langflow-cve-2026-93680-cve-2026-110186/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2567,6 +2712,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/wordpress-7-1-4-upgrade-window-rce/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -2873,6 +3023,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/cisco-asa-ftd-cve-2026-76418-ssl-vpn-dos/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-asa-ftd-vpn-dos-cve-2026-76418",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -3191,6 +3346,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/oracle-ebs-cve-2026-101767-probes-sqli-rce/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ebs-cve-2026-101767-sqli-rce",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -3452,6 +3612,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/siteguard-server-edition-cve-2026-106931-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-siteguard-cve-2026-106931",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -3484,6 +3649,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/collabora-built-in-code-server-cve-2026-110447-nextcloud-exploited/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-collabora-code-cve-2026-110447",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -3660,6 +3830,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/plex2shell-exploited-patch-plex-assume-compromise/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
