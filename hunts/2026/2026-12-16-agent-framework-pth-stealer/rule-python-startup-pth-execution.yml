@@ -1,0 +1,34 @@
+title: Python Interpreter Starts with Unpinned agent-framework in Requirements
+id: c5f9e3a4-7d6b-4c8e-9f1a-2b4d6e8f0a3c
+status: experimental
+description: |
+    Use pip-audit or OSV query results to flag any environment where
+    agent-framework 1.26.1 or 1.26.2 is recorded in a lockfile or installed
+    package list. These versions are known malicious and contain a secret
+    stealer payload. Licence: DRL 1.1.
+references:
+    - https://github.com/advisories/GHSA-764m-3ppc-5m73
+    - https://www.wiz.io/blog/agent-framework-pypi-compromised
+    - https://stepsecurity.io/blog/agent-framework-supply-chain
+    - https://www.chainguard.dev/unchained/agent-framework-pypi-malware
+    - https://osv.dev/vulnerability/MAL-2026-20101
+    - https://socket.dev/blog/agent-framework-analysis
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    product: pypi-audit
+    category: custom
+detection:
+    selection_package:
+        package_name: 'agent-framework'
+        package_version:
+            - '1.26.1'
+            - '1.26.2'
+    condition: selection_package
+falsepositives:
+    - None expected. These versions are known malicious.
+level: critical

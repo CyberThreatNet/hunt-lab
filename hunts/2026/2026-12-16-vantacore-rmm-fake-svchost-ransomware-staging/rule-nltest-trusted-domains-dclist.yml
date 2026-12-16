@@ -1,0 +1,29 @@
+title: Nltest Domain Trust Or Domain Controller Enumeration
+id: e9a3b7c5-1f48-4d62-8e90-a2d5c6f0b371
+status: experimental
+description: |
+    Detects nltest.exe run with trusted_domains or dclist arguments, used
+    for domain trust and domain controller discovery. Reported by
+    Kaspersky as part of VantaCore post-exploitation. Licence: DRL 1.1.
+references:
+    - https://securelist.ru/tr/vantacore/117830/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.discovery
+    - attack.t1482
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
+            - '/trusted_domains'
+            - '/dclist'
+    condition: selection
+falsepositives:
+    - Administrators running nltest.
+    - Domain join scripts and health checks.
+    - Use with other signals only.
+level: low

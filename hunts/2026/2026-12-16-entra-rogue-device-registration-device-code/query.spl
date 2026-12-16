@@ -1,0 +1,18 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+```Rogue Entra ID device registrations after device code phishing (ROADtools defaults, "MH-" names).```
+```Replace index=* with your Entra audit and sign-in index names. Sourcetype names vary, for example ms:aad:audit and ms:aad:signin.```
+
+```Query 1: Device registrations with ROADtools default naming or build```
+index=* sourcetype="ms:aad:audit" OperationName="*device*"
+| rex field=TargetResources "(?<device_name>MH-[0-9A-F]{16})"
+| where isnotnull(device_name) OR match(TargetResources, "10\.0\.19041\.928")
+| table _time, OperationName, Result, InitiatedBy, TargetResources
+
+```Query 2: Sign-ins with python-requests user agent or known datacentre IPs```
+index=* sourcetype="ms:aad:signin" (UserAgent="*python-requests/2.32.5*" OR IPAddress IN ("181.214.147.42","92.62.251.249","37.252.11.196","146.103.38.149","193.109.193.166"))
+| table _time, UserPrincipalName, IPAddress, UserAgent, AppDisplayName, ResultType
+
+```Query 3: Successful device code flow sign-ins by user and app```
+index=* sourcetype="ms:aad:signin" AuthenticationProtocol="deviceCode" ResultType=0
+| stats count as total_signins, values(IPAddress) as source_ips by UserPrincipalName, AppDisplayName
+| sort - total_signins

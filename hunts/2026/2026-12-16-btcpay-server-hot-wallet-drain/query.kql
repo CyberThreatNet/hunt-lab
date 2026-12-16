@@ -1,0 +1,25 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// BTCPay Server hot wallet drains on 2.4.1 and older: confirmed exploitation, remediation and what cannot be detected. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Lists servers still reporting a vulnerable BTCPay Server version
+AppEvents
+| where Facility == "btcpay_server"
+| summarize Version=argmax(AppVersion) by ServerName
+| where Version in ("2.4.1", "2.4.0", "2.3.0", "2.2.0", "2.1.0", "2.0.0", "1.0.0")
+// Replace with your actual table and field names.
+
+// ATT&CK Technique: T1552.001 - Unsecured Credentials: Credentials In Files
+// Query 2: Detects unexpected processes accessing LND credential files
+DeviceFileEvents
+| where FolderPath contains "lnd"
+| where FileName in~ ("tls.key", "admin.macaroon", "node_id")
+| where InitiatingProcessFileName !in~ ("lnd", "lncli")
+| project Timestamp, DeviceName, InitiatingProcessFileName, FileName, FolderPath
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 3: Daily event volume on vulnerable servers as a triage aid
+AppEvents
+| where Facility == "btcpay_server"
+| where AppVersion in ("2.4.1", "2.4.0", "2.3.0")
+| summarize count() by ServerName, bin(TimeGenerated, 1d)

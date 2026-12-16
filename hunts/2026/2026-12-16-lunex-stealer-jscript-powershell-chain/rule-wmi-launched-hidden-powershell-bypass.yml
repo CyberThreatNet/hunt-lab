@@ -1,0 +1,41 @@
+title: PowerShell Started By WMI With Hidden Window And Execution Policy Bypass
+id: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+status: experimental
+description: |
+    Detects PowerShell launched through WMI (wmiprvse.exe) with hidden window
+    style and execution policy bypass arguments. The Lunex Stealer chain
+    reported by ThreatDown starts PowerShell through WMI Win32_Process.Create
+    with the flags -NoProfile -NonInteractive -WindowStyle Hidden
+    -ExecutionPolicy Bypass, passing the stager through a named pipe.
+    This is a generic hunting pattern for WMI-based script execution.
+    Licence: DRL 1.1.
+references:
+    - https://www.threatdown.com/blog/lunex-stealer/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.t1047
+    - attack.t1059.001
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\wmiprvse.exe'
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_args:
+        CommandLine|contains|all:
+            - '-NoProfile'
+            - '-NonInteractive'
+            - '-WindowStyle Hidden'
+            - '-ExecutionPolicy Bypass'
+    condition: selection_parent and selection_img and selection_args
+falsepositives:
+    - Management tools that start PowerShell through WMI with the same flags.
+    - Check the parent script host and the user account.
+level: medium

@@ -1,0 +1,39 @@
+title: Windows Defender Exclusion Added via PowerShell or Command Shell
+id: c1a8f5b3-7d2e-4c9a-b6e4-f3a7d1c8e2b5
+status: experimental
+description: |
+    Detects PowerShell or command shell processes whose command line
+    references Add-MpPreference, Set-MpPreference or an exclusion parameter
+    (-ExclusionPath, -ExclusionProcess, -ExclusionExtension). The report
+    describes attempts to weaken security tools and add antivirus exclusions.
+    This is not proof that every repository or infection used every technique
+    described. Set-MpPreference can modify settings beyond exclusions; tune
+    the match values to your environment.
+    Licence: DRL 1.1.
+references:
+    - https://news.drweb.com/show/?i=15311&lng=en
+author: Cyber-Threat.net Hunt Lab
+tags:
+    - attack.stealth
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+    selection_cmdline:
+        CommandLine|contains:
+            - 'Add-MpPreference'
+            - '-ExclusionPath'
+            - '-ExclusionProcess'
+            - '-ExclusionExtension'
+            - 'Set-MpPreference'
+    condition: selection_image and selection_cmdline
+falsepositives:
+    - IT administrators adding exclusions for legitimate software.
+    - Set-MpPreference calls that modify settings other than exclusions.
+    - Verify against change management records.
+level: high

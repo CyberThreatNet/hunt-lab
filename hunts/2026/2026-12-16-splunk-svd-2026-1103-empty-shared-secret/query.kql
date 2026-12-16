@@ -1,0 +1,35 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// Splunk Enterprise SVD-2026-1103 (CVE-2026-76536 and CVE-2026-76535): empty shared secret authentication bypass on Cluster Configuration and RapidDiag REST APIs. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Unauthenticated requests to cluster configuration REST API
+SplunkdAccessLog
+| where TimeGenerated > ago(30d)
+| where AuthStatus == "unauthenticated"
+| where UriPath contains "/services/cluster"
+| project TimeGenerated, Computer, UriPath, HttpMethod, SourceIP
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 2: Unauthenticated requests to RapidDiag REST API
+SplunkdAccessLog
+| where TimeGenerated > ago(30d)
+| where AuthStatus == "unauthenticated"
+| where UriPath contains "/services/rapid_diag"
+| project TimeGenerated, Computer, UriPath, HttpMethod, SourceIP
+
+// ATT&CK Technique: T1552.001 - Unsecured Credentials: Credentials In Files
+// Query 3: Instances with empty or missing pass4SymmKey in server.conf
+SplunkConfigAudit
+| where TimeGenerated > ago(30d)
+| where ConfigFile contains "server.conf"
+| where ConfigKey == "pass4SymmKey"
+| where isempty(ConfigValue) or ConfigValue == ""
+| project TimeGenerated, Computer, ConfigFile, ConfigKey
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 4: High volume of unauthenticated requests from a single source (possible scanning)
+SplunkdAccessLog
+| where TimeGenerated > ago(30d)
+| where AuthStatus == "unauthenticated"
+| summarize RequestCount=count() by Computer, SourceIP, bin(TimeGenerated, 10m)
+| order by RequestCount desc

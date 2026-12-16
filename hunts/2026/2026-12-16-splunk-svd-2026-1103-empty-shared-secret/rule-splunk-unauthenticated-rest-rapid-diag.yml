@@ -1,0 +1,35 @@
+title: Unauthenticated Request to Splunk RapidDiag REST API
+id: c4a8e1f7-6d3b-4c9a-8e2f-5b7c0d1e3a4f
+status: experimental
+description: |
+    Detects unauthenticated requests to the Splunk RapidDiag REST API.
+    CVE-2026-76535 allows an unauthenticated user to run arbitrary SPL searches
+    through RapidDiag task collection. Exact endpoint paths are not published.
+    This rule uses a path pattern that must be tuned to your environment.
+    Licence: DRL 1.1.
+references:
+    - https://advisory.splunk.com/advisories/SVD-2026-1103
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-76535
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.credential-access
+    - attack.t1078.001
+    - cve.2026-76535
+    - detection.emerging-threats
+logsource:
+    product: splunk
+    service: splunkd_access
+detection:
+    selection_source:
+        log_source: 'splunkd_access'
+    selection_unauth:
+        auth_status: 'unauthenticated'
+    selection_uri:
+        uri_path|contains: '/services/rapid_diag'
+    condition: selection_source and selection_unauth and selection_uri
+falsepositives:
+    - Legitimate unauthenticated monitoring or diagnostic probes from authorised infrastructure.
+level: critical

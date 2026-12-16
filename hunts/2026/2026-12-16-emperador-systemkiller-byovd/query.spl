@@ -1,0 +1,30 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: SystemKiller process execution with --kill-svc
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image="*\\systemkiller.exe" OR CommandLine="*--kill-svc*")
+| table _time, host, Image, CommandLine, User
+
+# Query 2: Kernel driver service named SystemKiller installed
+index=* sourcetype="WinEventLog:System" EventCode=7045 (Service_Name="SystemKiller" OR Service_File_Name="*\\KSLDriver.sys")
+| table _time, host, Service_Name, Service_File_Name
+
+# Query 3: KSLDriver.sys written to disk
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11 TargetFilename="*\\KSLDriver.sys"
+| table _time, host, TargetFilename, Hashes
+
+# Query 4: Scheduled task WUCache created to run as SYSTEM
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 CommandLine="*schtasks*" CommandLine="*/create*" CommandLine="*WUCache*"
+| table _time, host, CommandLine, User
+
+# Query 5: Defender exclusion added for Windows Temp e folder
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 CommandLine="*Add-MpPreference*" CommandLine="*ExclusionPath*" CommandLine="*Windows\\Temp\\e*"
+| table _time, host, CommandLine, User
+
+# Query 6: LocalAccountTokenFilterPolicy set to 1 across many machines
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 CommandLine="*LocalAccountTokenFilterPolicy*" CommandLine="*REG_DWORD*"
+| stats count by host
+| sort - count
+
+# Query 7: Hash sweep for known Emperador, SystemKiller and KSLDriver files
+index=* (Hashes="46e1dbba4a2fecc48c5f9208b7af92fb37f5fa2f15a81a82c10b2ea79c838c09" OR Hashes="697ee40f82162ad7564b783b448d5a5dfcc15831de33cddd259a06b87486e37e" OR Hashes="bda90aee9f42ba50180dba54da51ca2ef626827c04098b327dbfd0f7ef9a1499" OR Hashes="f08ebe99b6231af171634a818528d5c5a5ea905168b0a9abfed45d11076ba5c5" OR Hashes="3ff95641a592d3e22361b6ebf3961eb05003dc1405429c2f35fe9c2c576665aa" OR Hashes="d336264a61c9931a4309b195b7c438884b3bdb367387ccd9970eb2b8760eda29" OR Hashes="e7ab5096638ae37fd4aff9fd88246545dc0114c2cfe196315cad697ab266f209" OR Hashes="d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645")
+| table _time, host, Hashes, Image, CommandLine

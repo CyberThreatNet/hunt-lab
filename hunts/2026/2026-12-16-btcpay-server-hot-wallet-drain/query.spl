@@ -1,0 +1,18 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Lists servers still reporting a vulnerable BTCPay Server version
+index=* sourcetype=btcpay_server
+| stats values(version) as versions by server
+| where mvcount(versions) > 0 AND (versions="2.4.1" OR versions="2.4.0" OR versions="2.3.0" OR versions="2.2.0" OR versions="2.1.0" OR versions="2.0.0" OR versions="1.0.0")
+
+# Query 2: Detects unexpected processes accessing LND credential files
+index=* sourcetype=auditd
+(TargetFilename="*lnd/tls.key" OR TargetFilename="*lnd/admin.macaroon" OR TargetFilename="*lnd/node_id")
+NOT (exe="lnd" OR exe="lncli")
+| table _time host exe TargetFilename
+
+# Query 3: Daily event volume on vulnerable servers as a triage aid
+index=* sourcetype=btcpay_server
+version IN ("2.4.1","2.4.0","2.3.0")
+| stats count by server
+| sort - count

@@ -1,0 +1,26 @@
+title: Langflow Auto-Login Configuration Set to True
+id: b7e2d4f9-1a3c-4b8e-a6d5-9f0c2e4a7b13
+status: experimental
+description: |
+    Detects the presence of LANGFLOW_AUTO_LOGIN=true in Langflow configuration or environment. Even on patched 1.13.0, an explicit LANGFLOW_AUTO_LOGIN=true override causes the editor to sign every visitor in as the superuser. This configuration should never be present in production. Licence: DRL 1.1.
+references:
+    - https://www.cve.org/CVERecord?id=CVE-2026-93680
+    - https://docs.langflow.org/api-keys-and-authentication
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-93680
+    - cve.2026-110186
+    - detection.emerging-threats
+logsource:
+    product: langflow
+    service: application
+detection:
+    selection:
+        - 'LANGFLOW_AUTO_LOGIN=true'
+    condition: selection
+falsepositives:
+    - Development or testing environments that intentionally use auto-login. Exclude by host or environment tag.
+level: high

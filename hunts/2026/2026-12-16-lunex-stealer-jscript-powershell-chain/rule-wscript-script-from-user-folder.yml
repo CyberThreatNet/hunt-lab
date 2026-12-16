@@ -1,0 +1,40 @@
+title: Windows Script Host Runs JScript From A User Writable Folder
+id: 7c4e1a82-3f9b-4d6c-a5e7-1b2c3d4e5f60
+status: experimental
+description: |
+    Detects Windows Script Host (wscript.exe or cscript.exe) running a JScript
+    file from a user writable folder. The Lunex Stealer chain reported by
+    ThreatDown begins with a heavily obfuscated JScript file executed through
+    Windows Script Host. This is a generic hunting pattern for script-host
+    abuse from temporary or download directories. Licence: DRL 1.1.
+references:
+    - https://www.threatdown.com/blog/lunex-stealer/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.t1059.007
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+    selection_path:
+        CommandLine|contains:
+            - '\Downloads\'
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+    selection_ext:
+        CommandLine|contains:
+            - '.js'
+            - '.jse'
+    condition: selection_img and selection_path and selection_ext
+falsepositives:
+    - Legitimate logon scripts or installers that run JScript from temp folders.
+    - Software deployment tools that use script files from user directories.
+level: medium

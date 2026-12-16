@@ -1,0 +1,37 @@
+title: Unexpected PHP File Created Under wp-content/upgrade
+id: b7e4d9a1-3c6f-4b2e-8a1d-5f3c7e9b2a4d
+status: experimental
+description: |
+    Detects unexpected PHP files written under wp-content/upgrade by the
+    web server process after the upgrade window closes. This may indicate
+    post-exploitation persistence following exploitation of CVE-2026-119977.
+    The upgrade process itself writes files to this path; correlate with
+    the timing of a legitimate core update and baseline your environment.
+    This rule targets Windows hosts. For Linux hosts, use the auditd or
+    inotify query provided in query.spl (Query 5) instead.
+    Licence: DRL 1.1.
+references:
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-119977
+    - https://www.wordfence.com/blog/2026/10/wordpress-7-1-4-security-release-rce/
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-119977
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_upgrade_path:
+        TargetFilename|contains: '\wp-content\upgrade\'
+    selection_php_extension:
+        TargetFilename|endswith: '.php'
+    condition: selection_upgrade_path and selection_php_extension
+falsepositives:
+    - The upgrade process itself writes files to this path; correlate with the timing of a legitimate core update and baseline your environment.
+level: high

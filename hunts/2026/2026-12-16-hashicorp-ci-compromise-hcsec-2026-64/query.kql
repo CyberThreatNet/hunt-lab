@@ -1,0 +1,31 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// HashiCorp CI compromise (HCSEC-2026-64): indicator sweep, unpinned upgrades and the bot-branch CI pattern. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1071.001 - Application Layer Protocol: Web Protocols
+// Query 1: Network connections to published HashiCorp CI incident indicators
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+and (
+    RemoteUrl has_any ("euploading.com", "app.lhr.life")
+    or RemoteIP in ("154.192.25.245", "32.197.127.15", "84.75.40.249")
+)
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 2: Terraform or Packer init with upgrade flag in CI environments
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+and FileName in~ ("terraform", "terraform.exe", "packer", "packer.exe")
+and ProcessCommandLine has "init"
+and ProcessCommandLine has "-upgrade"
+| summarize runs=count(), hosts=dcount(DeviceName) by AccountName, InitiatingProcessFileName
+// Note: CI runners without Defender need the proxy rule.
+
+// ATT&CK Technique: T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain
+// Query 3: Terraform lock file modifications in CI environments
+DeviceFileEvents
+| where Timestamp > ago(30d)
+and FileName == ".terraform.lock.hcl"
+and ActionType in ("FileModified", "FileCreated")
+| project Timestamp, DeviceName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName
+// Note: a lock file change in CI during the HashiCorp release restriction deserves a look.

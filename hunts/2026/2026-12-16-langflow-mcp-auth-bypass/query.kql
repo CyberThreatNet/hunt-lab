@@ -1,0 +1,33 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// Langflow CVE-2026-93680 and CVE-2026-110186 (authentication bypass and unauthenticated RCE via MCP endpoint): MCP path probing, auto-login misconfiguration and post-exploitation checks. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: Count MCP endpoint requests by source IP to identify high-volume probing
+AppRequests
+| where TimeGenerated > ago(30d)
+| where RequestUri contains "/api/v1/mcp/"
+| summarize Requests=count() by CallerIpAddress, bin(TimeGenerated, 10m)
+| order by Requests desc
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 2: MCP endpoint requests from addresses outside trusted admin ranges
+AppRequests
+| where TimeGenerated > ago(30d)
+| where RequestUri contains "/api/v1/mcp/"
+| where CallerIpAddress !in (known_admin_ips)
+| project TimeGenerated, CallerIpAddress, RequestUri, HttpMethod
+
+// ATT&CK Technique: T1059.004 - Unix Shell
+// Query 3: Shell or discovery commands spawned by the Langflow process
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName has_suffix "langflow"
+| where FileName in~ ("/bin/sh", "/bin/bash", "/usr/bin/whoami", "/usr/bin/id", "/usr/bin/uname", "/bin/cat", "/usr/bin/find")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 4: Exposure summary of all sources that accessed the MCP endpoint
+AppRequests
+| where TimeGenerated > ago(30d)
+| where RequestUri contains "/api/v1/mcp/"
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), TotalRequests=count() by CallerIpAddress

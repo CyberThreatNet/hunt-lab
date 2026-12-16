@@ -1,0 +1,25 @@
+title: Okta MFA Factor Activated
+id: a3f7c1e2-9b4d-4a6e-8f5c-2d7e3b1a9c60
+status: experimental
+description: |
+    Detects a new MFA factor being activated for a user in Okta. This is a single-event rule with informational value only. Use it alongside the SPL correlation search that looks for a password reset followed by a factor change and a new session for the same user. The event type is a generic Okta System Log event type and should be confirmed in the Okta event types reference. Licence: DRL 1.1.
+references:
+    - https://www.okta.com/en-gb/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/
+    - https://developer.okta.com/docs/reference/api/event-types/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1556.006
+    - attack.t1078
+    - detection.emerging-threats
+logsource:
+    product: okta
+    service: okta
+detection:
+    selection:
+        eventType: 'user.mfa.factor.activate'
+    condition: selection
+falsepositives:
+    - Every normal user enrolment of a new MFA factor. Use only next to a password reset for the same user.
+level: low

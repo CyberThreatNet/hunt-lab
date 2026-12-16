@@ -1,0 +1,37 @@
+title: Run Dialog History Contains PowerShell Or Script Host Command
+id: e5c7a9d1-3f6b-8e2a-4c0d-7f1b3e5a9c2d
+status: experimental
+description: |
+    Detects entries in the RunMRU registry key that contain PowerShell, script host
+    or other command interpreters. Microsoft analysts have used RunMRU entries to
+    study ClickFix commands. Licence: DRL 1.1.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.t1204.004
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection_target:
+        TargetObject|contains: '\Explorer\RunMRU'
+    selection_details:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'cmd /c'
+            - 'cmd.exe /c'
+            - 'wscript'
+            - 'cscript'
+            - 'curl '
+            - 'bitsadmin'
+    condition: selection_target and selection_details
+falsepositives:
+    - Administrators who run commands from Win+R.
+    - Developers. Filter by user group if needed.
+level: medium

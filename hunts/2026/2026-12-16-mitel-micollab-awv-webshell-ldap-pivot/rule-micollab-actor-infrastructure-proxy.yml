@@ -1,0 +1,39 @@
+title: MiCollab Intrusion Actor Infrastructure Or Archive Upload In Proxy Logs
+id: a9e3c5d7-2f1b-4a8c-b6d4-7e2f9a1c3b5e
+status: experimental
+description: |
+    Detects connections to known MiCollab actor infrastructure (IPs, domain,
+    Cloudflare quick tunnel) or HTTP PUT requests to a /bkup/ path that may
+    indicate archive exfiltration from a MiCollab server.
+    Reported by Accenture APEX Labs. Licence: DRL 1.1.
+references:
+    - https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.exfiltration
+    - attack.t1567
+    - cve.2026-133275
+    - cve.2026-133303
+    - cve.2026-133311
+    - cve.2026-133323
+    - cve.2026-133324
+    - detection.emerging-threats
+logsource:
+    category: proxy
+detection:
+    selection_host:
+        cs-host|endswith:
+            - '204-76-203-204.sslip.io'
+            - 'freeware-peter-desktop-parker.trycloudflare.com'
+    selection_ip:
+        cs-host:
+            - '204.76.203.204'
+            - '204.76.203.216'
+    selection_put:
+        cs-method: 'PUT'
+        cs-uri-stem|startswith: '/bkup/'
+    condition: selection_host or selection_ip or selection_put
+falsepositives:
+    - PUT requests to a /bkup/ path on other hosts (the PUT part alone is weak; combine with the source host being a MiCollab server).
+level: high

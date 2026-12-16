@@ -1,0 +1,18 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Count MCP endpoint requests by source IP (T1190)
+# Replace index=* with your web log index.
+index=* sourcetype=access_combined uri="*/api/v1/mcp/*" | stats count by clientip uri | sort -count
+
+# Query 2: MCP endpoint requests from untrusted addresses (T1190)
+# Replace index=* and known_admin_ips with your organisation's trusted IP ranges.
+index=* sourcetype=access_combined uri="*/api/v1/mcp/*" NOT [ | inputlookup known_admin_ips | fields clientip ] | table _time clientip uri status
+
+# Query 3: Shell or discovery commands spawned by Langflow (T1059.004)
+# Replace index=* with your Linux audit index.
+index=* sourcetype=linux_audit EventCode=EXECVE (exe="/bin/sh" OR exe="/bin/bash" OR exe="/usr/bin/whoami" OR exe="/usr/bin/id" OR exe="/usr/bin/uname" OR exe="/bin/cat" OR exe="/usr/bin/find") | table _time host uid exe a0
+
+# Query 4: Exposure summary (no direct SPL equivalent for the KQL exposure summary)
+# Note: use the web log search below as a substitute for review.
+# Replace index=* with your web log index.
+index=* sourcetype=access_combined uri="*/api/v1/mcp/*" | stats min(_time) as FirstSeen max(_time) as LastSeen count as TotalRequests by clientip

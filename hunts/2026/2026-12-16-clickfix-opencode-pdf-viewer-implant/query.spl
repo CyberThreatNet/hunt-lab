@@ -1,0 +1,28 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+
+```Query 1: PowerShell from Explorer with download and execute pattern (T1204.004, T1059.001)```
+```Replace index=* with your Sysmon or Windows process creation index.```
+index=* (EventCode=1 OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational")
+ParentImage="*\\explorer.exe"
+(Image="*\\powershell.exe" OR Image="*\\pwsh.exe")
+(CommandLine="*Invoke-WebRequest*" OR CommandLine="*Invoke-RestMethod*" OR CommandLine="*DownloadString*" OR CommandLine="*DownloadFile*" OR CommandLine="*iwr *" OR CommandLine="*irm *")
+(CommandLine="*iex*" OR CommandLine="*Invoke-Expression*" OR CommandLine="*Unblock-File*" OR CommandLine="*| powershell*")
+| table _time, host, user, CommandLine
+
+```Query 2: PDFViewer maintenance task or AI task runner script (T1053.005, T1059.001)```
+```Replace index=* with your Sysmon or Windows process creation index.```
+index=* (EventCode=1 OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational")
+(CommandLine="*PDFViewerMaintenance*" OR CommandLine="*\\PDFViewer\\run-ai.ps1*" OR (Image="*\\opencode.exe" AND Image="*\\PDFViewer\\opencode*"))
+| table _time, host, user, CommandLine
+
+```Query 3: Network connections to campaign domains (T1071.001)```
+```Replace index=* with your network or firewall index.```
+index=* (dest="wln.ink" OR dest="macbookboost.pro" OR dest="macosboost.pro" OR dest="doghodl.com")
+| table _time, host, dest, dest_port, url
+
+```Query 4: Run dialog history contains PowerShell or script host command (T1204.004)```
+```Replace index=* with your registry or Sysmon registry index.```
+index=* (EventCode=13 OR EventCode=14 OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational")
+(TargetObject="*\\Explorer\\RunMRU*")
+(Details="*powershell*" OR Details="*pwsh*" OR Details="*mshta*" OR Details="*cmd /c*" OR Details="*cmd.exe /c*" OR Details="*wscript*" OR Details="*cscript*" OR Details="*curl *" OR Details="*bitsadmin*")
+| table _time, host, user, TargetObject, Details

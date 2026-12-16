@@ -1,0 +1,34 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+```Lunex Stealer script chain hunting queries.```
+```Adjust index and sourcetype values to match your environment.```
+
+```Query 1: WScript running JScript from user writable folder (T1059.007)```
+index=* sourcetype="WinEventLog:Security" OR sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational"
+( (EventCode=1 OR sourcetype="WinEventLog:Security") )
+("wscript.exe" OR "cscript.exe")
+(".js" OR ".jse")
+("Downloads" OR "AppData" OR "Temp" OR "Users\\Public")
+| table _time, host, user, Process, CommandLine, ParentProcess
+| sort -_time
+
+```Query 2: PowerShell launched by WMI with hidden window and bypass flags (T1047, T1059.001)```
+index=* sourcetype="WinEventLog:Security" OR sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational"
+("powershell.exe" OR "pwsh.exe")
+("wmiprvse.exe")
+"-NoProfile" "-NonInteractive" "-WindowStyle Hidden" "-ExecutionPolicy Bypass"
+| table _time, host, user, Process, CommandLine, ParentProcess
+| sort -_time
+
+```Query 3: Lunex fake print spooler loader files (T1036.005)```
+index=* sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational"
+("printspoolngv.exe" OR "printspoolngv.db")
+"AppData\\Local"
+| table _time, host, user, TargetFilename, Process
+| sort -_time
+
+```Query 4: Lunex native messaging host registration (T1176.001)```
+index=* sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" OR sourcetype="WinEventLog:System"
+"NativeMessagingHosts"
+"com.lunex.explorer"
+| table _time, host, user, RegistryKey, Process
+| sort -_time

@@ -1,0 +1,45 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// Mitel MiCollab AWV zero-days (MISA-2026-0012): web shell, LDAP credential pivot and actor infrastructure. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 1: POSTs to MiCollab AWV CGI scripts or web shell requests under /pictures/
+// Note: the first part is broad. The exact vulnerable endpoints were not published by Mitel.
+CommonSecurityLog
+| where TimeGenerated > ago(45d)
+| where (RequestURL has "/awcuser/cgi-bin/" and RequestMethod == "POST")
+   or RequestURL matches regex @"/pictures/.+/shell\.(asp|jsp)"
+| project TimeGenerated, SourceIP, DestinationIP, RequestMethod, RequestURL
+
+// ATT&CK Technique: T1505.003 - Server Software Component: Web Shell
+// Query 2: Count of POSTs to /awcuser/cgi-bin/ per source IP by day to spot unfamiliar sources
+CommonSecurityLog
+| where TimeGenerated > ago(45d)
+| where RequestURL has "/awcuser/cgi-bin/" and RequestMethod == "POST"
+| summarize count() by SourceIP, bin(TimeGenerated, 1d)
+
+// ATT&CK Technique: T1567 - Exfiltration Over Web Service
+// Query 3a: Proxy connections to known actor IPs or infrastructure hostnames
+CommonSecurityLog
+| where TimeGenerated > ago(45d)
+| where DestinationIP in ("204.76.203.204", "204.76.203.216")
+   or RequestURL has_any ("204-76-203-204.sslip.io", "freeware-peter-desktop-parker.trycloudflare.com")
+| project TimeGenerated, SourceIP, DestinationIP, RequestURL
+
+// ATT&CK Technique: T1567 - Exfiltration Over Web Service
+// Query 3b: DNS lookups for known actor infrastructure hostnames
+DnsEvents
+| where TimeGenerated > ago(45d)
+| where Name has_any ("204-76-203-204.sslip.io", "freeware-peter-desktop-parker.trycloudflare.com")
+| project TimeGenerated, Computer, ClientIP, Name, IPAddresses
+
+// ATT&CK Technique: T1078.002 - Valid Accounts: Domain Accounts
+// Query 4: Logons using the MiCollab LDAP connector account from unexpected addresses
+// Fill the placeholders before running: replace the empty list with your MiCollab server IPs and the string with your actual LDAP connector account name.
+let micollab_ips = dynamic([]);
+let ldap_account = "REPLACE_WITH_LDAP_CONNECTOR_ACCOUNT";
+SecurityEvent
+| where TimeGenerated > ago(45d)
+| where EventID == 4624
+| where TargetUserName =~ ldap_account
+| where IpAddress !in (micollab_ips)
+| project TimeGenerated, Computer, TargetUserName, IpAddress, LogonType

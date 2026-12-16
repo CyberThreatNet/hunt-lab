@@ -1,0 +1,10 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.```
+
+```Search 1 (T1190, T1505.003): AWV CGI POSTs and web shell access. Replace index=* with your actual index.```
+index=* ((uri_path="/awcuser/cgi-bin/*" http_method=POST) OR uri_path="*/pictures/*shell.asp" OR uri_path="*/pictures/*shell.jsp") | stats count by src_ip dest uri_path http_method
+
+```Search 2 (T1567): Connections to known MiCollab actor infrastructure. Replace index=* with your actual index.```
+index=* (dest_ip="204.76.203.204" OR dest_ip="204.76.203.216" OR url="*204-76-203-204.sslip.io*" OR url="*freeware-peter-desktop-parker.trycloudflare.com*" OR query="*204-76-203-204.sslip.io*") | stats count min(_time) max(_time) by src_ip dest_ip url query
+
+```Search 3 (T1078.002): LDAP connector account logons from unexpected hosts. Replace index=* and the placeholders.```
+index=* source="WinEventLog:Security" EventCode=4624 Account_Name="REPLACE_WITH_LDAP_CONNECTOR_ACCOUNT" NOT Source_Network_Address IN (replace_with_micollab_ips) | table _time host Account_Name Source_Network_Address Logon_Type

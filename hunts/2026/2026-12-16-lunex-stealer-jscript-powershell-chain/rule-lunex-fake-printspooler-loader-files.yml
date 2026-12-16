@@ -1,0 +1,33 @@
+title: Lunex Stealer Loader Files Imitating Print Spooler Names
+id: b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+status: experimental
+description: |
+    Detects file creation of printspoolngv.exe or printspoolngv.db in a
+    local AppData folder. These file names imitate print spooler components.
+    Reported by ThreatDown as artefacts used by the Lunex Stealer chain.
+    The loader writes both files then attempts deletion after up to 60 seconds.
+    Licence: DRL 1.1.
+references:
+    - https://www.threatdown.com/blog/lunex-stealer/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.stealth
+    - attack.t1036.005
+    - attack.execution
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_name:
+        TargetFilename|endswith:
+            - '\printspoolngv.exe'
+            - '\printspoolngv.db'
+    selection_path:
+        TargetFilename|contains: '\AppData\Local\'
+    condition: selection_name and selection_path
+falsepositives:
+    - None known. Microsoft does not ship files with these names according to
+      the ThreatDown report.
+level: high

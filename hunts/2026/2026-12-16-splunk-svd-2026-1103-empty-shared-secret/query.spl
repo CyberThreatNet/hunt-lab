@@ -1,0 +1,13 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+// Query 1: Unauthenticated requests to cluster configuration REST API (replace index=* with your index)
+index=* sourcetype=splunkd_access auth_status=unauthenticated uri_path="*/services/cluster*" | stats count values(http_method) as methods by src_ip host
+
+// Query 2: Unauthenticated requests to RapidDiag REST API (replace index=* with your index)
+index=* sourcetype=splunkd_access auth_status=unauthenticated uri_path="*/services/rapid_diag*" | stats count values(http_method) as methods by src_ip host
+
+// Query 3: Instances with empty or missing pass4SymmKey in server.conf (replace index=* with your index)
+index=* sourcetype=splunk_config_audit config_file="*server.conf" config_key="pass4SymmKey" | where isnull(config_value) OR config_value="" | table host config_file config_key
+
+// Query 4: High volume of unauthenticated requests from a single source (replace index=* with your index)
+index=* sourcetype=splunkd_access auth_status=unauthenticated | stats count by src_ip host | sort -count

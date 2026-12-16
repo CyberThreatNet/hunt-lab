@@ -1,0 +1,27 @@
+title: Lookalike Domain Matching Legal Theme Patterns From O-UNC-053 Campaign
+id: c5f9e3a4-1d6b-4c8e-0f7a-4d9e5b3c2e82
+status: experimental
+description: |
+    Detects proxy connections to domains matching the legal themed lookalike patterns reported by Okta for the O-UNC-053 cluster. The cluster changes its domain theme every four to six weeks, so these patterns are expected to rotate. Many genuine law firms, legal departments and legal technology vendors use similar domain patterns, especially the .legal top level domain. Treat as a lead only and correlate with a vishing report or an Okta event timeline. Licence: DRL 1.1.
+references:
+    - https://www.okta.com/en-gb/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1566
+    - attack.t1665
+    - detection.emerging-threats
+logsource:
+    category: proxy
+detection:
+    selection_a:
+        cs-host|re: '^(legal|legaldept)-[a-z0-9-]+\.com$'
+    selection_b:
+        cs-host|re: '^[a-z0-9-]+-legal\.com$'
+    selection_c:
+        cs-host|endswith: '.legal'
+    condition: selection_a or selection_b or selection_c
+falsepositives:
+    - Many genuine law firms, legal departments and legal technology vendors use these patterns, especially .legal. Treat as a lead only and match to a vishing report or Okta event.
+level: low

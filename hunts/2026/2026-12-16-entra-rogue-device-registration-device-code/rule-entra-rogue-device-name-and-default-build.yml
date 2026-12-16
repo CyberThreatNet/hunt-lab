@@ -1,0 +1,36 @@
+title: Entra Device Registered With ROADtools Default Name Or Build
+id: a3e7c1f4-9b2d-4a6e-8f3c-5d1b7e9a2c4e
+status: experimental
+description: |
+    Detects Entra ID device registrations whose name matches the MH- pattern
+    (MH- followed by 16 uppercase hex characters) or the DESKTOP- pattern
+    (DESKTOP- followed by 8 characters), or whose reported Windows build is
+    10.0.19041.928. Huntress documented this pattern in November 2026 as the
+    default naming and build produced by the public ROADtools toolkit. The
+    actor can change both the naming pattern and the build number, so this
+    rule should be treated as one signal among many. Licence: DRL 1.1.
+references:
+    - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1098.005
+    - attack.credential-access
+    - attack.t1528
+    - detection.emerging-threats
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    selection_activity:
+        ActivityDisplayName|contains: 'device'
+    selection_name:
+        TargetResources|re: 'MH-[0-9A-F]{16}'
+    selection_build:
+        TargetResources|contains: '10.0.19041.928'
+    condition: selection_activity and (selection_name or selection_build)
+falsepositives:
+    - Lab machines imaged with an old Windows 10 2004 build.
+    - Very rare in production environments.
+level: high

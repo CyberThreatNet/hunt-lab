@@ -1,0 +1,44 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// Lunex Stealer script chain: JScript to hidden PowerShell, fake print spooler files and a browser extension with a native host. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1059.007 - Command and Scripting Interpreter: JavaScript
+// Query 1: Detects Windows Script Host running a JScript or JSE file from a user writable folder
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("wscript.exe", "cscript.exe")
+| where ProcessCommandLine matches regex @"(?i)\.jse?\b"
+| where ProcessCommandLine has_any (@"\Downloads\", @"\AppData\", @"\Temp\", @"\Users\Public\")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName
+
+// ATT&CK Technique: T1047 - Windows Management Instrumentation
+// Query 2: Detects PowerShell started by WMI with hidden window and execution policy bypass
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where InitiatingProcessFileName =~ "wmiprvse.exe"
+| where ProcessCommandLine has "-WindowStyle Hidden"
+| where ProcessCommandLine has "-ExecutionPolicy Bypass"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName
+
+// ATT&CK Technique: T1036.005 - Masquerading: Match Legitimate Resource Name or Location
+// Query 3: Detects Lunex Stealer loader files imitating print spooler names in AppData Local
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("printspoolngv.exe", "printspoolngv.db")
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine
+
+// ATT&CK Technique: T1176.001 - Browser Extensions
+// Query 4: Detects Lunex native messaging host registration for com.lunex.explorer
+DeviceRegistryEvents
+| where Timestamp > ago(30d)
+| where RegistryKey has "NativeMessagingHosts"
+| where RegistryKey has "com.lunex.explorer"
+| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+
+// ATT&CK Technique: T1102 - Web Service
+// Query 5: Detects Windows Script Host network connections to Dropbox
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("wscript.exe", "cscript.exe")
+| where RemoteUrl has "dropbox"
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, InitiatingProcessCommandLine

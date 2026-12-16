@@ -1,0 +1,25 @@
+```Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested. Replace index=* with your Sysmon and Windows index. Field names assume the Splunk Add-on for Sysmon and the Windows add-on.```
+
+```Query 1: PowerShell or certutil downloading crm.exe (T1105)```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe" OR Image="*\\certutil.exe") CommandLine="*crm.exe*"
+| table _time host user Image CommandLine
+
+```Query 2: service installed as svchost or with the loader name (T1543.003, T1036.004)```
+index=* sourcetype="WinEventLog:System" EventCode=7045 (Service_Name="svchost" OR Service_Name="Windows svchost" OR Service_File_Name="*\\winhostsvc.exe")
+| table _time host Service_Name Service_File_Name Service_Type Service_Start_Type Service_Account
+
+```Query 3: RDP enabled through fDenyTSConnections (T1021.001)```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13 TargetObject="*\\Control\\Terminal Server\\fDenyTSConnections" Details="DWORD (0x00000000)"
+| table _time host Image TargetObject Details
+
+```Query 4: ssh.exe reverse port forward (T1572)```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\ssh.exe" (CommandLine="* -R *" OR CommandLine="* -R:*")
+| table _time host user CommandLine
+
+```Query 5: published command and control IPs and domains (network data)```
+index=* (dest_ip IN ("194.180.191.70","188.214.144.147","194.180.191.17","82.25.203.173","94.158.245.25","80.96.59.64","143.246.222.64") OR dest_host="*edgecenter-cdn.net" OR dest_host="*ycloud-cdn.com" OR query="*edgecenter-cdn.net" OR query="*ycloud-cdn.com")
+| table _time src_ip dest_ip dest_host query dest_port action bytes_out
+
+```Query 6: nltest trust and domain controller enumeration (T1482)```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\nltest.exe" (CommandLine="*/trusted_domains*" OR CommandLine="*/dclist*")
+| table _time host user CommandLine

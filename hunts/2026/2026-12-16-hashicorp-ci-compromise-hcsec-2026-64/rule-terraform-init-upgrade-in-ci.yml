@@ -1,0 +1,28 @@
+title: Terraform Or Packer Init With Upgrade Flag
+id: c5a9b3d4-1e6f-4a0c-d8f2-3a4b5c6d7e8f
+status: experimental
+description: |
+    Detects terraform or packer init commands with the -upgrade flag on Linux systems. HashiCorp asks users to avoid automated upgrades of Terraform, providers and other HashiCorp software while its investigation continues (HCSEC-2026-64). This rule finds jobs that still upgrade. Licence: DRL 1.1.
+references:
+    - https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_img:
+        Image|endswith:
+            - '/terraform'
+            - '/packer'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'init'
+            - '-upgrade'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Routine developer upgrades; expected in many pipelines, so use it to build an inventory, not as an alert.
+level: informational

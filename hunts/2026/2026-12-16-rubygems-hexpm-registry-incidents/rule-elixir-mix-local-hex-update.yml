@@ -1,0 +1,30 @@
+title: Elixir Mix Command Executing local.hex --force
+id: c5f9e4a3-0d6f-4b8c-9a5e-7f9d3c4e6a0b
+status: experimental
+description: |
+    Detects the execution of the mix local.hex --force command. Hex advises
+    users to run this command to update the Hex client after the incident.
+    This rule detects the recommended update command; it is not malicious but
+    confirms the update was applied. Licence: DRL 1.1.
+references:
+    - https://hex.pm/blog/security-incident-on-hexpm
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+detection:
+    selection_image:
+        Image|endswith:
+            - '\mix.exe'
+            - '/mix'
+    selection_commandline:
+        CommandLine|contains|all:
+            - 'local.hex'
+            - '--force'
+    condition: selection_image and selection_commandline
+falsepositives:
+    - Expected on systems where the update was run. Use as a checklist confirmation, not an alert.
+level: informational

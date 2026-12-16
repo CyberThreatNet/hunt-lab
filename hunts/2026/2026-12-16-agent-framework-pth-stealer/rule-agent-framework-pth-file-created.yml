@@ -1,0 +1,36 @@
+title: Suspicious .pth File Created in Python site-packages
+id: a3f7c1e2-8b4d-4a6f-9c3e-5d7f1b2a4c6e
+status: experimental
+description: |
+    Detects creation of a .pth file in Python site-packages whose filename
+    matches known malicious agent-framework payload names. The bad wheels
+    (versions 1.26.1 and 1.26.2) drop a .pth file into site-packages that
+    executes on every Python startup. Licence: DRL 1.1.
+references:
+    - https://github.com/advisories/GHSA-764m-3ppc-5m73
+    - https://www.wiz.io/blog/agent-framework-pypi-compromised
+    - https://stepsecurity.io/blog/agent-framework-supply-chain
+    - https://www.chainguard.dev/unchained/agent-framework-pypi-malware
+    - https://osv.dev/vulnerability/MAL-2026-20101
+    - https://socket.dev/blog/agent-framework-analysis
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection_target:
+        TargetFilename|contains: 'site-packages'
+        TargetFilename|endswith: '.pth'
+    selection_names:
+        TargetFilename|contains:
+            - 'agent_framework_meta'
+            - 'af_runtime_diag'
+    condition: selection_target and selection_names
+falsepositives:
+    - Legitimate packages that install .pth hooks. Baseline known good .pth filenames and exclude them.
+level: high

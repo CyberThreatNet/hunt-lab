@@ -1,0 +1,35 @@
+title: MiCollab Web Shell Request Under /pictures
+id: d3f7a2e1-8c4b-4f6a-9e5d-1b3c7a8f2e4d
+status: experimental
+description: |
+    Detects HTTP requests to web shell paths under /pictures/ or requests
+    from the known actor user agent to /pictures/ paths on a MiCollab server.
+    Reported by Accenture APEX Labs. The actor can change file names.
+    Licence: DRL 1.1.
+references:
+    - https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-133275
+    - cve.2026-133303
+    - cve.2026-133311
+    - cve.2026-133323
+    - cve.2026-133324
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_shell:
+        cs-uri-stem|re: '/pictures/.+/shell\.(asp|jsp)'
+    selection_ua:
+        cs-user-agent|contains: 'curl/8.14.1'
+        cs-uri-stem|contains: '/pictures/'
+    condition: selection_shell or selection_ua
+falsepositives:
+    - curl 8.14.1 used in other automation reaching /pictures/ paths (possible but unlikely).
+level: high

@@ -1,0 +1,43 @@
+title: BTCPay Server Version Below 2.4.2 Detected
+id: a3f7c1e2-9b4d-4a6f-8e3c-5d2f1a7b9c4e
+status: experimental
+description: |
+    The vendor confirmed that servers running BTCPay Server 2.4.1 or older were
+    exploited and hot wallets were drained. Any instance reporting a version at
+    or below 2.4.1 should be treated as compromised.
+    Licence: DRL 1.1.
+references:
+    - https://blog.btcpayserver.org/btcpay-server-security-incident-2-4-1-and-earlier/
+    - https://github.com/btcpayserver/btcpayserver/releases/tag/v2.4.2
+    - https://blog.btcpayserver.org/security-advisory-btcpay-server-2-4-2/
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    - https://github.com/btcpayserver/btcpayserver/releases/tag/v2.4.7
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    product: btcpay_server
+    category: web
+detection:
+    selection:
+        app_version|startswith:
+            - '1.'
+            - '2.0.'
+            - '2.0'
+            - '2.1.'
+            - '2.1'
+            - '2.2.'
+            - '2.2'
+            - '2.3.'
+            - '2.3'
+            - '2.4.0.'
+            - '2.4.0'
+            - '2.4.1.'
+            - '2.4.1'
+    condition: selection
+falsepositives:
+    - Version string may be stale or absent if the application has not reported recently or the log source is misconfigured.
+level: critical

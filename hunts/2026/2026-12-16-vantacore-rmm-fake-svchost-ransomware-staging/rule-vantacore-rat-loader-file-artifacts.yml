@@ -1,0 +1,26 @@
+title: VantaCore RAT Loader Or Agent Debug File Created
+id: f2c6d8a4-5e37-4b19-9c80-e1b4a7f2d593
+status: experimental
+description: |
+    Detects creation of winhostsvc.exe (the VantaCore RAT loader) or
+    agent_debug.log at C:\ root, artefacts reported by Kaspersky. Licence: DRL 1.1.
+references:
+    - https://securelist.ru/tr/vantacore/117830/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1543.003
+    - attack.execution
+    - detection.emerging-threats
+logsource:
+    category: file_event
+detection:
+    selection_loader:
+        TargetFilename|endswith: '\winhostsvc.exe'
+    selection_log:
+        TargetFilename: 'C:\agent_debug.log'
+    condition: selection_loader or selection_log
+falsepositives:
+    - None known. Names may change.
+level: high

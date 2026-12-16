@@ -1,0 +1,39 @@
+title: PowerShell Unblock-File Of Script In Temp Folder
+id: b7e4d2a1-9c3f-4e8b-a5d6-f1c8b3e9a2d4
+status: experimental
+description: |
+    Detects PowerShell or pwsh calling Unblock-File on a .ps1 script located in a
+    temporary folder. This is a generic ClickFix hunting pattern: the Mark-of-the-Web
+    bypass step seen in the reported campaign. Licence: DRL 1.1.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    - https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.stealth
+    - attack.t1553.005
+    - attack.execution
+    - attack.t1059.001
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_all:
+        CommandLine|contains|all:
+            - 'Unblock-File'
+            - '.ps1'
+    selection_temp:
+        CommandLine|contains:
+            - '%TEMP%'
+            - '\Temp\'
+            - '$env:TEMP'
+    condition: selection_image and selection_all and selection_temp
+falsepositives:
+    - Admin scripts that unblock downloaded files.
+level: medium

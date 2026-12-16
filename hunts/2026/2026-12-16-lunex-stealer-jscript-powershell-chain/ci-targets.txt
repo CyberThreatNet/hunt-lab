@@ -1,0 +1,2 @@
+-t kusto -p microsoft_xdr
+-t splunk -p splunk_windows

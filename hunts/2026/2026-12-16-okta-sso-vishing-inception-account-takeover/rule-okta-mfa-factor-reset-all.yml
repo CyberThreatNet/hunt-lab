@@ -1,0 +1,25 @@
+title: Okta All MFA Factors Reset For User
+id: b4e8d2f3-0c5a-4b7f-9e6d-3c8f4a2b1d71
+status: experimental
+description: |
+    Detects all MFA factors being reset for a user in Okta. An attacker who has obtained credentials may reset factors to enrol their own authenticator. Verify with the user by a known channel before dismissing. The event type is a generic Okta System Log event type and should be confirmed in the Okta event types reference. Licence: DRL 1.1.
+references:
+    - https://www.okta.com/en-gb/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/
+    - https://developer.okta.com/docs/reference/api/event-types/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1556.006
+    - attack.t1078
+    - detection.emerging-threats
+logsource:
+    product: okta
+    service: okta
+detection:
+    selection:
+        eventType: 'user.mfa.factor.reset_all'
+    condition: selection
+falsepositives:
+    - Helpdesk resets for lost phones. Verify with the user by a known channel.
+level: medium

@@ -1,0 +1,14 @@
+# Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence. Experimental: untested.
+
+# Query 1: Blocked gem push attempts using the !ruby/regexp YAML tag
+index=* sourcetype=iis cs_uri_stem="/api/v1/gems" cs_uri_query="*!ruby/regexp*" sc_status=422 | stats count by c_ip host _time | sort -count
+
+# Query 2: Blocked Erlang term deserialisation attempts containing __struct__
+index=* sourcetype=iis cs_uri_stem="/api/*" cs_uri_query="*__struct__*" sc_status=400 | stats count by c_ip host _time
+
+# Query 3: Confirms the Hex client update was run
+index=* sourcetype IN ("auditd", "syslog") (CommandLine="*mix*local.hex*--force*" OR CommandLine="*mix local.hex --force*") | stats count by host user _time
+
+# Query 4: Lists systems with vulnerable library versions
+# NOTE: sourcetype=package_log is not a standard Splunk sourcetype. Replace with the sourcetype provided by your package inventory add-on.
+index=* sourcetype=package_log (PackageName="ash" OR PackageName="db_connection" OR PackageName="flop") (Version="3.31.3" OR Version="3.32.0" OR Version="3.33.0" OR Version="3.34.0" OR Version="3.35.0" OR Version="3.36.0" OR Version="3.37.0" OR Version="1.1.0" OR Version="2.10.2" OR Version="0.8.0" OR Version="0.26.6" OR Version="0.27.2" OR Version="0.28.0" OR Version="0.29.1") | stats count by host PackageName Version

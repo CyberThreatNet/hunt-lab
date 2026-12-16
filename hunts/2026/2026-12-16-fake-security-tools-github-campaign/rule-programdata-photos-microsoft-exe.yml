@@ -1,0 +1,28 @@
+title: Suspicious File Created Under C:\ProgramData\Windows.Microsoft.Photos
+id: b7e4d9a2-3c1f-4e6b-8a5d-f9c2e7b4a1d3
+status: experimental
+description: |
+    Detects file creation events under C:\ProgramData\Windows.Microsoft.Photos.
+    Doctor Web reports unusual files under this path as a campaign indicator.
+    Microsoft.exe alone is not enough to establish infection. Correlate with
+    other indicators before escalating.
+    Licence: DRL 1.1.
+references:
+    - https://news.drweb.com/show/?i=15311&lng=en
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.execution
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_target:
+        TargetFilename|startswith: 'C:\ProgramData\Windows.Microsoft.Photos\'
+    condition: selection_target
+falsepositives:
+    - Legitimate Microsoft photo-related processes may use this path.
+    - Correlate with other indicators before escalating.
+level: medium

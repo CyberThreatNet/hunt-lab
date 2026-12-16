@@ -1,0 +1,29 @@
+title: ClickFix PDFViewer Maintenance Task Or AI Task Runner Script
+id: c9a1f3b5-7d2e-4c6a-8e4f-b3d5a7c9e1f3
+status: experimental
+description: |
+    Detects process creation referencing the PDFViewerMaintenance scheduled task name
+    or the PDFViewer run-ai.ps1 script path. These names are
+    reported by Microsoft for this specific campaign and may change. Licence: DRL 1.1.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1053.005
+    - attack.execution
+    - attack.t1059.001
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+            - 'PDFViewerMaintenance'
+            - '\PDFViewer\run-ai.ps1'
+    condition: selection
+falsepositives:
+    - None known. Names come from the Microsoft report and can be changed by the actor.
+level: high

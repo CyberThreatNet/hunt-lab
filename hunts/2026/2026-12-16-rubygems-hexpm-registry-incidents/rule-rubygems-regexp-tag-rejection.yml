@@ -1,0 +1,30 @@
+title: RubyGems.org Gem Push Rejected for !ruby/regexp YAML Tag
+id: b4e8d3f2-9c5e-4a7b-8f4d-6e8c2b3d5f9a
+status: experimental
+description: |
+    Detects HTTP 422 responses to gem push requests where the request body
+    contains the !ruby/regexp YAML tag. The gem-push validator now rejects this
+    tag with HTTP 422. A 422 response to a gem push containing this tag
+    indicates a blocked attempt. Requires a log source that captures POST body
+    content. Licence: DRL 1.1.
+references:
+    - https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_uri:
+        cs-uri-stem|contains: '/api/v1/gems'
+    selection_tag:
+        RequestBody|contains: '!ruby/regexp'
+    selection_status:
+        sc-status: 422
+    condition: selection_uri and selection_tag and selection_status
+falsepositives:
+    - None expected. Legitimate gems do not use this tag.
+    - Requires a log source that captures POST body content; standard web server logs typically do not include this.

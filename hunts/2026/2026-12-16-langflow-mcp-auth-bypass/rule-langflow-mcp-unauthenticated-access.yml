@@ -1,0 +1,25 @@
+title: Langflow MCP Endpoint Access from Unknown Source
+id: a3f7c1e2-8b4d-4f6a-9c5e-2d7a1b3e4f80
+status: experimental
+description: |
+    Detects requests to the Langflow MCP endpoint from source addresses not on the known admin allow list. The Metasploit module for CVE-2026-93680 connects to the Langflow MCP endpoint without a login and collects MCP data. Requests to /api/v1/mcp/ from unrecognised addresses may indicate probing or exploitation. Licence: DRL 1.1.
+references:
+    - https://github.com/rapid7/metasploit-framework/pull/21942
+    - https://www.cve.org/CVERecord?id=CVE-2026-93680
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-93680
+    - cve.2026-110186
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_uri:
+        uri|contains: '/api/v1/mcp/'
+    condition: selection_uri
+falsepositives:
+    - Legitimate MCP tool integrations from known partners. Sigma cannot express an allow list of addresses here, so exclude trusted source addresses in your SIEM. Baseline your MCP traffic first.
+level: medium

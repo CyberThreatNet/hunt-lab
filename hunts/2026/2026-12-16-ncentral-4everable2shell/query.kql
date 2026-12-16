@@ -1,0 +1,28 @@
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
+// N-able N-central exploited in the wild: CVE-2026-90436 Apache Axis chain, XMRig deployment and remediation via Hotfix 4. Experimental: untested against a live tenant.
+
+// ATT&CK Technique: T1496 - Resource Hijacking
+// Query 1: Detect XMRig binary written to disk on endpoints
+DeviceFileEvents
+| where ActionType == "FileCreated"
+| where Timestamp > ago(30d)
+| where FileName endswith "xmrig.exe" or FileName endswith "xmrig" or FileName contains "xmrig"
+| project Timestamp, DeviceName, FolderPath, FileName
+// Note: the miner is named after the victim IP, so also search for high-entropy filenames in temp directories.
+
+// ATT&CK Technique: T1496 - Resource Hijacking
+// Query 2: Detect connections to Monero mining pools
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl contains "monero" or RemoteUrl contains "xmr" or RemoteUrl contains "mining"
+| project Timestamp, DeviceName, RemoteIP, RemoteUrl, RemotePort
+// Note: replace with the mining pool addresses from N-able IOCs if available.
+
+// ATT&CK Technique: T1190 - Exploit Public-Facing Application
+// Query 3: Inventory N-central component versions from process events
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("n-central-server", "n-central-agent", "n-central-probe")
+| where ProcessCommandLine contains "-version" or ProcessCommandLine contains "--build"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine
+// Note: use to inventory versions if your environment logs these commands.

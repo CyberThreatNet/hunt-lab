@@ -1,0 +1,41 @@
+title: Unexpected Clustering Configuration Change on Splunk Enterprise
+id: d9f3b6c2-1e4a-4d7b-9a5c-8e2f1d0b3c6a
+status: experimental
+description: |
+    Detects unexpected clustering configuration changes on Splunk Enterprise.
+    CVE-2026-76536 allows an unauthenticated user to read and modify clustering
+    configuration. Baseline known administrative users and exclude them
+    from this rule.
+    Licence: DRL 1.1.
+references:
+    - https://advisory.splunk.com/advisories/SVD-2026-1103
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-76536
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-76536
+    - detection.emerging-threats
+logsource:
+    product: splunk
+    service: splunkd_access
+detection:
+    selection_source:
+        log_source: 'splunkd_access'
+    selection_uri:
+        uri_path|contains: '/services/cluster'
+    selection_method:
+        http_method:
+            - 'POST'
+            - 'PUT'
+            - 'DELETE'
+    filter_known_users:
+        user:
+            - 'admin'
+            - 'known_cluster_manager'
+    condition: selection_source and selection_uri and selection_method and not filter_known_users
+falsepositives:
+    - Legitimate cluster configuration changes by authorised administrators. Maintain an exclusion list.
+level: medium
