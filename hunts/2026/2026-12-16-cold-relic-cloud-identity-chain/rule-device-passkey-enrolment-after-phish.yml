@@ -1,0 +1,35 @@
+title: New MFA Device or Passkey Registered After Unusual Sign-In
+id: 59e6d18b-55d7-4e48-ad41-8bc4e6b0e8d3
+status: experimental
+description: |
+    Detects a new MFA device or passkey registration in Microsoft Entra ID within
+    30 minutes of a suspicious sign-in from a non-corporate ASN or residential proxy
+    IP. GTIG reports COLD RELIC registers a new MFA device or passkey immediately
+    after a successful MFA fatigue attack, especially from unexpected locations.
+    Licence: DRL 1.1.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-formerly-coldriver-unc4057
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-18
+tags:
+    - attack.credential-access
+    - attack.t1098.005
+    - attack.t1621
+    - detection.emerging-threats
+logsource:
+    product: azure
+    category: identity_management
+detection:
+    selection_signin:
+        OperationName: 'Sign-in'
+        ResultType: 0
+    selection_enrolment:
+        OperationName:
+            - 'RegisterDevice'
+            - 'RegisterPasskey'
+    # Sigma cannot express "same user" across the sign-in and the enrolment.
+    # Correlate the two in your SIEM by user within 30 minutes (see README tuning notes).
+    condition: selection_signin or selection_enrolment
+falsepositives:
+    - Users travelling or using new devices; correlate with known travel patterns and VPN usage.
+level: high

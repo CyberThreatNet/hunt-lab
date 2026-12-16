@@ -1,0 +1,48 @@
+title: Successful SSH Login to COP Appliance from Unknown Account
+id: 040060bc-873c-4f23-ba64-13bdc6df8038
+status: experimental
+description: |
+    Detects a successful SSH login on an HPE Networking Central On-Premises (COP)
+    appliance where the authenticated account is not in the defender-maintained
+    allowlist of known COP administrator accounts. CVE-2026-137285 allows
+    unauthenticated SSH login with hard-coded credentials. HPE has not published
+    the account names, so use a defender-maintained allowlist and investigate
+    unknown accounts. Tuning: exclude the accounts in
+    your own COP administrator inventory, as described in the README tuning notes.
+    Licence: DRL 1.1.
+references:
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137285
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137286
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137294
+    - https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-06
+tags:
+    - attack.initial-access
+    - attack.t1078.001
+    - attack.t1021.004
+    - cve.2026-137285
+    - cve.2026-137286
+    - cve.2026-137294
+logsource:
+    category: authentication
+    product: linux
+    service: sshd
+detection:
+    selection_success:
+        program: sshd
+        message|contains: 'Accepted'
+    selection_method:
+        message|contains:
+            - 'publickey'
+            - 'password'
+    # Tuning: exclude your known COP administrator accounts, for example
+    #   filter_known_accounts:
+    #       username:
+    #           - 'netadmin'  # example account from your COP administrator inventory
+    # and change the condition to: selection_success and selection_method and not filter_known_accounts
+    condition: selection_success and selection_method
+falsepositives:
+    - Legitimate new administrator accounts added after the inventory was built. Keep the inventory current.
+level: high

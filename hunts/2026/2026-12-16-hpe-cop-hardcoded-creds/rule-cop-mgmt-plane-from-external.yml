@@ -1,0 +1,39 @@
+title: Management-Plane Network Connection to COP SSH from Outside Management VLAN
+id: b7e4d9a2-3c1f-4b5e-8a6d-0f2e4c6a8b0d
+status: experimental
+description: |
+    Detects inbound connections to the SSH port (TCP 22) of an HPE Networking
+    Central On-Premises (COP) appliance from a source address outside the
+    dedicated management VLAN. HPE recommends restricting CLI and web management
+    interfaces to a dedicated VLAN. This rule detects connections from outside
+    that segment, which should not occur after the workaround is applied.
+    Tuning: exclude sources inside your own dedicated management VLAN, as described in the README tuning notes.
+    Licence: DRL 1.1.
+references:
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137285
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137286
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-137294
+    - https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-06
+tags:
+    - attack.initial-access
+    - attack.t1021.004
+    - cve.2026-137285
+    - cve.2026-137286
+    - cve.2026-137294
+logsource:
+    category: firewall
+detection:
+    selection_ssh_inbound:
+        destination_port: 22
+        direction: inbound
+    # Tuning: exclude your management VLAN, for example
+    #   filter_mgmt_vlan:
+    #       source_address|cidr: '10.10.0.0/24'  # example management VLAN
+    # and change the condition to: selection_ssh_inbound and not filter_mgmt_vlan
+    condition: selection_ssh_inbound
+falsepositives:
+    - Jump hosts or bastion servers inside the management VLAN. Exclude them explicitly.
+level: medium

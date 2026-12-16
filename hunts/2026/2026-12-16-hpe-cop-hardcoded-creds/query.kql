@@ -1,0 +1,31 @@
+// Cyber-Threat.net Hunt Lab, 6 January 2027. MIT licence.
+// HPE Networking Central On-Premises (COP) hard-coded credentials: unexpected SSH logins and management-plane access from outside the designated VLAN. Draft for review: untested against a live tenant.
+
+// ATT&CK Technique: T1021.004 - Remote Services: SSH
+// Query 1: Successful SSH logins to COP appliances by accounts not in the known admin list
+Syslog
+| where TimeGenerated > ago(30d)
+| where SyslogMessage contains "Accepted"
+| where SyslogMessage contains "publickey" or SyslogMessage contains "password"
+| extend Account = tostring(split(SyslogMessage, "for ")[1])
+| extend Account = tostring(split(Account, " ")[0])
+| where Account !in (KNOWN_COP_ADMIN_LIST)
+| project TimeGenerated, Computer, SourceIP, Account
+
+// ATT&CK Technique: T1021.004 - Remote Services: SSH
+// Query 2: SSH connections to COP from outside the management VLAN
+CommonSecurityLog
+| where TimeGenerated > ago(30d)
+| where DestinationPort == 22
+| where SourceIP !in (MGMT_VLAN_SUBNETS)
+| project TimeGenerated, DeviceName, SourceIP, DestinationIP
+
+// ATT&CK Technique: T1078.001 - Valid Accounts: Default Accounts
+// Query 3: High volume of successful SSH logins per account per host (possible brute force or credential abuse)
+Syslog
+| where TimeGenerated > ago(30d)
+| where SyslogMessage contains "Accepted"
+| extend Account = tostring(split(SyslogMessage, "for ")[1])
+| extend Account = tostring(split(Account, " ")[0])
+| summarize LoginCount=count() by Computer, Account, bin(TimeGenerated, 10m)
+| where LoginCount > 5

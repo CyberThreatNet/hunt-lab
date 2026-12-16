@@ -1,0 +1,26 @@
+title: Google Workspace Customer Takeout Initiated
+id: c5f9e4a3-1d6f-4c0a-d8e7-f4a3b2c5d6e7
+status: experimental
+description: |
+    Detects a Customer Takeout event in Google Workspace Admin audit logs. GTIG
+    reports COLD RELIC used Customer Takeout to export full employee lists and
+    domain-wide data after gaining Super Admin access. Licence: DRL 1.1.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-formerly-coldriver-unc4057
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-18
+tags:
+    - attack.collection
+    - attack.t1119
+    - detection.emerging-threats
+logsource:
+    product: google-workspace
+    category: administration
+detection:
+    selection:
+        eventName: 'CUSTOMER_TAKEOUT_CREATED'
+    condition: selection
+falsepositives:
+    - Administrators legitimately using Customer Takeout for backup or migration.
+    - Baseline normal usage and alert on unexpected initiations, especially from non-corporate IPs.
+level: medium

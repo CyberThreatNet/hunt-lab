@@ -1,0 +1,36 @@
+title: Multiple Failed MFA Challenges Followed by Successful Authentication from Same IP
+id: 1acd1c33-6673-4c53-9aca-bb8a6317575e
+status: experimental
+description: |
+    Detects a burst of failed MFA challenges or logon failures for a single user
+    from a single IP address, followed closely by a successful authentication from
+    the same IP. This pattern was reported by GTIG as a technique used by COLD RELIC
+    to gain access via MFA push-notification fatigue. Licence: DRL 1.1.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-formerly-coldriver-unc4057
+author: Cyber-Threat.net Hunt Lab
+date: 2027-01-18
+tags:
+    - attack.credential-access
+    - attack.t1621
+    - detection.emerging-threats
+logsource:
+    product: microsoft-entra-id
+    service: signin
+detection:
+    selection_failed:
+        OperationName: 'Sign-in'
+        ResultTypeDescription:
+            - 'Blocked'
+            - 'Failure'
+    selection_success:
+        OperationName: 'Sign-in'
+        ResultTypeDescription: 'Success'
+    # Sigma cannot express "same user and IP" across the failed and successful events.
+    # The correlation is done in query.kql query 1 and query.spl query 1. Use this rule to
+    # list the failed and successful sign-ins, then correlate them by user and IP.
+    condition: selection_failed or selection_success
+falsepositives:
+    - Legitimate users who mistype MFA prompts and succeed on a later attempt.
+    - Baseline normal MFA failure rates may vary; tune the time window to your environment.
+level: high

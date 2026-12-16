@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 286,
- "rules_with_techniques": 283,
- "pack_count": 112,
- "technique_count": 116,
+ "rule_count": 323,
+ "rules_with_techniques": 318,
+ "pack_count": 126,
+ "technique_count": 123,
  "techniques": [
   {
    "id": "T1003",
@@ -86,6 +86,24 @@
    ]
   },
   {
+   "id": "T1005",
+   "name": "Data from Local System",
+   "url": "https://attack.mitre.org/techniques/T1005/",
+   "tactics": [
+    "collection"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-fs-path-outside-project-root.yml",
+     "title": "HTTP Request To Vite /@fs/ Path Outside The Project Root",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-fs-path-outside-project-root.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce"
+   ]
+  },
+  {
    "id": "T1016",
    "name": "System Network Configuration Discovery",
    "url": "https://attack.mitre.org/techniques/T1016/",
@@ -151,10 +169,21 @@
      "file": "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-vcenter-vami-ssh-enabled.yml",
      "title": "vCenter SSH Enabled Through VAMI API",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle/rule-vcenter-vami-ssh-enabled.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-mgmt-plane-from-external.yml",
+     "title": "Management-Plane Network Connection to COP SSH from Outside Management VLAN",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-mgmt-plane-from-external.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-ssh-successful-login-unknown-account.yml",
+     "title": "Successful SSH Login to COP Appliance from Unknown Account",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-ssh-successful-login-unknown-account.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle"
+    "hunts/2026/2026-11-20-vmware-vcenter-cve-2026-123890-armory-castle",
+    "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds"
    ]
   },
   {
@@ -579,6 +608,16 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895/rule-gpustack-custom-backend-deployed.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-mono-unexpected-child.yml",
+     "title": "Unexpected Child Process Of Mono Runtime On An ONLYOFFICE Portal",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-mono-unexpected-child.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-shell-from-service-account.yml",
+     "title": "Shell Or Scripting Interpreter Spawned By ONLYOFFICE Service Account Process",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-shell-from-service-account.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-roller-cve-2026-129448/rule-roller-servlet-spawns-shell.yml",
      "title": "Java Servlet Container Spawns Command Shell or Script Interpreter",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-roller-cve-2026-129448/rule-roller-servlet-spawns-shell.yml"
@@ -592,6 +631,11 @@
      "file": "hunts/2026/2026-12-16-siteguard-cve-2026-106931/rule-siteguard-post-exploitation-shell.yml",
      "title": "Unexpected Shell Spawned by Low-Privileged User on SiteGuard Server",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-siteguard-cve-2026-106931/rule-siteguard-post-exploitation-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-node-process-spawns-shell.yml",
+     "title": "Shell Spawned By Node Process Running A Vite Dev Server",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-node-process-spawns-shell.yml"
     }
    ],
    "packs": [
@@ -605,9 +649,11 @@
     "hunts/2026/2026-12-16-geoserver-wfs-injection-cve-2026-120705",
     "hunts/2026/2026-12-16-glinet-goodcloud-malware",
     "hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895",
+    "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce",
     "hunts/2026/2026-12-16-roller-cve-2026-129448",
     "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
-    "hunts/2026/2026-12-16-siteguard-cve-2026-106931"
+    "hunts/2026/2026-12-16-siteguard-cve-2026-106931",
+    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce"
    ]
   },
   {
@@ -698,6 +744,11 @@
      "file": "hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124/rule-itsm-powershell-from-web-service.yml",
      "title": "PowerShell Spawned by Ivanti ITSM Web Service Process",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124/rule-itsm-powershell-from-web-service.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml",
+     "title": "WS_FTP Service Process Spawns Command Interpreter",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml"
     }
    ],
    "packs": [
@@ -706,7 +757,8 @@
     "hunts/2026/2026-12-16-hfs-cve-2026-61500",
     "hunts/2026/2026-12-16-idunno-anticsrf-cve-2026-131914",
     "hunts/2026/2026-12-16-iis2bleed-httpsys-cve-2026-145705",
-    "hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124"
+    "hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124",
+    "hunts/2026/2026-12-16-wsftp-cve-2026-84295"
    ]
   },
   {
@@ -806,6 +858,11 @@
      "file": "hunts/2026/2026-12-16-langflow-mcp-auth-bypass/rule-langflow-shell-spawned-by-langflow.yml",
      "title": "Langflow Process Spawns Shell or Discovery Command",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-langflow-mcp-auth-bypass/rule-langflow-shell-spawned-by-langflow.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml",
+     "title": "PHP or Web-Server Account Spawns Command Interpreter",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml"
     }
    ],
    "packs": [
@@ -825,7 +882,8 @@
     "hunts/2026/2026-12-16-ebs-cve-2026-101767-sqli-rce",
     "hunts/2026/2026-12-16-ghostscript-upload2shell-cve-2026-125396",
     "hunts/2026/2026-12-16-iot2050-node-red-cve-2026-58115",
-    "hunts/2026/2026-12-16-langflow-mcp-auth-bypass"
+    "hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
+    "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce"
    ]
   },
   {
@@ -1013,11 +1071,17 @@
      "file": "hunts/2026/2026-11-16-artex-fbi-flash-agent-speed/rule-fbi-flash-artex-ips.yml",
      "title": "FBI FLASH ARTEX Campaign IP Addresses",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-16-artex-fbi-flash-agent-speed/rule-fbi-flash-artex-ips.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-outbound-from-service-account.yml",
+     "title": "Outbound Network Connection From An Unpatched ONLYOFFICE Portal Service Process",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-outbound-from-service-account.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-11-06-cwpdoor-cwpsrv",
-    "hunts/2026/2026-11-16-artex-fbi-flash-agent-speed"
+    "hunts/2026/2026-11-16-artex-fbi-flash-agent-speed",
+    "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce"
    ]
   },
   {
@@ -1247,6 +1311,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895/rule-gpustack-saml-callback-access.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-ssh-successful-login-unknown-account.yml",
+     "title": "Successful SSH Login to COP Appliance from Unknown Account",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-hpe-cop-hardcoded-creds/rule-cop-ssh-successful-login-unknown-account.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-splunk-svd-2026-1103-empty-shared-secret/rule-splunk-empty-pass4symmkey-config.yml",
      "title": "Splunk Enterprise server.conf Missing or Empty pass4SymmKey",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-splunk-svd-2026-1103-empty-shared-secret/rule-splunk-empty-pass4symmkey-config.yml"
@@ -1270,6 +1339,7 @@
    "packs": [
     "hunts/2026/2026-12-16-drupal-cve-2026-132165-install-php-takeover",
     "hunts/2026/2026-12-16-gpustack-loopback-admin-cve-2026-102895",
+    "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds",
     "hunts/2026/2026-12-16-splunk-svd-2026-1103-empty-shared-secret",
     "hunts/2026/2026-12-16-synology-dsm-cve-2026-120382"
    ]
@@ -1498,12 +1568,18 @@
    ],
    "rules": [
     {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-device-passkey-enrolment-after-phish.yml",
+     "title": "New MFA Device or Passkey Registered After Unusual Sign-In",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-device-passkey-enrolment-after-phish.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-entra-rogue-device-registration-device-code/rule-entra-rogue-device-name-and-default-build.yml",
      "title": "Entra Device Registered With ROADtools Default Name Or Build",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-entra-rogue-device-registration-device-code/rule-entra-rogue-device-name-and-default-build.yml"
     }
    ],
    "packs": [
+    "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain",
     "hunts/2026/2026-12-16-entra-rogue-device-registration-device-code"
    ]
   },
@@ -1630,6 +1706,24 @@
    ]
   },
   {
+   "id": "T1114.002",
+   "name": "Remote Email Collection",
+   "url": "https://attack.mitre.org/techniques/T1114/002/",
+   "tactics": [
+    "collection"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-oauth-broad-mail-scope-unapproved-client.yml",
+     "title": "New OAuth Authorisation Granting Broad Mail Scope to Unapproved Client",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-oauth-broad-mail-scope-unapproved-client.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain"
+   ]
+  },
+  {
    "id": "T1114.003",
    "name": "Email Forwarding Rule",
    "url": "https://attack.mitre.org/techniques/T1114/003/",
@@ -1659,10 +1753,16 @@
      "file": "hunts/2026/2026-11-07-workos-artex-crm-pull/rule-artex-user-agents.yml",
      "title": "ARTEX Offensive Agent User Agents (WorkOS Incident)",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-07-workos-artex-crm-pull/rule-artex-user-agents.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-customer-takeout-initiated.yml",
+     "title": "Google Workspace Customer Takeout Initiated",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-customer-takeout-initiated.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-11-07-workos-artex-crm-pull"
+    "hunts/2026/2026-11-07-workos-artex-crm-pull",
+    "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain"
    ]
   },
   {
@@ -1682,6 +1782,53 @@
    ],
    "packs": [
     "hunts/2026/2026-11-07-sonicwall-sslvpn-saml-bypass"
+   ]
+  },
+  {
+   "id": "T1136",
+   "name": "Create Account",
+   "url": "https://attack.mitre.org/techniques/T1136/",
+   "tactics": [
+    "persistence"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-admin-account-created-outside-change.yml",
+     "title": "New Admin Account Created On FortiManager Or FortiAnalyzer Outside A Change Window",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-admin-account-created-outside-change.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-malicious-admin-auth-keys-bak-file.yml",
+     "title": "FortiManager Or FortiAnalyzer File _auth_keys.bak Created In tmp",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-malicious-admin-auth-keys-bak-file.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-sso-admin-account-created.yml",
+     "title": "VMware vCenter SSO Account Created With Administrative Role",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-sso-admin-account-created.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce",
+    "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass"
+   ]
+  },
+  {
+   "id": "T1136.001",
+   "name": "Local Account",
+   "url": "https://attack.mitre.org/techniques/T1136/001/",
+   "tactics": [
+    "persistence"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-new-local-account.yml",
+     "title": "New Local Account Created on WS_FTP Server",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-new-local-account.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-wsftp-cve-2026-84295"
    ]
   },
   {
@@ -2135,6 +2282,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-fortimanager-fgfm-cve-2026-126261/rule-fortimanager-fgfm-unexpected-peer.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-network-flow-to-published-attacker-ip.yml",
+     "title": "Network Flow To A Published Fortinet CVE-2026-147577 Attacker IP",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce/rule-fortinet-fm-network-flow-to-published-attacker-ip.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-freeswitch-cve-2026-116779/rule-freeswitch-403-after-fix.yml",
      "title": "FreeSWITCH 403 Response to SIP MESSAGE api Route After Patch",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-freeswitch-cve-2026-116779/rule-freeswitch-403-after-fix.yml"
@@ -2270,9 +2422,29 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-langflow-mcp-auth-bypass/rule-langflow-shell-spawned-by-langflow.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-admin-account-created.yml",
+     "title": "Metabase Password Reset API Successful Response",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-admin-account-created.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-reset-password-sqli-probe.yml",
+     "title": "Metabase Password Reset API Endpoint Access with SQL Injection Indicators",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-reset-password-sqli-probe.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot/rule-micollab-awv-cgi-post-then-pictures-webshell.yml",
      "title": "MiCollab Web Shell Request Under /pictures",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot/rule-micollab-awv-cgi-post-then-pictures-webshell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-saml-dos-reboot.yml",
+     "title": "PAN-OS Firewall Reboot or Maintenance Mode Entry After SAML Authentication",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-saml-dos-reboot.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-threat-id-saml-exploit.yml",
+     "title": "PAN-OS Threat Prevention Alert for SAML Exploit Signatures",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-threat-id-saml-exploit.yml"
     },
     {
      "file": "hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656/rule-plex-codecs-directory-unknown-dll.yml",
@@ -2293,6 +2465,26 @@
      "file": "hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656/rule-plex-outbound-proxystream.yml",
      "title": "Outbound Connection to proxystream Domain",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656/rule-plex-outbound-proxystream.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml",
+     "title": "PHP or Web-Server Account Spawns Command Interpreter",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-survey-dataimport-__passthru.yml",
+     "title": "REDCap Survey Request to DataImportController with Encoded __passthru",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-survey-dataimport-__passthru.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-survey-parcelcontroller-probe.yml",
+     "title": "REDCap Survey Context Request to ParcelController:show",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-survey-parcelcontroller-probe.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-temp-cache-file-written-by-php.yml",
+     "title": "PHP Process Writes File Under REDCap temp or cache Directory",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-temp-cache-file-written-by-php.yml"
     },
     {
      "file": "hunts/2026/2026-12-16-roller-cve-2026-129448/rule-roller-servlet-downloads-tool.yml",
@@ -2355,6 +2547,16 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-synology-dsm-cve-2026-120382/rule-synology-oauth-argument-injection.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-agents-path-requests.yml",
+     "title": "Requests to TeamCity Agent Registration Path",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-agents-path-requests.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-server-log-agent-token-mismatch.yml",
+     "title": "TeamCity Agent Registration With Different Authorization Token",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-server-log-agent-token-mismatch.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-typo3-cve-2026-125160/rule-typo3-form-upload-error-disclosure.yml",
      "title": "TYPO3 Form Upload Error Response Leaking Filesystem Path",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-typo3-cve-2026-125160/rule-typo3-form-upload-error-disclosure.yml"
@@ -2368,6 +2570,26 @@
      "file": "hunts/2026/2026-12-16-unrealircd-cve-2026-114713/rule-irc-label-tag-injection.yml",
      "title": "IRC Client Message With Injected Characters in Label Message Tag",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-unrealircd-cve-2026-114713/rule-irc-label-tag-injection.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-issue-certificate-for-agent.yml",
+     "title": "Veeam Service Provider Console Agent Certificate Issuance Call",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-issue-certificate-for-agent.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-suspicios-log-token.yml",
+     "title": "Veeam Service Provider Console Log Contains Suspicios Token",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-suspicios-log-token.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-virtual-module-browser-external-injection.yml",
+     "title": "HTTP Request To Vite Virtual Module Endpoint __vite-browser-external",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-virtual-module-browser-external-injection.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-mgmt-service-reachable-from-untrusted.yml",
+     "title": "vCenter Management Or vmdir Service Reachable From Untrusted Network",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-mgmt-service-reachable-from-untrusted.yml"
     },
     {
      "file": "hunts/2026/2026-12-16-wordpress-upgrade-window-rce/rule-wp-upgrade-path-php-file-created.yml",
@@ -2393,6 +2615,16 @@
      "file": "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812/rule-wp-rocket-unexpected-php-file-drop.yml",
      "title": "Unexpected PHP File Created in WP Rocket Config or Uploads Directory",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wp-rocket-cve-2026-125812/rule-wp-rocket-unexpected-php-file-drop.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-new-local-account.yml",
+     "title": "New Local Account Created on WS_FTP Server",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-new-local-account.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml",
+     "title": "WS_FTP Service Process Spawns Command Interpreter",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml"
     },
     {
      "file": "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/rule-xo-empty-token-cookie.yml",
@@ -2445,6 +2677,7 @@
     "hunts/2026/2026-12-16-f5-big-ip-apm-cve-2026-145717-triage",
     "hunts/2026/2026-12-16-f5-big-ip-tmm-critical-hotfix",
     "hunts/2026/2026-12-16-fortimanager-fgfm-cve-2026-126261",
+    "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce",
     "hunts/2026/2026-12-16-freeswitch-cve-2026-116779",
     "hunts/2026/2026-12-16-geoserver-wfs-injection-cve-2026-120705",
     "hunts/2026/2026-12-16-ghostscript-upload2shell-cve-2026-125396",
@@ -2456,18 +2689,26 @@
     "hunts/2026/2026-12-16-iot2050-node-red-cve-2026-58115",
     "hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124",
     "hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
+    "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
     "hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
+    "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth",
     "hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
+    "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-16-roller-cve-2026-129448",
     "hunts/2026/2026-12-16-rubygems-hexpm-registry-incidents",
     "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
     "hunts/2026/2026-12-16-siteguard-cve-2026-106931",
     "hunts/2026/2026-12-16-splunk-svd-2026-1103-empty-shared-secret",
     "hunts/2026/2026-12-16-synology-dsm-cve-2026-120382",
+    "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation",
     "hunts/2026/2026-12-16-typo3-cve-2026-125160",
     "hunts/2026/2026-12-16-unrealircd-cve-2026-114713",
+    "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation",
+    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+    "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
+    "hunts/2026/2026-12-16-wsftp-cve-2026-84295",
     "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469"
    ]
   },
@@ -2647,10 +2888,21 @@
      "file": "hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free/rule-chromium-browser-outdated-inventory.yml",
      "title": "Chromium-Based Browser Version Below Patched Build for CVE-2026-125350",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free/rule-chromium-browser-outdated-inventory.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631/rule-icmp-error-to-pxe-segment.yml",
+     "title": "ICMP Error Packet Directed at Known PXE Client Address",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631/rule-icmp-error-to-pxe-segment.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631/rule-unauthorised-pxe-traffic-detected.yml",
+     "title": "PXE Boot Traffic Detected on Non-Management Network Segment",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631/rule-unauthorised-pxe-traffic-detected.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free"
+    "hunts/2026/2026-12-16-chrome-cve-2026-125350-xml-use-after-free",
+    "hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631"
    ]
   },
   {
@@ -2882,6 +3134,24 @@
    ]
   },
   {
+   "id": "T1498.001",
+   "name": "Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "tactics": [
+    "impact"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-saml-dos-reboot.yml",
+     "title": "PAN-OS Firewall Reboot or Maintenance Mode Entry After SAML Authentication",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth/rule-panos-saml-dos-reboot.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth"
+   ]
+  },
+  {
    "id": "T1499",
    "name": "Endpoint Denial of Service",
    "url": "https://attack.mitre.org/techniques/T1499/",
@@ -3030,6 +3300,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot/rule-micollab-awv-cgi-post-then-pictures-webshell.yml"
     },
     {
+     "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-temp-cache-file-written-by-php.yml",
+     "title": "PHP Process Writes File Under REDCap temp or cache Directory",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-temp-cache-file-written-by-php.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-wordpress-upgrade-window-rce/rule-wp-new-admin-user-created.yml",
      "title": "New WordPress Admin User Created",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wordpress-upgrade-window-rce/rule-wp-new-admin-user-created.yml"
@@ -3058,6 +3333,7 @@
     "hunts/2026/2026-12-16-hfs-cve-2026-61500",
     "hunts/2026/2026-12-16-iis2bleed-httpsys-cve-2026-145705",
     "hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
+    "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812"
    ]
@@ -3071,6 +3347,11 @@
    ],
    "rules": [
     {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-oauth-broad-mail-scope-unapproved-client.yml",
+     "title": "New OAuth Authorisation Granting Broad Mail Scope to Unapproved Client",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-oauth-broad-mail-scope-unapproved-client.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-entra-rogue-device-registration-device-code/rule-entra-python-requests-signin-user-agent.yml",
      "title": "Entra Sign-in With python-requests 2.32.5 User Agent",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-entra-rogue-device-registration-device-code/rule-entra-python-requests-signin-user-agent.yml"
@@ -3082,6 +3363,7 @@
     }
    ],
    "packs": [
+    "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain",
     "hunts/2026/2026-12-16-entra-rogue-device-registration-device-code"
    ]
   },
@@ -3358,6 +3640,30 @@
    ]
   },
   {
+   "id": "T1550",
+   "name": "Use Alternate Authentication Material",
+   "url": "https://attack.mitre.org/techniques/T1550/",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-server-log-agent-token-mismatch.yml",
+     "title": "TeamCity Agent Registration With Different Authorization Token",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation/rule-teamcity-server-log-agent-token-mismatch.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-issue-certificate-for-agent.yml",
+     "title": "Veeam Service Provider Console Agent Certificate Issuance Call",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation/rule-veeam-vspc-issue-certificate-for-agent.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation",
+    "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation"
+   ]
+  },
+  {
    "id": "T1550.002",
    "name": "Pass the Hash",
    "url": "https://attack.mitre.org/techniques/T1550/002/",
@@ -3387,10 +3693,16 @@
      "file": "hunts/2026/2026-10-29-cisco-sdwan-keydrift/rule-vdaemon-bin.yml",
      "title": "Cisco SD-WAN LittleFilch Staging File vdaemon.bin",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-10-29-cisco-sdwan-keydrift/rule-vdaemon-bin.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-vmdir-privileged-op-unexpected-source.yml",
+     "title": "Privileged vmdir Directory Operation From Unexpected Source",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-vmdir-privileged-op-unexpected-source.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-10-29-cisco-sdwan-keydrift"
+    "hunts/2026/2026-10-29-cisco-sdwan-keydrift",
+    "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass"
    ]
   },
   {
@@ -3425,13 +3737,19 @@
      "file": "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain/rule-btcpay-lnd-credential-access.yml",
      "title": "LND Credential Files Accessed by Unexpected Process",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain/rule-btcpay-lnd-credential-access.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-connected-db-credential-access.yml",
+     "title": "Metabase Connected Database Credential Access from Unexpected Source",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-connected-db-credential-access.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-31-ghostaction-gheist",
     "hunts/2026/2026-10-31-litellm-11070-startup-hooks",
     "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
-    "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain"
+    "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain",
+    "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli"
    ]
   },
   {
@@ -3973,6 +4291,29 @@
    "packs": [
     "hunts/2026/2026-11-18-dokploy-0-31-1-member-to-root",
     "hunts/2026/2026-12-16-bpf-reuseport-cve-2026-52910"
+   ]
+  },
+  {
+   "id": "T1621",
+   "name": "Multi-Factor Authentication Request Generation",
+   "url": "https://attack.mitre.org/techniques/T1621/",
+   "tactics": [
+    "credential-access"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-device-passkey-enrolment-after-phish.yml",
+     "title": "New MFA Device or Passkey Registered After Unusual Sign-In",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-device-passkey-enrolment-after-phish.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-mfa-fatigue-then-success.yml",
+     "title": "Multiple Failed MFA Challenges Followed by Successful Authentication from Same IP",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain/rule-mfa-fatigue-then-success.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain"
    ]
   },
   {
@@ -4907,6 +5248,20 @@
    "rules": 5
   },
   {
+   "pack": "hunts/2026/2026-12-16-cold-relic-cloud-identity-chain",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-cold-relic-cloud-identity-chain",
+   "title": "COLD RELIC chained cloud identity compromise: MFA fatigue, OAuth abuse, Customer Takeout, bulk cloud download, and passkey persistence across resets",
+   "writeups": [],
+   "techniques": [
+    "T1098.005",
+    "T1114.002",
+    "T1119",
+    "T1528",
+    "T1621"
+   ],
+   "rules": 4
+  },
+  {
    "pack": "hunts/2026/2026-12-16-collabora-code-cve-2026-110447",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-collabora-code-cve-2026-110447",
    "title": "Collabora CODE Server CVE-2026-110447 (richdocumentscode OS command injection): proxy.php requests, unexpected PHP files under the app folder, and what to check after patching",
@@ -4983,6 +5338,16 @@
     "T1190"
    ],
    "rules": 3
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-edk2-pxe-rce-cve-2026-97631",
+   "title": "EDK II PXE pre-boot RCE CVE-2026-97631 (NetworkPkg/UefiPxeBcDxe): restrict network boot segments and monitor for unauthorised PXE traffic",
+   "writeups": [],
+   "techniques": [
+    "T1203"
+   ],
+   "rules": 2
   },
   {
    "pack": "hunts/2026/2026-12-16-emperador-systemkiller-byovd",
@@ -5074,6 +5439,17 @@
     "T1190"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-fortinet-fortianalyzer-fortimanager-cve-2026-147577-auth-bypass-rce",
+   "title": "Fortinet FortiAnalyzer and FortiManager CVE-2026-147577 (authentication bypass to code execution)",
+   "writeups": [],
+   "techniques": [
+    "T1136",
+    "T1190"
+   ],
+   "rules": 3
   },
   {
    "pack": "hunts/2026/2026-12-16-freeswitch-cve-2026-116779",
@@ -5182,6 +5558,17 @@
    "rules": 4
   },
   {
+   "pack": "hunts/2026/2026-12-16-hpe-cop-hardcoded-creds",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-hpe-cop-hardcoded-creds",
+   "title": "HPE Networking Central On-Premises (COP) hard-coded credentials CVE-2026-137285 CVE-2026-137286 CVE-2026-137294: unexpected SSH logins and management-plane access from outside the designated VLAN",
+   "writeups": [],
+   "techniques": [
+    "T1021.004",
+    "T1078.001"
+   ],
+   "rules": 2
+  },
+  {
    "pack": "hunts/2026/2026-12-16-idunno-anticsrf-cve-2026-131914",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-idunno-anticsrf-cve-2026-131914",
    "title": "Idunno.AntiCsrf CVE-2026-131914 deserialization in ASP.NET WebForms CSRF module",
@@ -5255,6 +5642,17 @@
    "rules": 5
   },
   {
+   "pack": "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
+   "title": "Metabase CVE-2026-72898 (CVSS 10 SQL injection via password-reset API to admin takeover): detect exploitation attempts on the reset_password endpoint and post-compromise activity",
+   "writeups": [],
+   "techniques": [
+    "T1190",
+    "T1552.001"
+   ],
+   "rules": 3
+  },
+  {
    "pack": "hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
    "title": "Mitel MiCollab AWV zero-days (MISA-2026-0012): web shell, LDAP credential pivot and actor infrastructure",
@@ -5303,6 +5701,28 @@
    "rules": 3
   },
   {
+   "pack": "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce",
+   "title": "ONLYOFFICE Workspace CVE-2026-142119 (ViewState tampering to remote code execution on Mono)",
+   "writeups": [],
+   "techniques": [
+    "T1059",
+    "T1071"
+   ],
+   "rules": 3
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-pan-os-cve-2026-0342-saml-auth",
+   "title": "PAN-OS CVE-2026-0342 SAML authentication improper signature validation: unauthenticated DoS and unauthorised internal requests",
+   "writeups": [],
+   "techniques": [
+    "T1190",
+    "T1498.001"
+   ],
+   "rules": 2
+  },
+  {
    "pack": "hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-plex2shell-cve-2026-96652-96654-96655-96656",
    "title": "Plex2Shell CVE-2026-96652/96654/96655/96656 (Plex Media Server chain): cryptominer and proxy implants via codec directory file write",
@@ -5311,6 +5731,18 @@
     "T1105",
     "T1190",
     "T1496"
+   ],
+   "rules": 4
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
+   "title": "REDCap CVE-2026-90817 exploited via public surveys: unauthenticated code execution through DataImportController and ParcelController routes",
+   "writeups": [],
+   "techniques": [
+    "T1059.004",
+    "T1190",
+    "T1505.003"
    ],
    "rules": 4
   },
@@ -5384,6 +5816,17 @@
    "rules": 3
   },
   {
+   "pack": "hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-teamcity-cve-2026-136858-agent-impersonation",
+   "title": "JetBrains TeamCity CVE-2026-136858 (build agent impersonation): agent token mismatch log entries and requests to the agent registration path",
+   "writeups": [],
+   "techniques": [
+    "T1190",
+    "T1550"
+   ],
+   "rules": 2
+  },
+  {
    "pack": "hunts/2026/2026-12-16-typo3-cve-2026-125160",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-typo3-cve-2026-125160",
    "title": "TYPO3 CMS CVE-2026-125160 (Form Framework file upload path disclosure): error message leakage, upload path enumeration and follow-on XSS",
@@ -5421,6 +5864,49 @@
    "rules": 6
   },
   {
+   "pack": "hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-veeam-spc-cve-2026-58072-58073-agent-impersonation",
+   "title": "Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073 (agent impersonation and file write): console log signs, certificate issuance and exposed agent ports",
+   "writeups": [],
+   "techniques": [
+    "T1190",
+    "T1550"
+   ],
+   "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+   "title": "Vite CVE-2026-140097 (dev server module identifier injection to remote code execution)",
+   "writeups": [],
+   "techniques": [
+    "T1005",
+    "T1059",
+    "T1190"
+   ],
+   "rules": 3
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+   "title": "VMware vCenter Server CVE-2026-123903 (vmdir authentication bypass)",
+   "writeups": [],
+   "techniques": [
+    "T1136",
+    "T1190",
+    "T1552"
+   ],
+   "rules": 3
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-whatsapp-cve-2026-23871-android-ad-reply-ip-disclosure",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-whatsapp-cve-2026-23871-android-ad-reply-ip-disclosure",
+   "title": "WhatsApp CVE-2026-23871 (Android ad-reply URL validation, IP information disclosure)",
+   "writeups": [],
+   "techniques": [],
+   "rules": 2
+  },
+  {
    "pack": "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
    "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
    "title": "WordPress 7.1.4 upgrade-window remote code execution CVE-2026-119977: probing the wp-content/upgrade staging path and post-exploitation indicators",
@@ -5442,6 +5928,18 @@
     "T1505.003"
    ],
    "rules": 4
+  },
+  {
+   "pack": "hunts/2026/2026-12-16-wsftp-cve-2026-84295",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295",
+   "title": "Progress WS_FTP Server CVE-2026-84295 (CVSS 10.0 login-control credential exposure): patch verification, credential rotation and post-compromise checks",
+   "writeups": [],
+   "techniques": [
+    "T1059.003",
+    "T1136.001",
+    "T1190"
+   ],
+   "rules": 2
   },
   {
    "pack": "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",

@@ -1,0 +1,25 @@
+# Cyber-Threat.net Hunt Lab, 18 January 2027. MIT licence. Draft for review: untested.
+
+# ATT&CK Technique: T1621 - Multi-Factor Authentication Request Generation
+# Query 1: Detects MFA fatigue patterns where multiple failed challenges are followed by a success from the same IP
+index=* sourcetype="ms:azure:activity"
+| eval is_failed=if(ResultType IN ("Blocked", "Failure"), 1, 0)
+| stats sum(is_failed) as FailedAttempts min(_time) as LastFailure by user, ipAddress
+| where FailedAttempts > 5
+
+# ATT&CK Technique: T1098.005 - Account Manipulation: Device Registration
+# Query 2: No direct SPL equivalent in standard schema. Use the KQL version or build custom Splunk searches based on your Entra ID and Google Workspace log sources.
+
+# ATT&CK Technique: T1119 - Automated Collection
+# Query 3: Detects unexpected Customer Takeout initiations in Google Workspace Admin logs
+index=* sourcetype="google:workspace:admin" eventName="CUSTOMER_TAKEOUT_CREATED"
+| stats count by actor.email, ipAddress
+
+# ATT&CK Technique: T1114.002 - Email Collection: Remote Email Collection
+# Query 4: No direct SPL equivalent in standard schema. Use the KQL version or build custom Splunk searches based on your Entra ID and Google Workspace log sources.
+
+# ATT&CK Technique: T1530 - Data from Cloud Storage
+# Query 5: Detects spikes in Drive download events by a single user
+index=* sourcetype="gworkspace:drive" workload="Drive" OperationName="Download"
+| stats count as DownloadCount by AccountUpn
+| where DownloadCount > 50

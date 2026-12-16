@@ -1,0 +1,54 @@
+// Cyber-Threat.net Hunt Lab, 18 January 2027. MIT licence.
+// COLD RELIC chained cloud identity compromise: MFA fatigue, OAuth abuse, Customer Takeout, bulk cloud download, and passkey persistence across resets. Draft for review: untested against a live tenant.
+
+// ATT&CK Technique: T1621 - Multi-Factor Authentication Request Generation
+// Query 1: Detects MFA fatigue patterns where multiple failed challenges are followed by a success from the same IP
+let failed = SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType in ("Blocked", "Failure")
+| summarize FailedAttempts=count(), LastFailure=max(TimeGenerated) by UserPrincipalName, IPAddress;
+let succeeded = SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType == "Success";
+succeeded
+| where UserPrincipalName in (failed | project UserPrincipalName)
+| where IPAddress in (failed | project IPAddress)
+| where TimeGenerated between (tostring(failed | summarize LastFailure=max(LastFailure) | project LastFailure) .. (tostring(failed | summarize LastFailure=max(LastFailure) | project LastFailure) + 5m))
+| project TimeGenerated, UserPrincipalName, IPAddress, FailedAttempts
+| order by TimeGenerated desc
+
+// ATT&CK Technique: T1098.005 - Account Manipulation: Device Registration
+// Query 2: Detects new MFA device or passkey registrations that should be correlated with recent suspicious sign-ins
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in ("RegisterDevice", "RegisterPasskey")
+| project TimeGenerated, OperationName, InitiatedBy, TargetResources
+| order by TimeGenerated desc
+
+// ATT&CK Technique: T1119 - Automated Collection
+// Query 3: Detects unexpected Customer Takeout initiations in Google Workspace Admin logs
+GoogleWorkspaceAdminLogs
+| where TimeGenerated > ago(30d)
+| where eventName == "CUSTOMER_TAKEOUT_CREATED"
+| project TimeGenerated, actor_email=actor.email, ipAddress
+| order by TimeGenerated desc
+
+// ATT&CK Technique: T1114.002 - Email Collection: Remote Email Collection
+// Query 4: Detects new OAuth authorisations granting broad mail scope to potentially unapproved clients
+GoogleWorkspaceAdminLogs
+| where TimeGenerated > ago(30d)
+| where eventName == "Authorize"
+| where eventDetail contains "https://mail.google.com/"
+| project TimeGenerated, actor_email=actor.email, client_id=eventDetail.client_id
+| order by TimeGenerated desc
+
+// ATT&CK Technique: T1530 - Data from Cloud Storage
+// Query 5: Detects spikes in Drive download events by a single user, especially from non-corporate IPs
+CloudAppEvents
+| where TimeGenerated > ago(30d)
+| where Workload == "Drive"
+| where OperationName == "Download"
+| summarize DownloadCount=count() by AccountUpn, bin(TimeGenerated, 1h)
+| where DownloadCount > 50
+| project AccountUpn, TimeGenerated, DownloadCount
+| order by DownloadCount desc
