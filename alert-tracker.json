@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-16T23:18:46Z",
-  "data_sha256": "0b78e1abc85625e850906c818043ec5840617b51c8d2bdaf753ca220f5f79fa9",
+  "generated_at": "2026-12-17T03:15:00Z",
+  "data_sha256": "424e2058d0d2d1df87a9a432725beca60cb114da647203bed79d73c70028e535",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -18,8 +18,93 @@
     "cisa_kev_date_released": "2026-12-16T20:17:57.528Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
-  "row_count": 114,
+  "row_count": 115,
   "rows": [
+    {
+      "id": "ctnet-alert-2686",
+      "alert_post_id": 2686,
+      "title": "Cisco ASA and FTD flaw exploited: CVSS 10.0, patch now",
+      "alert_url": "https://cyber-threat.net/cisco-asa-ftd-cve-2026-131524-exploited/",
+      "published_date": "2026-12-16",
+      "last_updated": "",
+      "post_modified": "2026-12-16T23:54:26.000Z",
+      "cve_ids": [
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
+      ],
+      "vendor_product": "",
+      "kev_vendor": [
+        "Cisco"
+      ],
+      "kev_product": [
+        "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
+      ],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-131524",
+          "in_kev": true,
+          "date_added": "2026-12-16",
+          "due_date": "2026-12-19",
+          "ransomware_use": "Unknown",
+          "vendor": "Cisco",
+          "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
+        },
+        {
+          "cve": "CVE-2026-131525",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-131526",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-131527",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        },
+        {
+          "cve": "CVE-2026-131529",
+          "in_kev": false,
+          "date_added": null,
+          "due_date": null,
+          "ransomware_use": null,
+          "vendor": null,
+          "product": null
+        }
+      ],
+      "kev_date_added": "2026-12-16",
+      "kev_due_date": "2026-12-19",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.16",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": []
+    },
     {
       "id": "ctnet-alert-2680",
       "alert_post_id": 2680,

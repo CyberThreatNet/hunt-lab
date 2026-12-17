@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--3785b537-7e28-5bd7-ac7c-e88d5a99abf8",
+  "id": "bundle--c03db3ca-6a3c-5a40-bc30-66828a576a4a",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,41 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--f78bfed9-2202-5081-b56e-62bffc6cda05",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Cisco ASA and FTD flaw exploited: CVSS 10.0, patch now",
+      "published": "2026-12-16T23:54:26.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--66cd8a3d-cd87-5d67-bb5b-a04007981803",
+        "vulnerability--3af18010-ade9-5503-98bd-177c28bc7898",
+        "vulnerability--86d168af-93ce-5e52-975b-ff962332d0f0",
+        "vulnerability--85fad3c7-5429-5bd9-90ec-31a0bc06d426",
+        "vulnerability--2fe61954-11f8-56e4-a03f-a50984eaa856"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/cisco-asa-ftd-cve-2026-131524-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -6423,6 +6458,116 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129448"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--66cd8a3d-cd87-5d67-bb5b-a04007981803",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131524",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131524"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--3af18010-ade9-5503-98bd-177c28bc7898",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131525",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131525"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131525"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--86d168af-93ce-5e52-975b-ff962332d0f0",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131526",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131526"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131526"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--85fad3c7-5429-5bd9-90ec-31a0bc06d426",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131527",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131527"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131527"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--2fe61954-11f8-56e4-a03f-a50984eaa856",
+      "created": "2026-12-16T23:54:26.000Z",
+      "modified": "2026-12-16T23:54:26.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-131529",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-131529"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131529"
         }
       ],
       "object_marking_refs": [
