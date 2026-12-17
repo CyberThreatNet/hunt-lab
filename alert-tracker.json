@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-17T03:15:00Z",
-  "data_sha256": "424e2058d0d2d1df87a9a432725beca60cb114da647203bed79d73c70028e535",
+  "generated_at": "2026-12-17T11:18:43Z",
+  "data_sha256": "0dc06596413be555dc1889491ef2509bf8f7cfd9d6a6c70ead4885d01213d597",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -27,7 +27,7 @@
       "alert_url": "https://cyber-threat.net/cisco-asa-ftd-cve-2026-131524-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "",
-      "post_modified": "2026-12-16T23:54:26.000Z",
+      "post_modified": "2026-12-17T08:30:40.000Z",
       "cve_ids": [
         "CVE-2026-131524",
         "CVE-2026-131525",
@@ -112,7 +112,7 @@
       "alert_url": "https://cyber-threat.net/vite-cve-2026-140097-exploited-dev-servers/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T23:12:03.000Z",
+      "post_modified": "2026-12-17T08:30:26.000Z",
       "cve_ids": [
         "CVE-2026-140097"
       ],
@@ -166,7 +166,7 @@
       "alert_url": "https://cyber-threat.net/vcenter-cve-2026-123903-exploited-sso/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T23:08:38.000Z",
+      "post_modified": "2026-12-17T08:30:11.000Z",
       "cve_ids": [
         "CVE-2026-123903"
       ],
@@ -220,7 +220,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-145693-exchange-owa-exploited-no-patch/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T13:06:26.000Z",
+      "post_modified": "2026-12-17T08:30:59.000Z",
       "cve_ids": [
         "CVE-2026-145693"
       ],
@@ -274,7 +274,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-145717-f5-big-ip-apm-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T13:06:17.000Z",
+      "post_modified": "2026-12-17T08:30:48.000Z",
       "cve_ids": [
         "CVE-2026-145717"
       ],
@@ -328,7 +328,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-131530-cisco-secure-email-gateway-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T13:06:08.000Z",
+      "post_modified": "2026-12-17T08:31:21.000Z",
       "cve_ids": [
         "CVE-2026-131530"
       ],
@@ -382,7 +382,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-142748-nemesiis-aspnet-iis-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-16T13:05:53.000Z",
+      "post_modified": "2026-12-17T08:31:09.000Z",
       "cve_ids": [
         "CVE-2026-142748"
       ],
