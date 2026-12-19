@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-18T21:08:30Z",
-  "data_sha256": "b5e7dbdaf76515d0999825eb183f0bee778d67bc17f9afd4c20fd6afea939c27",
+  "generated_at": "2026-12-19T15:52:23Z",
+  "data_sha256": "b1c9fa1ca3d29b4bd22daf3269af6ded5b9646fa05b847619bd6d7b88bb0b91a",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -27,7 +27,7 @@
       "alert_url": "https://cyber-threat.net/barracuda-esg-cve-2026-151754-exploited-root/",
       "published_date": "2026-12-18",
       "last_updated": "",
-      "post_modified": "2026-12-18T14:58:37.000Z",
+      "post_modified": "2026-12-19T11:30:24.000Z",
       "cve_ids": [
         "CVE-2026-151754"
       ],
@@ -319,7 +319,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-145717-f5-big-ip-apm-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-17T08:30:48.000Z",
+      "post_modified": "2026-12-19T11:30:31.000Z",
       "cve_ids": [
         "CVE-2026-145717"
       ],
@@ -373,7 +373,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-131530-cisco-secure-email-gateway-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-18T11:31:20.000Z",
+      "post_modified": "2026-12-19T11:30:57.000Z",
       "cve_ids": [
         "CVE-2026-131530"
       ],
@@ -427,7 +427,7 @@
       "alert_url": "https://cyber-threat.net/cve-2026-142748-nemesiis-aspnet-iis-exploited/",
       "published_date": "2026-12-16",
       "last_updated": "2026-12-16",
-      "post_modified": "2026-12-18T11:31:07.000Z",
+      "post_modified": "2026-12-19T11:30:45.000Z",
       "cve_ids": [
         "CVE-2026-142748"
       ],
