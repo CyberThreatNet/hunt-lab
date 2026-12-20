@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--ef9431f6-daaf-53a7-8912-b8cedaaad2b8",
+  "id": "bundle--50990ac2-d103-5f9d-b574-97c7d5036165",
   "objects": [
     {
       "type": "identity",
@@ -32,7 +32,7 @@
       "spec_version": "2.1",
       "id": "report--50f36f57-7acc-5eee-9aa3-b010e6cfe80d",
       "created": "2026-12-18T14:58:37.000Z",
-      "modified": "2026-12-19T11:30:24.000Z",
+      "modified": "2026-12-20T11:30:22.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Barracuda ESG zero-day CVE-2026-151754 exploited for root: patch now",
       "published": "2026-12-18T14:58:37.000Z",
@@ -172,7 +172,7 @@
       "spec_version": "2.1",
       "id": "report--4784bed7-6b85-5e96-bbe3-fc1efe321b49",
       "created": "2026-12-16T13:06:26.000Z",
-      "modified": "2026-12-18T11:30:57.000Z",
+      "modified": "2026-12-20T11:30:43.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-145693: Exchange OWA flaw exploited, no patch yet",
       "published": "2026-12-16T13:06:26.000Z",
@@ -209,7 +209,7 @@
       "spec_version": "2.1",
       "id": "report--2f8254ff-94b1-563e-a772-cb98af6822fe",
       "created": "2026-12-16T13:06:17.000Z",
-      "modified": "2026-12-19T11:30:31.000Z",
+      "modified": "2026-12-20T11:30:30.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-145717: F5 BIG-IP APM flaw exploited for code execution",
       "published": "2026-12-16T13:06:17.000Z",
