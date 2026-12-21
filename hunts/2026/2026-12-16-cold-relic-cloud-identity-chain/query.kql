@@ -1,4 +1,4 @@
-// Cyber-Threat.net Hunt Lab, 18 January 2027. MIT licence.
+// Cyber-Threat.net Hunt Lab, 16 December 2026. MIT licence.
 // COLD RELIC chained cloud identity compromise: MFA fatigue, OAuth abuse, Customer Takeout, bulk cloud download, and passkey persistence across resets. Draft for review: untested against a live tenant.
 
 // ATT&CK Technique: T1621 - Multi-Factor Authentication Request Generation

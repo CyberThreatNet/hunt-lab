@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Hunt ID** | 2026-12-16-cold-relic-cloud-identity-chain |
-| **Date** | 18 January 2027 |
+| **Date** | 16 December 2026 |
 | **Status** | Experimental |
 | **Platforms** | Google Workspace (Admin audit logs, Drive logs, OAuth logs); Microsoft Entra ID (SigninLogs, AuditLogs); Microsoft 365 (CloudAppEvents, OfficeActivity); Microsoft Sentinel; Splunk |
 | **ATT&CK** | T1621 Multi-Factor Authentication Request Generation; T1098.005 Account Manipulation: Device Registration; T1114.002 Email Collection: Remote Email Collection; T1528 Steal Application Access Token; T1119 Automated Collection; T1530 Data from Cloud Storage; T1087.004 Account Discovery: Cloud Account; T1562.008 Impair Defenses: Disable or Modify Cloud Logs/Alerts; T1083 File and Directory Discovery; T1552.001 Unsecured Credentials: Credentials In Files |
