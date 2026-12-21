@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--50990ac2-d103-5f9d-b574-97c7d5036165",
+  "id": "bundle--0430c1f4-24d1-59fa-94eb-960edf455354",
   "objects": [
     {
       "type": "identity",
@@ -30,9 +30,52 @@
     {
       "type": "report",
       "spec_version": "2.1",
+      "id": "report--bded6690-58c4-5754-af2a-f4dbb1537fbf",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Mitel MiCollab: eight exploited flaws hit CISA KEV, patch now",
+      "published": "2026-12-21T08:40:28.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--316eb65b-a6df-5512-96b5-445fbb19d832",
+        "vulnerability--5b762014-37f8-5350-9011-d798095c21a5",
+        "vulnerability--c80f28f2-98f9-52ff-8925-b854031e4926",
+        "vulnerability--e70fde60-5efa-51ed-a4b3-06a10e66f46a",
+        "vulnerability--1840a026-fdfe-574a-8185-44d9bee89de8",
+        "vulnerability--1b6c0cbb-7212-5430-b29a-32e7059c9af4",
+        "vulnerability--e8fd0f8e-3637-5621-8f34-0d5279e70d30",
+        "vulnerability--e73f01e1-e583-52b8-aded-2a3bc2bd56f1"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/mitel-micollab-eight-exploited-flaws-misa-2026-0015/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
       "id": "report--50f36f57-7acc-5eee-9aa3-b010e6cfe80d",
       "created": "2026-12-18T14:58:37.000Z",
-      "modified": "2026-12-20T11:30:22.000Z",
+      "modified": "2026-12-21T08:30:21.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Barracuda ESG zero-day CVE-2026-151754 exploited for root: patch now",
       "published": "2026-12-18T14:58:37.000Z",
@@ -47,6 +90,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/barracuda-esg-cve-2026-151754-exploited-root/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
@@ -172,7 +220,7 @@
       "spec_version": "2.1",
       "id": "report--4784bed7-6b85-5e96-bbe3-fc1efe321b49",
       "created": "2026-12-16T13:06:26.000Z",
-      "modified": "2026-12-20T11:30:43.000Z",
+      "modified": "2026-12-21T08:30:28.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-145693: Exchange OWA flaw exploited, no patch yet",
       "published": "2026-12-16T13:06:26.000Z",
@@ -283,7 +331,7 @@
       "spec_version": "2.1",
       "id": "report--ff682299-95ad-52cb-96c3-0ce2adde5b1c",
       "created": "2026-12-16T13:05:53.000Z",
-      "modified": "2026-12-19T11:30:45.000Z",
+      "modified": "2026-12-21T08:30:43.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-142748: NemesIIS ASP.NET flaw under mass attack",
       "published": "2026-12-16T13:05:53.000Z",
@@ -2892,7 +2940,7 @@
       "spec_version": "2.1",
       "id": "report--0229d192-31ec-5110-baba-21b3e5929b47",
       "created": "2026-11-02T16:16:17.000Z",
-      "modified": "2026-11-30T16:43:50.000Z",
+      "modified": "2026-12-21T06:17:09.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "LXD and MicroCloud flaw lets attackers pose as trusted clients",
       "published": "2026-11-02T16:16:17.000Z",
@@ -6982,6 +7030,116 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--1b6c0cbb-7212-5430-b29a-32e7059c9af4",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-146857",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-146857"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--e8fd0f8e-3637-5621-8f34-0d5279e70d30",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-146859",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-146859"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--316eb65b-a6df-5512-96b5-445fbb19d832",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-146868",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-146868"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--e73f01e1-e583-52b8-aded-2a3bc2bd56f1",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-146879",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-146879"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--5b762014-37f8-5350-9011-d798095c21a5",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-146888",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-146888"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--b50da323-585d-57f5-ac71-c26d7885fac3",
       "created": "2026-12-18T14:58:37.000Z",
       "modified": "2026-12-18T14:58:37.000Z",
@@ -6995,6 +7153,72 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--e70fde60-5efa-51ed-a4b3-06a10e66f46a",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-155111",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-155111"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--c80f28f2-98f9-52ff-8925-b854031e4926",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-155112",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-155112"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--1840a026-fdfe-574a-8185-44d9bee89de8",
+      "created": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-21T08:40:28.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-155117",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-155117"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
         }
       ],
       "object_marking_refs": [
