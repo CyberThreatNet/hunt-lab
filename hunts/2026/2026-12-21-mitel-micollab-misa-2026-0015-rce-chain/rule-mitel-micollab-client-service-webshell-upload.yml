@@ -1,0 +1,53 @@
+title: Mitel MiCollab Client Service Web Shell Upload via Unrestricted File Upload
+id: a3f1c7e2-9b4d-4e8a-b6c5-d2f0a1e3b4c5
+status: experimental
+description: >
+  Detects the creation of suspicious files in web-accessible directories on Mitel
+  MiCollab Client Service hosts, consistent with exploitation of CVE-2026-146868
+  (CWE-434, Unrestricted Upload of File with Dangerous Type). An authenticated
+  attacker can upload arbitrary files leading to remote code execution in the
+  context of the web server. This rule looks for web shell artefacts such as
+  .jsp, .jspx, .war, .php, .asp, .aspx, .ashx, .cer, .cdxml or .config files
+  written to application or web content paths outside normal software update
+  activity.
+references:
+  - https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-146868
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-21
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1505.003
+  - cve.2026-146868
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_target:
+    TargetFilename|contains:
+      - '/opt/mitel/micollab/'
+      - '/var/www/'
+      - '/usr/share/tomcat/webapps/'
+      - '/usr/local/mitel/'
+  selection_extension:
+    TargetFilename|endswith:
+      - '.jsp'
+      - '.jspx'
+      - '.war'
+      - '.php'
+      - '.asp'
+      - '.aspx'
+      - '.ashx'
+      - '.cer'
+      - '.cdxml'
+  filter_known:
+    TargetFilename|contains:
+      - '/opt/mitel/micollab/updates/'
+      - '/opt/mitel/micollab/patches/'
+  condition: selection_target and selection_extension and not filter_known
+falsepositives:
+  - Legitimate MiCollab software update or patch deployment (filter by known update paths).
+  - Administrator-initiated web application deployment during change windows.
+level: high

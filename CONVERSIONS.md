@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 159 of 323 | 164 |
-| Sentinel ASIM (KQL) | 158 of 323 | 165 |
-| Splunk (SPL) | 323 of 323 | 0 |
-| Elastic (ES&#124;QL or EQL) | 142 of 323 | 181 |
+| Defender XDR (KQL) | 163 of 330 | 167 |
+| Sentinel ASIM (KQL) | 164 of 330 | 166 |
+| Splunk (SPL) | 330 of 330 | 0 |
+| Elastic (ES&#124;QL or EQL) | 146 of 330 | 184 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 159 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 163 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 17 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 125 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 158 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 248 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 129 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 164 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 255 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 75 rules
 
 ## Conversions not produced
@@ -539,3 +539,10 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/rule-xo-empty-token-cookie.yml` | category:webserver | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: c-cookie. |
 | `hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/rule-xo-empty-token-cookie.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (c-cookie: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
 | `hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441/rule-gs1900-outbound-tftp.yml` | product:linux category:network_connection service:firewall | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (DestinationPort: not mapped by pipelines/ecs-process-creation.yml for logsource category network_connection) |
+| `hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (c-uri, cs-method: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-fwbcgi-path-traversal.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-fwbcgi-path-traversal.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (c-uri: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml` | category:webserver | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: cs-uri-stem. |
+| `hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (cs-uri-query, cs-uri-stem, sc-status: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |

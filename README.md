@@ -406,6 +406,17 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469](hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/) | CVE-2026-133469 | Yes | 2026-11-25 | 2026-11-28 | Unknown | 0.33324 | 98.44 | 2026-12-16 (KEV catalogue 2026.12.15) |
 | [2026-12-16-zyxel-gs1900-cve-2026-107441](hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441/) | CVE-2026-7273 | Yes | 2026-09-21 | 2026-09-24 | Unknown | 0.01480 | 75.18 | 2026-12-16 (KEV catalogue 2026.12.15) |
 | [2026-12-16-zyxel-gs1900-cve-2026-107441](hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441/) | CVE-2026-107441 | No | – | – | – | 0.00978 | 63.78 | 2026-12-16 (KEV catalogue 2026.12.15) |
+| [2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass](hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/) | CVE-2025-64446 | Yes | 2025-11-14 | 2025-11-21 | Unknown | 0.91999 | 99.82 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass](hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/) | CVE-2026-142383 | Yes | 2026-12-16 | 2026-12-19 | Unknown | 0.75921 | 99.54 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce](hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/) | CVE-2026-151754 | Yes | 2026-12-17 | 2026-12-20 | Unknown | 0.02784 | 87.15 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-146857 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.01649 | 77.83 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-146859 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.03403 | 89.49 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-146868 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.02095 | 82.68 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-146879 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.01572 | 76.75 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-146888 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.03068 | 88.34 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-155111 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.01642 | 77.74 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-155112 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.03215 | 88.86 | 2026-12-21 (KEV catalogue 2026.12.18) |
+| [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-155117 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.00601 | 50.36 | 2026-12-21 (KEV catalogue 2026.12.18) |
 
 <!-- kev-epss:end -->
 

@@ -1,0 +1,59 @@
+title: Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes
+id: b7e2d4f1-3a6c-4b9e-8f5a-c1d2e3f4a5b6
+status: experimental
+description: >
+  Detects suspicious child processes spawned by MiCollab Audio, Web and Video
+  Conferencing (AWV) web server processes, consistent with exploitation of
+  CVE-2026-146888, CVE-2026-155112, CVE-2026-146859 or CVE-2026-146857. These
+  vulnerabilities allow OS command injection through insufficient parameter
+  sanitisation in the AWV component. The rule monitors for web server or
+  application processes spawning shells, scripting interpreters, or tools
+  commonly used for post-exploitation such as bash, sh, python, perl, curl,
+  wget, nc, ncat, socat, or base64.
+references:
+  - https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-146888
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-155112
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-146859
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-146857
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-21
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.t1190
+  - attack.t1059
+  - cve.2026-146888
+  - cve.2026-155112
+  - cve.2026-146859
+  - cve.2026-146857
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentImage|contains:
+      - '/opt/mitel/micollab/awv/'
+      - '/opt/mitel/micollab/tomcat/'
+      - '/opt/mitel/micollab/apache/'
+      - '/opt/mitel/micollab/httpd/'
+  selection_child:
+    Image|endswith:
+      - '/bin/bash'
+      - '/bin/sh'
+      - '/bin/dash'
+      - '/usr/bin/python'
+      - '/usr/bin/python3'
+      - '/usr/bin/perl'
+      - '/usr/bin/curl'
+      - '/usr/bin/wget'
+      - '/usr/bin/nc'
+      - '/usr/bin/ncat'
+      - '/usr/bin/socat'
+      - '/usr/bin/base64'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Legitimate administrative tasks performed through the MiCollab management interface.
+  - Scheduled maintenance scripts executed by authorised operators.
+level: critical

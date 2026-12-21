@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 323,
- "rules_with_techniques": 318,
- "pack_count": 126,
+ "rule_count": 330,
+ "rules_with_techniques": 325,
+ "pack_count": 129,
  "technique_count": 123,
  "techniques": [
   {
@@ -97,10 +97,16 @@
      "file": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-fs-path-outside-project-root.yml",
      "title": "HTTP Request To Vite /@fs/ Path Outside The Project Root",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-fs-path-outside-project-root.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml",
+     "title": "FortiWeb Full Configuration Backup Download and Server Pool Modification",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml"
     }
    ],
    "packs": [
-    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce"
+    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass"
    ]
   },
   {
@@ -442,11 +448,17 @@
      "file": "hunts/2026/2026-11-16-bo-team-log4shell-vcenter/rule-pgcache-cron-hourly.yml",
      "title": "BO Team pgcache Script in cron.hourly",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-16-bo-team-log4shell-vcenter/rule-pgcache-cron-hourly.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml",
+     "title": "Barracuda ESG Post-Exploitation Persistence and Log Wipe Activity",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-30-cursor-marketplace-ssh-persistence",
-    "hunts/2026/2026-11-16-bo-team-log4shell-vcenter"
+    "hunts/2026/2026-11-16-bo-team-log4shell-vcenter",
+    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce"
    ]
   },
   {
@@ -636,6 +648,11 @@
      "file": "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-node-process-spawns-shell.yml",
      "title": "Shell Spawned By Node Process Running A Vite Dev Server",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce/rule-vite-node-process-spawns-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
+     "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
     }
    ],
    "packs": [
@@ -653,7 +670,8 @@
     "hunts/2026/2026-12-16-roller-cve-2026-129448",
     "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
     "hunts/2026/2026-12-16-siteguard-cve-2026-106931",
-    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce"
+    "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
    ]
   },
   {
@@ -863,6 +881,21 @@
      "file": "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml",
      "title": "PHP or Web-Server Account Spawns Command Interpreter",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce/rule-redcap-php-spawns-child-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml",
+     "title": "Barracuda ESG Post-Exploitation Persistence and Log Wipe Activity",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml",
+     "title": "Barracuda ESG Mail Log Web Endpoint Command Injection Attempt",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
+     "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
     }
    ],
    "packs": [
@@ -883,7 +916,9 @@
     "hunts/2026/2026-12-16-ghostscript-upload2shell-cve-2026-125396",
     "hunts/2026/2026-12-16-iot2050-node-red-cve-2026-58115",
     "hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
-    "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce"
+    "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
+    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
    ]
   },
   {
@@ -1046,12 +1081,18 @@
      "file": "hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer/rule-wfx-github-run-deleted.yml",
      "title": "GitHub Actions Workflow Run Deleted (wfx CI Stealer Cleanup)",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer/rule-wfx-github-run-deleted.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml",
+     "title": "Barracuda ESG Post-Exploitation Persistence and Log Wipe Activity",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-29-esxi-audit-log-gaps",
     "hunts/2026/2026-10-31-ghostaction-gheist",
-    "hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer"
+    "hunts/2026/2026-11-12-wfx-phantom-github-actions-stealer",
+    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce"
    ]
   },
   {
@@ -1446,11 +1487,17 @@
      "file": "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper/rule-cp-tsga-artefacts.yml",
      "title": "TSGA or TSProxy Artefacts on a Check Point Gateway",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper/rule-cp-tsga-artefacts.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml",
+     "title": "FortiWeb Full Configuration Backup Download and Server Pool Modification",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-28-beyondtrust-sawfly-bareclaw",
-    "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper"
+    "hunts/2026/2026-11-13-checkpoint-php2shell-tsga-wiper",
+    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass"
    ]
   },
   {
@@ -2630,6 +2677,21 @@
      "file": "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/rule-xo-empty-token-cookie.yml",
      "title": "Xen Orchestra Empty-Object Authentication Token Cookie",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469/rule-xo-empty-token-cookie.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-fwbcgi-path-traversal.yml",
+     "title": "FortiWeb fwbcgi Path Traversal Authentication Bypass Attempt",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-fwbcgi-path-traversal.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml",
+     "title": "Barracuda ESG Mail Log Web Endpoint Command Injection Attempt",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-mail-log-injection.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
+     "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
     }
    ],
    "packs": [
@@ -2709,7 +2771,10 @@
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
     "hunts/2026/2026-12-16-wsftp-cve-2026-84295",
-    "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469"
+    "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",
+    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
+    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
    ]
   },
   {
@@ -3318,6 +3383,11 @@
      "file": "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812/rule-wp-rocket-unexpected-php-file-drop.yml",
      "title": "Unexpected PHP File Created in WP Rocket Config or Uploads Directory",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wp-rocket-cve-2026-125812/rule-wp-rocket-unexpected-php-file-drop.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml",
+     "title": "Mitel MiCollab Client Service Web Shell Upload via Unrestricted File Upload",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml"
     }
    ],
    "packs": [
@@ -3335,7 +3405,8 @@
     "hunts/2026/2026-12-16-mitel-micollab-awv-webshell-ldap-pivot",
     "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
-    "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812"
+    "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
    ]
   },
   {
@@ -3742,6 +3813,11 @@
      "file": "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-connected-db-credential-access.yml",
      "title": "Metabase Connected Database Credential Access from Unexpected Source",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli/rule-metabase-connected-db-credential-access.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml",
+     "title": "FortiWeb Full Configuration Backup Download and Server Pool Modification",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml"
     }
    ],
    "packs": [
@@ -3749,7 +3825,8 @@
     "hunts/2026/2026-10-31-litellm-11070-startup-hooks",
     "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
     "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain",
-    "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli"
+    "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
+    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass"
    ]
   },
   {
@@ -4203,11 +4280,17 @@
      "file": "hunts/2026/2026-12-16-netskope-client-cve-2026-15707/rule-netskope-openssl-cnf-created.yml",
      "title": "OpenSSL Config File Created on Secondary Volume Root",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-netskope-client-cve-2026-15707/rule-netskope-openssl-cnf-created.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-npm-untrusted-config-privesc.yml",
+     "title": "Mitel MiCollab NuPoint Unified Messaging Untrusted Config File Modification",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-npm-untrusted-config-privesc.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-12-16-django4shell-cve-2026-124827",
-    "hunts/2026/2026-12-16-netskope-client-cve-2026-15707"
+    "hunts/2026/2026-12-16-netskope-client-cve-2026-15707",
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
    ]
   },
   {
@@ -5961,6 +6044,46 @@
     "T1048.003"
    ],
    "rules": 1
+  },
+  {
+   "pack": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
+   "title": "FortiWeb CVE-2026-142383 authentication bypass",
+   "writeups": [],
+   "techniques": [
+    "T1005",
+    "T1090",
+    "T1190",
+    "T1552.001"
+   ],
+   "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+   "title": "Barracuda ESG CVE-2026-151754 mail log command injection",
+   "writeups": [],
+   "techniques": [
+    "T1053.003",
+    "T1059.004",
+    "T1070",
+    "T1190"
+   ],
+   "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+   "title": "Mitel MiCollab MISA-2026-0015 exploited RCE chain",
+   "writeups": [],
+   "techniques": [
+    "T1059",
+    "T1059.004",
+    "T1190",
+    "T1505.003",
+    "T1574.007"
+   ],
+   "rules": 3
   }
  ]
 }
