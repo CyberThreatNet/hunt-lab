@@ -1,0 +1,15 @@
+// Cyber-Threat.net Hunt Lab, 21 December 2026. MIT licence.
+// Hunt ID: 2026-12-21-mitel-micollab-misa-2026-0015-rce-chain
+// Covers MISA-2026-0015 (17 December 2026), distinct from MISA-2026-0012.
+
+// Query 1: Detect web shell uploads to MiCollab Client Service (CVE-2026-146868)
+// Hypothesis: Attacker uploads a web shell via unrestricted file upload vulnerability.
+index=endpoint sourcetype=file_event
+(host="*micollab*" OR host="*client-service*")
+(source="*/opt/mitel/micollab/*" OR source="*/var/www/*" OR source="*/usr/share/tomcat/webapps/*")
+(file_name="*.jsp" OR file_name="*.jspx" OR file_name="*.war" OR file_name="*.php" OR file_name="*.asp" OR file_name="*.aspx" OR file_name="*.ashx" OR file_name="*.cer" OR file_name="*.cdxml")
+NOT (source="*/opt/mitel/micollab/updates/*" OR source="*/opt/mitel/micollab/patches/*")
+| table _time, host, source, file_name, sha256, process_name
+| sort - _time
+
+// Query 2: Detect suspicious child processes from AWV web

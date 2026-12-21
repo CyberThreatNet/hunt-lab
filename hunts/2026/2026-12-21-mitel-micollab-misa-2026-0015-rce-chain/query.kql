@@ -1,0 +1,56 @@
+// Cyber-Threat.net Hunt Lab, 21 December 2026. MIT licence.
+// Hunt ID: 2026-12-21-mitel-micollab-misa-2026-0015-rce-chain
+// Covers MISA-2026-0015 (17 December 2026), distinct from MISA-2026-0012.
+
+// Query 1: Detect web shell uploads to MiCollab Client Service (CVE-2026-146868)
+// Hypothesis: Attacker uploads a web shell via unrestricted file upload vulnerability.
+let startTime = datetime(2026-12-18);
+let endTime = datetime(2026-12-21);
+DeviceFileEvents
+| where TimeGenerated between (startTime .. endTime)
+| where FolderPath has_any ("/opt/mitel/micollab/", "/var/www/", "/usr/share/tomcat/webapps/")
+| where FileName endswith_any (".jsp", ".jspx", ".war", ".php", ".asp", ".aspx", ".ashx", ".cer", ".cdxml")
+| where not (FolderPath has_any ("/opt/mitel/micollab/updates/", "/opt/mitel/micollab/patches/"))
+| project TimeGenerated, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName
+| order by TimeGenerated desc
+
+// Query 2: Detect suspicious child processes from AWV web server (CVE-2026-146888, CVE-2026-155112, CVE-2026-146859, CVE-2026-146857)
+// Hypothesis: OS command injection in AWV component spawns shells or post-exploitation tools.
+let startTime = datetime(2026-12-18);
+let endTime = datetime(2026-12-21);
+DeviceProcessEvents
+| where TimeGenerated between (startTime .. endTime)
+| where tostring(FolderPath) has_any ("/opt/mitel/micollab/awv/", "/opt/mitel/micollab/tomcat/", "/opt/mitel/micollab/apache/")
+| where FileName in~ ("bash", "sh", "dash", "python", "python3", "perl", "curl", "wget", "nc", "ncat", "socat", "base64")
+| project TimeGenerated, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by TimeGenerated desc
+
+// Query 3: Detect NPM untrusted search path privilege escalation (CVE-2026-155117)
+// Hypothesis: Attacker places malicious config in NPM search path, then executes it for privilege escalation.
+let startTime = datetime(2026-12-18);
+let endTime = datetime(2026-12-21);
+let configWrites = DeviceFileEvents
+| where TimeGenerated between (startTime .. endTime)
+| where FolderPath has_any ("/opt/mitel/npm/config/", "/var/mitel/npm/", "/usr/local/npm/")
+| project TimeGenerated, DeviceName, FolderPath, FileName, Operation;
+let suspiciousExec = DeviceProcessEvents
+| where TimeGenerated between (startTime .. endTime)
+| where FileName startswith "/tmp/" or FileName startswith "/var/tmp/" or FileName startswith "/dev/shm/"
+| project TimeGenerated, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName;
+configWrites
+| join kind=inner suspiciousExec on DeviceName
+| where TimeGenerated1 < TimeGenerated2
+| project TimeGenerated1, TimeGenerated2, DeviceName, FolderPath, FileName, ProcessCommandLine
+| order by TimeGenerated2 desc
+
+// Query 4: Detect conference metadata access via hard-coded credentials (CVE-2026-146879)
+// Hypothesis: Unauthenticated attacker uses embedded service account credentials to access conferencing functionality.
+let startTime = datetime(2026-12-18);
+let endTime = datetime(2026-12-21);
+let knownServiceAccounts = dynamic(["svc_micollab", "svc_awv", "svc_npm", "micollab_service", "awv_service"]);
+OfficeActivity
+| where TimeGenerated between (startTime .. endTime)
+| where UserId in (knownServiceAccounts)
+| where not (ClientIP has_any ("10.", "172.16.", "172.17.", "172.18.", "172.19.", "172.20.", "172.21.", "172.22.", "172.23.", "172.24.", "172.25.", "172.26.", "172.27.", "172.28.", "172.29.", "172.30.", "172.31.", "192.168."))
+| project TimeGenerated, UserId, ClientIP, Operation, Workload, ItemName
+| order by TimeGenerated desc

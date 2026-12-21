@@ -1,0 +1,51 @@
+title: Mitel MiCollab NuPoint Unified Messaging Untrusted Config File Modification
+id: c9d3e5f2-7a1b-4c8e-a6f5-b2c3d4e5f6a7
+status: experimental
+description: >
+  Detects unexpected creation or modification of configuration files in Mitel
+  MiCollab NuPoint Unified Messaging (NPM) directories, consistent with
+  untrusted search path privilege escalation in CVE-2026-155117 (CWE-426). An
+  authenticated local attacker can drop or alter configuration files searched
+  by the NPM service to execute arbitrary commands with elevated privileges.
+references:
+  - https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-155117
+author: Cyber-Threat.net Hunt Lab
+date: 2026-12-21
+tags:
+  - attack.privilege-escalation
+  - attack.t1574.007
+  - cve.2026-155117
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_npm_config:
+    TargetFilename|startswith:
+      - '/opt/mitel/npm/config/'
+      - '/var/mitel/npm/'
+      - '/usr/local/npm/'
+  selection_config_ext:
+    TargetFilename|endswith:
+      - '.conf'
+      - '.cfg'
+      - '.ini'
+      - '.properties'
+      - '.sh'
+      - '.xml'
+      - '.yml'
+      - '.yaml'
+  filter_pkg_mgmt:
+    Image|endswith:
+      - '/rpm'
+      - '/yum'
+      - '/dnf'
+      - '/dpkg'
+      - '/apt'
+      - '/apt-get'
+  condition: selection_npm_config and selection_config_ext and not filter_pkg_mgmt
+falsepositives:
+  - Legitimate NPM configuration updates performed by Mitel-approved tooling outside package managers.
+  - Automated configuration management deploying validated config files.
+level: high
