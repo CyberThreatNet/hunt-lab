@@ -8,7 +8,7 @@ description: |
 references:
     - https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-formerly-coldriver-unc4057
 author: Cyber-Threat.net Hunt Lab
-date: 2027-01-18
+date: 2026-12-16
 tags:
     - attack.collection
     - attack.t1119
