@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--0430c1f4-24d1-59fa-94eb-960edf455354",
+  "id": "bundle--eeb7ba72-3658-525e-b01e-171b0c73bfb5",
   "objects": [
     {
       "type": "identity",
@@ -32,7 +32,7 @@
       "spec_version": "2.1",
       "id": "report--bded6690-58c4-5754-af2a-f4dbb1537fbf",
       "created": "2026-12-21T08:40:28.000Z",
-      "modified": "2026-12-21T08:40:28.000Z",
+      "modified": "2026-12-22T11:30:30.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Mitel MiCollab: eight exploited flaws hit CISA KEV, patch now",
       "published": "2026-12-21T08:40:28.000Z",
@@ -220,7 +220,7 @@
       "spec_version": "2.1",
       "id": "report--4784bed7-6b85-5e96-bbe3-fc1efe321b49",
       "created": "2026-12-16T13:06:26.000Z",
-      "modified": "2026-12-21T08:30:28.000Z",
+      "modified": "2026-12-22T11:30:53.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-145693: Exchange OWA flaw exploited, no patch yet",
       "published": "2026-12-16T13:06:26.000Z",
@@ -294,7 +294,7 @@
       "spec_version": "2.1",
       "id": "report--ca874f1c-e411-5d91-8c07-f508de07788b",
       "created": "2026-12-16T13:06:08.000Z",
-      "modified": "2026-12-19T11:30:57.000Z",
+      "modified": "2026-12-22T11:31:04.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-131530: Cisco Email Gateway flaw exploited for root",
       "published": "2026-12-16T13:06:08.000Z",
@@ -331,7 +331,7 @@
       "spec_version": "2.1",
       "id": "report--ff682299-95ad-52cb-96c3-0ce2adde5b1c",
       "created": "2026-12-16T13:05:53.000Z",
-      "modified": "2026-12-21T08:30:43.000Z",
+      "modified": "2026-12-22T11:30:37.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-142748: NemesIIS ASP.NET flaw under mass attack",
       "published": "2026-12-16T13:05:53.000Z",
