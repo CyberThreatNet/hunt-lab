@@ -419,6 +419,7 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-21-mitel-micollab-misa-2026-0015-rce-chain](hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/) | CVE-2026-155117 | Yes | 2026-12-18 | 2026-12-21 | Unknown | 0.00570 | 48.65 | 2026-12-23 (KEV catalogue 2026.12.22) |
 | [2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe](hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/) | CVE-2026-152070 | Yes | 2026-12-18 | 2027-01-01 | Unknown | 0.01000 | 64.63 | 2026-12-23 (KEV catalogue 2026.12.22) |
 | [2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe](hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/) | CVE-2026-152079 | Yes | 2026-12-18 | 2027-01-01 | Unknown | 0.03462 | 89.68 | 2026-12-23 (KEV catalogue 2026.12.22) |
+| [2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce](hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/) | CVE-2026-138442 | Yes | 2026-12-22 | 2026-12-25 | Unknown | 0.01582 | 76.93 | 2026-12-23 (KEV catalogue 2026.12.22) |
 
 <!-- kev-epss:end -->
 

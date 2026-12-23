@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**ServiceNow AI Platform CVE-2026-138442 (23 December 2026)**
+- `hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/`
+- Two Sigma rules for the exploited unsafe reflection flaw in the ServiceNow AI Platform: a ServiceNow Java or Glide parent process that starts a shell, interpreter, download tool or encoding tool, and credential or configuration file reads, cron jobs and SSH key changes started by that parent. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`.
+- Status: experimental, untested.
+
 **Acronis Backup plugin for cPanel and WHM CVE-2026-152070 and CVE-2026-152079 (22 December 2026)**
 - `hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/`
 - Two Sigma rules for the exploited local privilege escalation flaws in the Acronis Backup plugin for cPanel and WHM: plugin commands that start a shell, interpreter or download tool, and backup pre or post commands and API client changes that can be used for persistence. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`. The KEV and EPSS context for every hunt was refreshed on 23 December 2026.
