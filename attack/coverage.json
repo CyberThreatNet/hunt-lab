@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 332,
- "rules_with_techniques": 327,
- "pack_count": 130,
+ "rule_count": 334,
+ "rules_with_techniques": 329,
+ "pack_count": 131,
  "technique_count": 124,
  "techniques": [
   {
@@ -473,12 +473,18 @@
      "file": "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml",
      "title": "Barracuda ESG Post-Exploitation Persistence and Log Wipe Activity",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce/rule-barracuda-esg-appliance-persistence-log-wipe.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml",
+     "title": "ServiceNow AI Platform Post-Exploit Credential Harvesting and Persistence",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-30-cursor-marketplace-ssh-persistence",
     "hunts/2026/2026-11-16-bo-team-log4shell-vcenter",
-    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce"
+    "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
    ]
   },
   {
@@ -921,6 +927,16 @@
      "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml",
      "title": "Acronis cPanel Backup Plugin Suspicious Child Process Spawn",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml",
+     "title": "ServiceNow AI Platform Java Sandbox Escape Shell Spawn",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml",
+     "title": "ServiceNow AI Platform Post-Exploit Credential Harvesting and Persistence",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml"
     }
    ],
    "packs": [
@@ -944,7 +960,8 @@
     "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
-    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
    ]
   },
   {
@@ -2730,6 +2747,11 @@
      "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
      "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml",
+     "title": "ServiceNow AI Platform Java Sandbox Escape Shell Spawn",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml"
     }
    ],
    "packs": [
@@ -2812,7 +2834,8 @@
     "hunts/2026/2026-12-16-xen-orchestra-vsa-2026-062-cve-2026-133469",
     "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
-    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
    ]
   },
   {
@@ -3856,6 +3879,11 @@
      "file": "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml",
      "title": "FortiWeb Full Configuration Backup Download and Server Pool Modification",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass/rule-fortiweb-config-backup-download.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml",
+     "title": "ServiceNow AI Platform Post-Exploit Credential Harvesting and Persistence",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml"
     }
    ],
    "packs": [
@@ -3864,7 +3892,8 @@
     "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
     "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain",
     "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
-    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass"
+    "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
    ]
   },
   {
@@ -6133,6 +6162,19 @@
     "T1059.004",
     "T1068",
     "T1078"
+   ],
+   "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+   "title": "ServiceNow AI Platform CVE-2026-138442 unsafe reflection RCE",
+   "writeups": [],
+   "techniques": [
+    "T1053.003",
+    "T1059.004",
+    "T1190",
+    "T1552.001"
    ],
    "rules": 2
   }
