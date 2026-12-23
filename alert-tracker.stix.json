@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--a37fede6-14a2-5bdf-8ca2-3874de240bff",
+  "id": "bundle--03d1a65f-811a-5f2e-b7e7-2b6b9b50a0ba",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,73 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--35cbf24a-ca43-535b-b028-f537c0139de5",
+      "created": "2026-12-23T13:47:37.000Z",
+      "modified": "2026-12-23T13:47:37.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Apple iOS zero-day CVE-2026-145459 exploited: update and triage now",
+      "published": "2026-12-23T13:47:37.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--d1c8daf7-8beb-57f9-8caf-13248fd27c52"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/apple-ios-cve-2026-145459-mobilebackup-zero-day-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--49e23439-ce24-53ed-876e-7b4c57bb167b",
+      "created": "2026-12-23T13:47:19.000Z",
+      "modified": "2026-12-23T13:47:19.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "ServiceNow AI Platform zero-day CVE-2026-138442 exploited: patch now",
+      "published": "2026-12-23T13:47:19.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--01363d02-474d-5e9b-879b-40b041cae8fa"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/servicenow-ai-platform-cve-2026-138442-exploited/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -6942,6 +7009,28 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--01363d02-474d-5e9b-879b-40b041cae8fa",
+      "created": "2026-12-23T13:47:19.000Z",
+      "modified": "2026-12-23T13:47:19.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-138442",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-138442"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--da24948a-22a2-5a5d-83b2-56e69b1f3fde",
       "created": "2026-12-16T23:11:56.000Z",
       "modified": "2026-12-16T23:11:56.000Z",
@@ -6977,6 +7066,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--d1c8daf7-8beb-57f9-8caf-13248fd27c52",
+      "created": "2026-12-23T13:47:37.000Z",
+      "modified": "2026-12-23T13:47:37.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-145459",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-145459"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
         }
       ],
       "object_marking_refs": [
