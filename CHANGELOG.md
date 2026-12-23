@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Acronis Backup plugin for cPanel and WHM CVE-2026-152070 and CVE-2026-152079 (22 December 2026)**
+- `hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/`
+- Two Sigma rules for the exploited local privilege escalation flaws in the Acronis Backup plugin for cPanel and WHM: plugin commands that start a shell, interpreter or download tool, and backup pre or post commands and API client changes that can be used for persistence. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`. The KEV and EPSS context for every hunt was refreshed on 23 December 2026.
+- Status: experimental, untested.
+
 **ATT&CK coverage map (1 December 2026)**
 - `scripts/attack_coverage.py` reads the `attack.t` tags on every Sigma rule and writes `attack/coverage.json` and `attack/README.md`: each MITRE ATT&CK technique the rules cover, grouped by tactic, with the rules and hunt packs behind it.
 - `attack/attack-techniques.json`: a compact copy of the ATT&CK Enterprise technique names (v20.1); refresh with `--refresh-techniques`.
