@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--5699cdd6-e1d3-5621-b434-49ac2adef04f",
+  "id": "bundle--a37fede6-14a2-5bdf-8ca2-3874de240bff",
   "objects": [
     {
       "type": "identity",
@@ -331,7 +331,7 @@
       "spec_version": "2.1",
       "id": "report--ff682299-95ad-52cb-96c3-0ce2adde5b1c",
       "created": "2026-12-16T13:05:53.000Z",
-      "modified": "2026-12-22T11:30:37.000Z",
+      "modified": "2026-12-23T11:30:21.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "CVE-2026-142748: NemesIIS ASP.NET flaw under mass attack",
       "published": "2026-12-16T13:05:53.000Z",
