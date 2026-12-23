@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 163 of 330 | 167 |
-| Sentinel ASIM (KQL) | 164 of 330 | 166 |
-| Splunk (SPL) | 330 of 330 | 0 |
-| Elastic (ES&#124;QL or EQL) | 146 of 330 | 184 |
+| Defender XDR (KQL) | 165 of 332 | 167 |
+| Sentinel ASIM (KQL) | 166 of 332 | 166 |
+| Splunk (SPL) | 332 of 332 | 0 |
+| Elastic (ES&#124;QL or EQL) | 148 of 332 | 184 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 163 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 165 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 17 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 129 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 164 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 255 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 131 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 166 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 257 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 75 rules
 
 ## Conversions not produced

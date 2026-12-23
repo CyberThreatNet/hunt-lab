@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 330,
- "rules_with_techniques": 325,
- "pack_count": 129,
- "technique_count": 123,
+ "rule_count": 332,
+ "rules_with_techniques": 327,
+ "pack_count": 130,
+ "technique_count": 124,
  "techniques": [
   {
    "id": "T1003",
@@ -427,6 +427,26 @@
    ],
    "packs": [
     "hunts/2026/2026-12-16-zyxel-gs1900-cve-2026-107441"
+   ]
+  },
+  {
+   "id": "T1053",
+   "name": "Scheduled Task/Job",
+   "url": "https://attack.mitre.org/techniques/T1053/",
+   "tactics": [
+    "execution",
+    "persistence",
+    "privilege-escalation"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml",
+     "title": "Acronis cPanel Backup Protection Plan Tampering or Unexpected Pre/Post Commands",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
    ]
   },
   {
@@ -896,6 +916,11 @@
      "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
      "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml",
+     "title": "Acronis cPanel Backup Plugin Suspicious Child Process Spawn",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml"
     }
    ],
    "packs": [
@@ -918,7 +943,8 @@
     "hunts/2026/2026-12-16-langflow-mcp-auth-bypass",
     "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
-    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
    ]
   },
   {
@@ -1043,6 +1069,11 @@
      "file": "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406/rule-conductor-root-process-anomaly.yml",
      "title": "Unexpected Root Process on Juniper Conductor Host",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406/rule-conductor-root-process-anomaly.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml",
+     "title": "Acronis cPanel Backup Plugin Suspicious Child Process Spawn",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-plugin-command-injection.yml"
     }
    ],
    "packs": [
@@ -1051,7 +1082,8 @@
     "hunts/2026/2026-12-16-emperador-systemkiller-byovd",
     "hunts/2026/2026-12-16-glibc-output-charset-cve-2026-136270",
     "hunts/2026/2026-12-16-netskope-client-cve-2026-15707",
-    "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406"
+    "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
    ]
   },
   {
@@ -1312,6 +1344,11 @@
      "file": "hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover/rule-okta-mfa-factor-reset-all.yml",
      "title": "Okta All MFA Factors Reset For User",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover/rule-okta-mfa-factor-reset-all.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml",
+     "title": "Acronis cPanel Backup Protection Plan Tampering or Unexpected Pre/Post Commands",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml"
     }
    ],
    "packs": [
@@ -1322,7 +1359,8 @@
     "hunts/2026/2026-11-07-sonicwall-sslvpn-saml-bypass",
     "hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
     "hunts/2026/2026-12-16-f5-ai-guardrails-ssrf-cve-2026-144435",
-    "hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover"
+    "hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover",
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
    ]
   },
   {
@@ -6084,6 +6122,19 @@
     "T1574.007"
    ],
    "rules": 3
+  },
+  {
+   "pack": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+   "title": "Acronis cPanel plugin CVE-2026-152070 and CVE-2026-152079 LPE",
+   "writeups": [],
+   "techniques": [
+    "T1053",
+    "T1059.004",
+    "T1068",
+    "T1078"
+   ],
+   "rules": 2
   }
  ]
 }
