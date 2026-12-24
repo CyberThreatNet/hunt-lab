@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 334,
- "rules_with_techniques": 329,
- "pack_count": 131,
+ "rule_count": 338,
+ "rules_with_techniques": 333,
+ "pack_count": 132,
  "technique_count": 124,
  "techniques": [
   {
@@ -937,6 +937,11 @@
      "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml",
      "title": "ServiceNow AI Platform Post-Exploit Credential Harvesting and Persistence",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-shell-spawned-from-wizard-cgi.yml",
+     "title": "Shell Or Interpreter Started From The Movable Type mt-wizard.cgi Process",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-shell-spawned-from-wizard-cgi.yml"
     }
    ],
    "packs": [
@@ -961,7 +966,8 @@
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
     "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
-    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+    "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection"
    ]
   },
   {
@@ -2752,6 +2758,16 @@
      "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml",
      "title": "ServiceNow AI Platform Java Sandbox Escape Shell Spawn",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-java-sandbox-escape-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-any-request.yml",
+     "title": "Any Request To The Movable Type Installation Wizard mt-wizard.cgi",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-any-request.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml",
+     "title": "Movable Type mt-wizard.cgi Request Carrying Command Injection Characters",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml"
     }
    ],
    "packs": [
@@ -2835,7 +2851,8 @@
     "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
-    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+    "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection"
    ]
   },
   {
@@ -3449,6 +3466,11 @@
      "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml",
      "title": "Mitel MiCollab Client Service Web Shell Upload via Unrestricted File Upload",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-new-script-file-in-install-dir.yml",
+     "title": "New Script File Created Under A Movable Type Installation Directory",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-new-script-file-in-install-dir.yml"
     }
    ],
    "packs": [
@@ -3467,7 +3489,8 @@
     "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
-    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+    "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection"
    ]
   },
   {
@@ -6177,6 +6200,18 @@
     "T1552.001"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
+   "title": "Movable Type and PowerCMS CVE-2026-125615 mt-wizard.cgi command injection RCE",
+   "writeups": [],
+   "techniques": [
+    "T1059.004",
+    "T1190",
+    "T1505.003"
+   ],
+   "rules": 4
   }
  ]
 }
