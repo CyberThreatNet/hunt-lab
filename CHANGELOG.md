@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Movable Type and PowerCMS CVE-2026-125615 (24 December 2026)**
+- `hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/`
+- Four Sigma rules for the exploited OS command injection flaw in the Movable Type and PowerCMS installation wizard mt-wizard.cgi: any request to mt-wizard.cgi, requests to it that carry command characters, shells or tools started by the mt-wizard.cgi process, and new script files under a Movable Type folder. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`. The KEV and EPSS context for every hunt was refreshed on 24 December 2026.
+- Status: experimental, untested.
+
 **ServiceNow AI Platform CVE-2026-138442 (23 December 2026)**
 - `hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/`
 - Two Sigma rules for the exploited unsafe reflection flaw in the ServiceNow AI Platform: a ServiceNow Java or Glide parent process that starts a shell, interpreter, download tool or encoding tool, and credential or configuration file reads, cron jobs and SSH key changes started by that parent. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`.
