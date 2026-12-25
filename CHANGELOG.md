@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Added `hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli` (Quantum CatDV Server CVE-2026-156441 missing authentication admin account creation and CVE-2026-156442 SQL injection file write; CISA KEV added 23 December 2026, due 26 December 2026).
+
 All notable changes to this repository are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hunts are listed by publication date.

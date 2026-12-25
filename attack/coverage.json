@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 334,
- "rules_with_techniques": 329,
- "pack_count": 131,
+ "rule_count": 338,
+ "rules_with_techniques": 333,
+ "pack_count": 132,
  "technique_count": 124,
  "techniques": [
   {
@@ -793,6 +793,11 @@
      "file": "hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml",
      "title": "WS_FTP Service Process Spawns Command Interpreter",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-wsftp-cve-2026-84295/rule-wsftp-service-spawns-shell.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-windows.yml",
+     "title": "Shell Or Tool Spawned By Quantum CatDV Java Process On Windows",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-windows.yml"
     }
    ],
    "packs": [
@@ -802,7 +807,8 @@
     "hunts/2026/2026-12-16-idunno-anticsrf-cve-2026-131914",
     "hunts/2026/2026-12-16-iis2bleed-httpsys-cve-2026-145705",
     "hunts/2026/2026-12-16-itsm-deserialization-cve-2026-126124",
-    "hunts/2026/2026-12-16-wsftp-cve-2026-84295"
+    "hunts/2026/2026-12-16-wsftp-cve-2026-84295",
+    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli"
    ]
   },
   {
@@ -937,6 +943,11 @@
      "file": "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml",
      "title": "ServiceNow AI Platform Post-Exploit Credential Harvesting and Persistence",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce/rule-servicenow-post-exploit-recon-persistence.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-linux.yml",
+     "title": "Shell Or Tool Spawned By Quantum CatDV Java Process On Linux",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-linux.yml"
     }
    ],
    "packs": [
@@ -961,7 +972,8 @@
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
     "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
-    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce"
+    "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
+    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli"
    ]
   },
   {
@@ -3449,6 +3461,16 @@
      "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml",
      "title": "Mitel MiCollab Client Service Web Shell Upload via Unrestricted File Upload",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-client-service-webshell-upload.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-linux.yml",
+     "title": "Executable Or Script Written By CatDV Or MySQL Process On Linux",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-linux.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-windows.yml",
+     "title": "Executable Or Script Written By CatDV Or MySQL Process On Windows",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-windows.yml"
     }
    ],
    "packs": [
@@ -3467,7 +3489,8 @@
     "hunts/2026/2026-12-16-redcap-cve-2026-90817-public-survey-rce",
     "hunts/2026/2026-12-16-wordpress-upgrade-window-rce",
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
-    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli"
    ]
   },
   {
@@ -6177,6 +6200,18 @@
     "T1552.001"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
+   "title": "Quantum CatDV CVE-2026-156441 and CVE-2026-156442 chain",
+   "writeups": [],
+   "techniques": [
+    "T1059.003",
+    "T1059.004",
+    "T1505.003"
+   ],
+   "rules": 4
   }
  ]
 }
