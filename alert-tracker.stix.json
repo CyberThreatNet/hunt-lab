@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--0f035469-290a-5f2b-b6d4-63d2dd1558e8",
+  "id": "bundle--e9c544c7-0c4e-5aac-b799-9d3099512259",
   "objects": [
     {
       "type": "identity",
@@ -32,7 +32,7 @@
       "spec_version": "2.1",
       "id": "report--35cbf24a-ca43-535b-b028-f537c0139de5",
       "created": "2026-12-23T13:47:37.000Z",
-      "modified": "2026-12-24T08:30:11.000Z",
+      "modified": "2026-12-25T11:30:20.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Apple iOS zero-day CVE-2026-145459 exploited: update and triage now",
       "published": "2026-12-23T13:47:37.000Z",
