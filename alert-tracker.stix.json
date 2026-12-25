@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--e9c544c7-0c4e-5aac-b799-9d3099512259",
+  "id": "bundle--715fd9aa-9103-5ec2-bd6f-244958dec317",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,72 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--2d412194-4c20-5a8d-a21f-37dd7473e8d1",
+      "created": "2026-12-25T16:44:07.000Z",
+      "modified": "2026-12-25T16:44:07.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Debian anacron backdoor runs code as root: check your Linux versions",
+      "published": "2026-12-25T16:44:07.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--b79282cb-27b3-555f-bc5e-74c8ce9ccd12"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/debian-anacron-backdoor-cve-2026-159651-check-versions/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--c45dcce4-4c38-5a74-9254-00e0ea4b870f",
+      "created": "2026-12-25T16:43:54.000Z",
+      "modified": "2026-12-25T16:43:54.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Quantum CatDV zero-days exploited: CISA sets 26 December deadline",
+      "published": "2026-12-25T16:43:54.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--c8be9bfe-dd95-5340-8693-728c3547f1ee",
+        "vulnerability--42046aee-518a-54e0-9320-cf4117a2a5bb"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/quantum-catdv-zero-days-exploited-cisa-kev-deadline/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -7330,6 +7396,72 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--c8be9bfe-dd95-5340-8693-728c3547f1ee",
+      "created": "2026-12-25T16:43:54.000Z",
+      "modified": "2026-12-25T16:43:54.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-156441",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-156441"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--42046aee-518a-54e0-9320-cf4117a2a5bb",
+      "created": "2026-12-25T16:43:54.000Z",
+      "modified": "2026-12-25T16:43:54.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-156442",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-156442"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--b79282cb-27b3-555f-bc5e-74c8ce9ccd12",
+      "created": "2026-12-25T16:44:07.000Z",
+      "modified": "2026-12-25T16:44:07.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-159651",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-159651"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159651"
         }
       ],
       "object_marking_refs": [
