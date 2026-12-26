@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--62eb6f93-34b1-512b-942b-7e29d89ad207",
+  "id": "bundle--432f38a4-3f59-5614-aaa3-c8de2221f3d5",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,66 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--4140bbce-4c8e-53ba-ba88-169599a6a0a4",
+      "created": "2026-12-26T16:30:00.000Z",
+      "modified": "2026-12-26T16:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Drupal Core JSON:API flaw CVE-2026-154269 exploited in attacks",
+      "published": "2026-12-26T16:30:00.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--017940f4-05ed-5f40-b98d-5027cec2d269"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/drupal-core-jsonapi-flaw-cve-2026-154269-exploited/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--a20c9fb6-9aa7-5d07-b183-555c0d9ccf22",
+      "created": "2026-12-26T12:30:00.000Z",
+      "modified": "2026-12-26T12:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "PaperCut NG and MF zero-days exploited: block internet access now",
+      "published": "2026-12-26T12:30:00.000Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/papercut-ng-mf-ai-zero-day-exploited-block-access/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated"
+      ]
     },
     {
       "type": "report",
@@ -7411,6 +7471,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--017940f4-05ed-5f40-b98d-5027cec2d269",
+      "created": "2026-12-26T16:30:00.000Z",
+      "modified": "2026-12-26T16:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-154269",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-154269"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
         }
       ],
       "object_marking_refs": [
