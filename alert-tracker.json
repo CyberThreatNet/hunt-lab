@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-25T17:18:48Z",
-  "data_sha256": "3b9b2ac5620edaced4373c83f345b07e5ae3f8883d85d38a7a53d7905b771623",
+  "generated_at": "2026-12-26T11:18:42Z",
+  "data_sha256": "25a972f5ffdfe3562ebd510ae77e7ed9a445c32a23c4d1358770072fccc42b2a",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -18,8 +18,71 @@
     "cisa_kev_date_released": "2026-12-23T17:48:01.4745Z",
     "hunt_lab": "https://github.com/CyberThreatNet/hunt-lab"
   },
-  "row_count": 121,
+  "row_count": 122,
   "rows": [
+    {
+      "id": "ctnet-alert-2802",
+      "alert_post_id": 2802,
+      "title": "Acronis cPanel plugin flaws exploited: patch before 1 January",
+      "alert_url": "https://cyber-threat.net/acronis-cpanel-backup-plugin-flaws-exploited-cisa-kev/",
+      "published_date": "2026-12-26",
+      "last_updated": "",
+      "post_modified": "2026-12-26T08:30:00.000Z",
+      "cve_ids": [
+        "CVE-2026-152070",
+        "CVE-2026-152079"
+      ],
+      "vendor_product": "",
+      "kev_vendor": [
+        "Acronis"
+      ],
+      "kev_product": [
+        "Acronis Backup"
+      ],
+      "severity": "Unrated",
+      "severity_note": "",
+      "status": "",
+      "exploited": true,
+      "exploited_sources": [
+        "cisa_kev"
+      ],
+      "in_kev": true,
+      "kev": [
+        {
+          "cve": "CVE-2026-152070",
+          "in_kev": true,
+          "date_added": "2026-12-18",
+          "due_date": "2027-01-01",
+          "ransomware_use": "Unknown",
+          "vendor": "Acronis",
+          "product": "Acronis Backup"
+        },
+        {
+          "cve": "CVE-2026-152079",
+          "in_kev": true,
+          "date_added": "2026-12-18",
+          "due_date": "2027-01-01",
+          "ransomware_use": "Unknown",
+          "vendor": "Acronis",
+          "product": "Acronis Backup"
+        }
+      ],
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2027-01-01",
+      "kev_ransomware_use": "Unknown",
+      "kev_catalogue_version": "2026.12.23",
+      "affected_versions": "",
+      "fixed_versions": "",
+      "hunt_packs": [
+        {
+          "name": "2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
+    },
     {
       "id": "ctnet-alert-2729",
       "alert_post_id": 2729,

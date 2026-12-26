@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--715fd9aa-9103-5ec2-bd6f-244958dec317",
+  "id": "bundle--14930c7f-2fb9-5b5b-a2fb-dc2e10f167b0",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,43 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--4cb12219-cb70-5c1d-854f-474f77c2fed1",
+      "created": "2026-12-26T08:30:00.000Z",
+      "modified": "2026-12-26T08:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Acronis cPanel plugin flaws exploited: patch before 1 January",
+      "published": "2026-12-26T08:30:00.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--86d76397-63c2-5717-a7e4-488adffe0276",
+        "vulnerability--066392df-cd62-58d5-a31f-264111e9ceb9"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/acronis-cpanel-backup-plugin-flaws-exploited-cisa-kev/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -7330,6 +7367,50 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--86d76397-63c2-5717-a7e4-488adffe0276",
+      "created": "2026-12-26T08:30:00.000Z",
+      "modified": "2026-12-26T08:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-152070",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-152070"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--066392df-cd62-58d5-a31f-264111e9ceb9",
+      "created": "2026-12-26T08:30:00.000Z",
+      "modified": "2026-12-26T08:30:00.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-152079",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-152079"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
         }
       ],
       "object_marking_refs": [
