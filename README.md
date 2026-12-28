@@ -21,6 +21,7 @@ Repository: <https://github.com/CyberThreatNet/hunt-lab>
 
 | Date | Hunt | CVE | ATT&CK | Write-up | Folder |
 |---|---|---|---|---|---|
+| 2026-12-28 | Forgejo Actions CVE-2026-159194 (exploited): pull request creation and workflow runs with secrets | CVE-2026-159194 | T1190, T1078, T1552, T1059 | In review | [2026-12-28-forgejo-actions-cve-2026-159194-secret-theft](hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/) |
 | 2026-12-11 | Microsoft IIS CVE-2026-105519 (exploited, out-of-band fix): path equivalence requests, anonymous access to protected paths and exposure check | CVE-2026-105519 | T1190 | In review | [`2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth`](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) |
 | 2026-12-10 | Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748: IIS worker process abuse, web log traces and machineKey theft | CVE-2026-142748 | T1190, T1059.003, T1505.003, T1082, T1552.004, T1564.012 | In review | [`2026-12-10-nemesiis-iis-aspnet-cve-2026-142748`](hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/) |
 | 2026-12-03 | INC Ransom and WhiteArmor: intrusions at service providers and manufacturers | n/a (context: CVE-2026-15409, CVE-2026-15410) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | In review | [`2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt`](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) |
@@ -114,6 +115,7 @@ hunt-lab/
 
 | Date | Hunt | ATT&CK | Status |
 |---|---|---|---|
+| 2026-12-28 | [Forgejo Actions CVE-2026-159194 (exploited): pull request creation and workflow runs with secrets](hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/) | T1190, T1078, T1552, T1059 | Experimental, draft, untested |
 | 2026-12-11 | [Microsoft IIS CVE-2026-105519 (exploited, out-of-band fix): path equivalence requests, anonymous access to protected paths and exposure check](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) | T1190 | Experimental, draft, untested |
 | 2026-12-10 | [Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748: IIS worker process abuse, web log traces and machineKey theft](hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/) | T1190, T1059.003, T1505.003, T1082, T1552.004, T1564.012 | Experimental, draft, untested |
 | 2026-12-03 | [INC Ransom and WhiteArmor: intrusions at service providers and manufacturers](hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/) | T1190, T1133, T1078, T1136, T1569.002, T1036.005, T1685, T1003.003, T1074, T1560.001, T1567.002, T1537, T1530, T1213 | Experimental, draft, untested |
@@ -423,6 +425,7 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection](hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/) | CVE-2026-125615 | Yes | 2026-12-23 | 2026-12-26 | Unknown | 0.82460 | 99.68 | 2026-12-25 (KEV catalogue 2026.12.23) |
 | [2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli](hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/) | CVE-2026-156441 | Yes | 2026-12-23 | 2026-12-26 | Unknown | 0.01404 | 74.18 | 2026-12-25 (KEV catalogue 2026.12.23) |
 | [2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli](hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/) | CVE-2026-156442 | Yes | 2026-12-23 | 2026-12-26 | Unknown | 0.00868 | 60.73 | 2026-12-25 (KEV catalogue 2026.12.23) |
+| [2026-12-28-forgejo-actions-cve-2026-159194-secret-theft](hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/) | CVE-2026-159194 | No | – | – | – | 0.00917 | 62.05 | 2026-12-28 (KEV catalogue 2026.12.23) |
 
 <!-- kev-epss:end -->
 

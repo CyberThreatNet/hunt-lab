@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Forgejo Actions CVE-2026-159194 (28 December 2026)**
+- hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/
+- Two Sigma rules, Sentinel KQL, Splunk SPL and SQL queries for SQLite, PostgreSQL and MySQL to hunt for Forgejo pull requests and workflow runs linked to secret theft.
+- Status: experimental, untested.
+
 **Movable Type and PowerCMS CVE-2026-125615 (24 December 2026)**
 - `hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/`
 - Four Sigma rules for the exploited OS command injection flaw in the Movable Type and PowerCMS installation wizard mt-wizard.cgi: any request to mt-wizard.cgi, requests to it that carry command characters, shells or tools started by the mt-wizard.cgi process, and new script files under a Movable Type folder. Hand-written KQL and SPL, plus generated SIEM queries in `queries/`. The KEV and EPSS context for every hunt was refreshed on 24 December 2026.

@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 173 of 342 | 169 |
-| Sentinel ASIM (KQL) | 174 of 342 | 168 |
-| Splunk (SPL) | 342 of 342 | 0 |
-| Elastic (ES&#124;QL or EQL) | 156 of 342 | 186 |
+| Defender XDR (KQL) | 173 of 344 | 171 |
+| Sentinel ASIM (KQL) | 176 of 344 | 168 |
+| Splunk (SPL) | 344 of 344 | 0 |
+| Elastic (ES&#124;QL or EQL) | 156 of 344 | 188 |
 
 Pipelines used for the converted queries:
 
 - Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 173 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 17 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 139 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 174 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 265 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 176 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 267 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 77 rules
 
 ## Conversions not produced
@@ -552,3 +552,7 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml` | category:webserver | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: cs-uri-stem. |
 | `hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (cs-uri-query, cs-uri-stem: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml` | product:forgejo category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml` | product:forgejo category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: regex not usable on Elastic (c-uri&#124;re '^/api/v1/repos/[^/?]+/[^/?]+/pulls/?([?].*)?$': $ anchor; ^ anchor) |
+| `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml` | product:forgejo category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml` | product:forgejo category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: regex not usable on Elastic (c-uri&#124;re '^/api/v1/repos/[^/?]+/[^/?]+/pulls/?([?].*)?$': $ anchor; ^ anchor) |
