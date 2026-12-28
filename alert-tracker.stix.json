@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--d03a8f12-30e6-5c64-a5fc-5c012dfd162a",
+  "id": "bundle--6098e087-c4e6-50fa-a447-3909f5aeb2c2",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,35 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--a2153a0d-69a2-567c-a292-dda82da19896",
+      "created": "2026-12-28T08:40:40.000Z",
+      "modified": "2026-12-28T08:40:40.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "HaloPSA Halo2Shell zero-day PoC public: patch self-hosted now",
+      "published": "2026-12-28T08:40:40.000Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/halopsa-halo2shell-zero-day-poc-patch-self-hosted/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated"
+      ]
     },
     {
       "type": "report",
