@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 342,
- "rules_with_techniques": 337,
- "pack_count": 133,
+ "rule_count": 344,
+ "rules_with_techniques": 339,
+ "pack_count": 134,
  "technique_count": 124,
  "techniques": [
   {
@@ -2780,6 +2780,16 @@
      "file": "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml",
      "title": "Movable Type mt-wizard.cgi Request Carrying Command Injection Characters",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection/rule-movable-type-mt-wizard-cgi-command-injection-request.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml",
+     "title": "Forgejo Successful Pull Request Creation Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml",
+     "title": "Forgejo Rejected Pull Request Creation Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml"
     }
    ],
    "packs": [
@@ -2864,7 +2874,8 @@
     "hunts/2026/2026-12-18-barracuda-esg-cve-2026-151754-mail-log-rce",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
     "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
-    "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection"
+    "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
+    "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft"
    ]
   },
   {
@@ -3876,11 +3887,22 @@
      "file": "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-vmdir-privileged-op-unexpected-source.yml",
      "title": "Privileged vmdir Directory Operation From Unexpected Source",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass/rule-vmware-vcenter-vmdir-privileged-op-unexpected-source.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml",
+     "title": "Forgejo Successful Pull Request Creation Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml",
+     "title": "Forgejo Rejected Pull Request Creation Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-29-cisco-sdwan-keydrift",
-    "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass"
+    "hunts/2026/2026-12-16-vmware-vcenter-cve-2026-123903-vmdir-auth-bypass",
+    "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft"
    ]
   },
   {
@@ -6247,6 +6269,17 @@
     "T1505.003"
    ],
    "rules": 4
+  },
+  {
+   "pack": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft",
+   "title": "Forgejo Actions CVE-2026-159194 secret theft",
+   "writeups": [],
+   "techniques": [
+    "T1190",
+    "T1552"
+   ],
+   "rules": 2
   }
  ]
 }

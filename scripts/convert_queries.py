@@ -150,6 +150,16 @@ def build():
                 except Exception as exc:  # noqa: BLE001 - any back end failure is recorded, not fatal
                     reasons.append(f"`{label}`: {first_line(exc)}")
                     continue
+                logsource = rule.get('logsource') or {}
+                if platform == 'sentinel' and logsource.get('category') == 'webserver' and logsource.get('product') == 'forgejo':
+                    # ASIM HttpStatusCode is a string alias available only through imWebSession.
+                    # Url may be a full URL or a path.
+                    if not query.startswith('imWebSession' + chr(10)):
+                        raise SystemExit(f'unexpected Sentinel conversion for {rel}')
+                    query = re.sub(r'\bHttpStatusCode\s*(==|=~)\s*"?(\d+)"?', r'toint(HttpStatusCode) == \2', query)
+                    normalise = '''| extend Url = tostring(split(tostring(split(Url, "?")[0]), "#")[0])
+| extend Url = iff(Url matches regex @"^https?://", extract(@"^https?://[^/]+(/.*)$", 1, Url), Url)'''
+                    query = 'imWebSession' + chr(10) + normalise + chr(10) + query[len('imWebSession') + 1:]
                 header = [
                     f"{rule.get('title', rule_path.stem)}",
                     f"Sigma rule: {rel} (id {rule.get('id', 'none')})",
