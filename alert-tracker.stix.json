@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--fc81a40f-5fdc-50b1-b2c4-958f40846946",
+  "id": "bundle--c26661d5-ac6d-59ab-8f01-da2760d8a853",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,78 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--d1abb39a-0514-5475-a575-873d18c617f0",
+      "created": "2026-12-30T12:52:12.000Z",
+      "modified": "2026-12-30T12:52:13.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Citrix CEM cloud breach: rotate every stored credential now",
+      "published": "2026-12-30T12:52:12.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--f5f9f90a-a6b0-5b26-ac7c-4a80a42d8259"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/citrix-cem-cloud-breach-rotate-credentials/",
+          "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-axis1-soap-fault-reflection-cve-2026-90436",
+          "description": "Hunt pack"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-16-ncentral-4everable2shell",
+          "description": "Hunt pack"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--852a00cc-c22f-5a6e-8202-0c6929695567",
+      "created": "2026-12-30T12:51:05.000Z",
+      "modified": "2026-12-30T12:51:05.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "SonicWall SMA1000 flaw now exploited, says CISA",
+      "published": "2026-12-30T12:51:05.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--bf8b10c6-f197-5c9d-a3c8-a4d3cc29bf9c"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/sonicwall-sma1000-cve-2026-152654-alert/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -61,7 +133,7 @@
       "spec_version": "2.1",
       "id": "report--4140bbce-4c8e-53ba-ba88-169599a6a0a4",
       "created": "2026-12-26T16:30:00.000Z",
-      "modified": "2026-12-27T11:30:50.000Z",
+      "modified": "2026-12-30T16:46:50.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Drupal Core JSON:API flaw CVE-2026-154269 exploited in attacks",
       "published": "2026-12-26T16:30:00.000Z",
@@ -82,7 +154,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -92,9 +164,9 @@
       "spec_version": "2.1",
       "id": "report--a20c9fb6-9aa7-5d07-b183-555c0d9ccf22",
       "created": "2026-12-26T12:30:00.000Z",
-      "modified": "2026-12-27T11:30:31.000Z",
+      "modified": "2026-12-30T13:01:58.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
-      "name": "PaperCut NG and MF zero-days exploited: block internet access now",
+      "name": "PaperCut NG and MF zero-days exploited: install the fixes now",
       "published": "2026-12-26T12:30:00.000Z",
       "report_types": [
         "threat-report"
@@ -121,7 +193,7 @@
       "spec_version": "2.1",
       "id": "report--4cb12219-cb70-5c1d-854f-474f77c2fed1",
       "created": "2026-12-26T08:30:00.000Z",
-      "modified": "2026-12-26T11:30:39.000Z",
+      "modified": "2026-12-30T16:46:42.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Acronis cPanel plugin flaws exploited: patch before 1 January",
       "published": "2026-12-26T08:30:00.000Z",
@@ -148,7 +220,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:high",
         "exploited",
         "cisa-kev"
       ]
@@ -158,7 +230,7 @@
       "spec_version": "2.1",
       "id": "report--2d412194-4c20-5a8d-a21f-37dd7473e8d1",
       "created": "2026-12-25T16:44:07.000Z",
-      "modified": "2026-12-27T11:31:02.000Z",
+      "modified": "2026-12-30T16:46:36.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Debian anacron backdoor runs code as root: check your Linux versions",
       "published": "2026-12-25T16:44:07.000Z",
@@ -187,7 +259,7 @@
       "spec_version": "2.1",
       "id": "report--c45dcce4-4c38-5a74-9254-00e0ea4b870f",
       "created": "2026-12-25T16:43:54.000Z",
-      "modified": "2026-12-26T11:30:52.000Z",
+      "modified": "2026-12-30T16:48:14.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Quantum CatDV zero-days exploited: CISA sets 26 December deadline",
       "published": "2026-12-25T16:43:54.000Z",
@@ -214,7 +286,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -224,7 +296,7 @@
       "spec_version": "2.1",
       "id": "report--35cbf24a-ca43-535b-b028-f537c0139de5",
       "created": "2026-12-23T13:47:37.000Z",
-      "modified": "2026-12-25T11:30:20.000Z",
+      "modified": "2026-12-30T16:48:08.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Apple iOS zero-day CVE-2026-145459 exploited: update and triage now",
       "published": "2026-12-23T13:47:37.000Z",
@@ -245,7 +317,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:high",
         "exploited",
         "cisa-kev"
       ]
@@ -255,7 +327,7 @@
       "spec_version": "2.1",
       "id": "report--49e23439-ce24-53ed-876e-7b4c57bb167b",
       "created": "2026-12-23T13:47:19.000Z",
-      "modified": "2026-12-24T08:30:19.000Z",
+      "modified": "2026-12-30T16:46:30.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "ServiceNow AI Platform zero-day CVE-2026-138442 exploited: patch now",
       "published": "2026-12-23T13:47:19.000Z",
@@ -281,7 +353,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -291,7 +363,7 @@
       "spec_version": "2.1",
       "id": "report--bded6690-58c4-5754-af2a-f4dbb1537fbf",
       "created": "2026-12-21T08:40:28.000Z",
-      "modified": "2026-12-22T11:30:30.000Z",
+      "modified": "2026-12-30T16:46:23.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Mitel MiCollab: eight exploited flaws hit CISA KEV, patch now",
       "published": "2026-12-21T08:40:28.000Z",
@@ -324,7 +396,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -334,7 +406,7 @@
       "spec_version": "2.1",
       "id": "report--50f36f57-7acc-5eee-9aa3-b010e6cfe80d",
       "created": "2026-12-18T14:58:37.000Z",
-      "modified": "2026-12-21T08:30:21.000Z",
+      "modified": "2026-12-30T16:46:17.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Barracuda ESG zero-day CVE-2026-151754 exploited for root: patch now",
       "published": "2026-12-18T14:58:37.000Z",
@@ -360,7 +432,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -370,7 +442,7 @@
       "spec_version": "2.1",
       "id": "report--f78bfed9-2202-5081-b56e-62bffc6cda05",
       "created": "2026-12-16T23:54:26.000Z",
-      "modified": "2026-12-18T11:30:25.000Z",
+      "modified": "2026-12-30T16:46:08.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Cisco ASA and FTD flaw exploited: CVSS 10.0, patch now",
       "published": "2026-12-16T23:54:26.000Z",
@@ -395,7 +467,7 @@
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
       "labels": [
-        "severity:unrated",
+        "severity:critical",
         "exploited",
         "cisa-kev"
       ]
@@ -627,7 +699,7 @@
       "spec_version": "2.1",
       "id": "report--cbfb37b0-d91b-586b-9f56-321cbccdaedf",
       "created": "2026-12-04T16:26:40.000Z",
-      "modified": "2026-12-07T08:32:22.000Z",
+      "modified": "2026-12-30T16:45:58.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "TeamCity CVE-2026-136858 exploited a day after disclosure",
       "published": "2026-12-04T16:26:40.000Z",
@@ -701,7 +773,7 @@
       "spec_version": "2.1",
       "id": "report--c86c2c91-08df-5053-b932-ae0538b01939",
       "created": "2026-12-04T16:24:50.000Z",
-      "modified": "2026-12-07T08:48:04.000Z",
+      "modified": "2026-12-30T16:45:47.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Veeam Service Provider Console flaws patched in August now exploited",
       "published": "2026-12-04T16:24:50.000Z",
@@ -1686,7 +1758,7 @@
       "spec_version": "2.1",
       "id": "report--4cc2d8a2-15c2-531c-adf8-d9769af9ff99",
       "created": "2026-11-17T16:24:59.000Z",
-      "modified": "2026-12-05T17:54:51.000Z",
+      "modified": "2026-12-30T16:48:00.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "NoisyTCP CVE-2026-99288: patch Linux hosts against remote crash",
       "published": "2026-11-17T16:24:59.000Z",
@@ -1711,7 +1783,7 @@
       "object_marking_refs": [
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
-      "description": "Linux kernel (NoisyTCP). Debian has fixes; Ubuntu and RHEL had not shipped fixes when checked; SUSE mixed, no announcement.; No exploitation reported. Not in CISA KEV (2026.11.13). Debian fixed; Ubuntu and RHEL unfixed when checked; SUSE mixed, no security announcement.",
+      "description": "Linux kernel (NoisyTCP). Debian has fixes; Ubuntu and RHEL had not shipped fixes when checked; SUSE mixed, no announcement.; No exploitation reported. Not in CISA KEV (2026.12.30). Debian, RHEL 8/9/10 and Ubuntu fixed kernels available; most OpenShift RHCOS images fixed; SUSE not rechecked.",
       "labels": [
         "severity:unrated"
       ]
@@ -2227,7 +2299,7 @@
       "spec_version": "2.1",
       "id": "report--b3aaf7d9-c353-5993-ba14-f364d268db56",
       "created": "2026-11-11T10:24:38.000Z",
-      "modified": "2026-12-07T09:55:38.000Z",
+      "modified": "2026-12-30T16:44:04.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "SAP November 2026 patch day: four CVSS 10.0 NetWeaver flaws",
       "published": "2026-11-11T10:24:38.000Z",
@@ -2250,7 +2322,7 @@
       "object_marking_refs": [
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
-      "description": "SAP NetWeaver AS ABAP, SAP Web Dispatcher, SAP Gateway; Patch available. Not known to be exploited.",
+      "description": "SAP NetWeaver AS ABAP, SAP Web Dispatcher, SAP Gateway; Patch available. CVE-2026-120017 in CISA KEV since 16 December 2026.",
       "labels": [
         "severity:critical",
         "exploited",
@@ -3465,7 +3537,7 @@
       "spec_version": "2.1",
       "id": "report--1402b7a2-6354-5255-9e87-39071c06feda",
       "created": "2026-10-30T08:57:57.000Z",
-      "modified": "2026-12-07T08:53:52.000Z",
+      "modified": "2026-12-30T16:45:20.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Linux CVE-2026-98432: research PoC shows unauth remote root",
       "published": "2026-10-30T08:57:57.000Z",
@@ -3495,7 +3567,7 @@
       "spec_version": "2.1",
       "id": "report--34697570-aba9-5c7f-b0da-1416b713d06f",
       "created": "2026-10-30T08:57:24.000Z",
-      "modified": "2026-11-29T22:24:16.000Z",
+      "modified": "2026-12-30T16:47:41.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Binance incident: TRM says $6.36bn theft linked to North Korea",
       "published": "2026-10-30T08:57:24.000Z",
@@ -3703,7 +3775,7 @@
       "spec_version": "2.1",
       "id": "report--553be617-32d0-5a32-901b-744966ed93aa",
       "created": "2026-10-29T09:02:18.000Z",
-      "modified": "2026-12-07T08:50:18.000Z",
+      "modified": "2026-12-30T16:47:33.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "EDK II PXE pre-boot RCE: restrict network boot now",
       "published": "2026-10-29T09:02:18.000Z",
@@ -3728,7 +3800,7 @@
       "object_marking_refs": [
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
-      "description": "TianoCore EDK II (NetworkPkg/UefiPxeBcDxe); OEM UEFI/BIOS derived from EDK II; Patch pending. Not known exploited",
+      "description": "TianoCore EDK II (NetworkPkg/UefiPxeBcDxe); OEM UEFI/BIOS derived from EDK II; Fix in upstream stable release edk2-stable202611 (23 November 2026); OEM firmware pending. Not known exploited",
       "labels": [
         "severity:critical"
       ]
@@ -3854,7 +3926,7 @@
       "spec_version": "2.1",
       "id": "report--9415f260-9502-5b87-9e94-093b5c311309",
       "created": "2026-10-28T20:20:00.000Z",
-      "modified": "2026-12-07T08:54:01.000Z",
+      "modified": "2026-12-30T16:47:23.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Chrome 156: FileSystem RCE outside the sandbox (CVE-2026-118306)",
       "published": "2026-10-28T20:20:00.000Z",
@@ -4161,7 +4233,7 @@
       "spec_version": "2.1",
       "id": "report--936c5a30-ff8d-5736-a08c-ca93171565f8",
       "created": "2026-10-26T13:24:50.000Z",
-      "modified": "2026-11-29T22:25:26.000Z",
+      "modified": "2026-12-30T16:44:52.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Node2Shell (CVE-2026-111497): patch Node.js, .NET and anything else that decodes Brotli",
       "published": "2026-10-26T13:24:50.000Z",
@@ -7500,6 +7572,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--bf8b10c6-f197-5c9d-a3c8-a4d3cc29bf9c",
+      "created": "2026-12-30T12:51:05.000Z",
+      "modified": "2026-12-30T12:51:05.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-152654",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-152654"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
         }
       ],
       "object_marking_refs": [
