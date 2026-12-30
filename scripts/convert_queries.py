@@ -78,7 +78,9 @@ def convert(rule_path, target, pipelines):
             # ProcessName maps to ActingProcessName, the process that performed the operation.
             new_item = ProcessingItem(
                 identifier="hunt_lab_sentinel_file_event_image",
-                transformation=FieldMappingTransformation({"Image": "ProcessName"}),
+                transformation=FieldMappingTransformation(
+                    {"Image": "ProcessName", "TargetFilename": "TargetFilePath"}
+                ),
                 rule_conditions=[RuleProcessingStateCondition(key="query_table", val="imFileEvent")],
             )
             anchor_index = None

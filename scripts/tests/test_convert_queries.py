@@ -162,5 +162,68 @@ class TestConvertQueries(unittest.TestCase):
             self.assertEqual(actual, expected)
 
 
+class SentinelFileEventMappingTests(unittest.TestCase):
+    def test_target_filename_maps_to_target_file_path_with_image(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            rule_path = _write_rule(
+                tmpdir,
+                "file_event.yml",
+                {"category": "file_event", "product": "linux"},
+                {"Image|endswith": "/bin/sh", "TargetFilename|contains": "/srv/example/"},
+            )
+            out = convert(rule_path, "kusto", ["sentinel_asim"])
+            self.assertIn("imFileEvent", out)
+            self.assertIn('ActingProcessName endswith "/bin/sh"', out)
+            self.assertIn('TargetFilePath contains "/srv/example/"', out)
+            self.assertNotIn("TargetFilePath endswith", out)
+            self.assertNotIn("TargetFileName contains", out)
+
+    def test_file_name_field_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            rule_path = _write_rule(
+                tmpdir,
+                "file_name.yml",
+                {"category": "file_event", "product": "linux"},
+                {"FileName": "example.txt", "TargetFilename": "/tmp/example"},
+            )
+            out = convert(rule_path, "kusto", ["sentinel_asim"])
+            self.assertIn("FileName", out)
+            self.assertIn("TargetFilePath", out)
+            self.assertNotIn("TargetFileName", out)
+
+    def test_other_platforms_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            rule_path = _write_rule(
+                tmpdir,
+                "file_event.yml",
+                {"category": "file_event", "product": "linux"},
+                {"Image|endswith": "/bin/sh", "TargetFilename|contains": "/srv/example/"},
+            )
+            cases = [
+                ("kusto", ["microsoft_xdr"]),
+                ("splunk", None),
+                ("esql", ["pipelines/ecs-process-creation.yml"]),
+            ]
+            for target, pipelines in cases:
+                with self.subTest(target=target):
+                    self.assertEqual(
+                        convert(rule_path, target, pipelines),
+                        _stock_convert(rule_path, target, pipelines),
+                    )
+
+    def test_non_file_event_sentinel_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            rule_path = _write_rule(
+                tmpdir,
+                "process_creation.yml",
+                {"category": "process_creation", "product": "windows"},
+                {"Image|endswith": "\\cmd.exe"},
+            )
+            self.assertEqual(
+                convert(rule_path, "kusto", ["sentinel_asim"]),
+                _stock_convert(rule_path, "kusto", ["sentinel_asim"]),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -131,6 +131,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 **Sentinel ASIM file-event process mapping (30 December 2026)**
 - Fixed generated Microsoft Sentinel file-event queries that mapped Sigma `Image` to `TargetFilePath`, the file acted upon. They now use `ActingProcessName`, the process that performed the operation. Regenerated 15 affected queries and added regression tests. Other platforms are unchanged. Not run against live Sentinel data.
+- Also fixed generated Microsoft Sentinel file-event queries that mapped Sigma `TargetFilename` to `TargetFileName`, which ASIM defines as the file name without a path. Sigma `TargetFilename` is a full path, so it now maps to `TargetFilePath`. `Image` still maps to `ActingProcessName`, and the two remappings do not chain or collide. All 58 generated Sentinel file-event queries use `TargetFilename` and change field names: 52 compare a path with the old field, and 6 test only file names or extensions using `endswith` or `contains`, which work on full paths. Sigma rules are unchanged. All 15 previously changed queries are among the 58, and 11 of those 15 were among the 52 path-checking queries. Not run against live Sentinel data.
 
 
 **SCKit partner-access Sigma identifiers (20 November 2026)**
