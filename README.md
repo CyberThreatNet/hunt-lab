@@ -426,6 +426,8 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli](hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/) | CVE-2026-156441 | Yes | 2026-12-23 | 2026-12-26 | Unknown | 0.01404 | 74.18 | 2026-12-25 (KEV catalogue 2026.12.23) |
 | [2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli](hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/) | CVE-2026-156442 | Yes | 2026-12-23 | 2026-12-26 | Unknown | 0.00868 | 60.73 | 2026-12-25 (KEV catalogue 2026.12.23) |
 | [2026-12-28-forgejo-actions-cve-2026-159194-secret-theft](hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/) | CVE-2026-159194 | No | – | – | – | 0.00917 | 62.05 | 2026-12-28 (KEV catalogue 2026.12.23) |
+| [2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce](hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/) | CVE-2020-15175 | Yes | 2026-12-29 | 2027-01-01 | Unknown | 0.69859 | 99.40 | 2026-12-30 (KEV catalogue 2026.12.29) |
+| [2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce](hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/) | CVE-2026-52728 | Yes | 2026-12-29 | 2027-01-01 | Unknown | 0.00685 | 54.23 | 2026-12-30 (KEV catalogue 2026.12.29) |
 
 <!-- kev-epss:end -->
 

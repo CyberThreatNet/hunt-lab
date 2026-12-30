@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 173 of 344 | 171 |
-| Sentinel ASIM (KQL) | 176 of 344 | 168 |
-| Splunk (SPL) | 344 of 344 | 0 |
-| Elastic (ES&#124;QL or EQL) | 156 of 344 | 188 |
+| Defender XDR (KQL) | 175 of 348 | 173 |
+| Sentinel ASIM (KQL) | 180 of 348 | 168 |
+| Splunk (SPL) | 348 of 348 | 0 |
+| Elastic (ES&#124;QL or EQL) | 158 of 348 | 190 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 173 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 175 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 17 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 139 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 176 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 267 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 141 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 180 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 271 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 77 rules
 
 ## Conversions not produced
@@ -556,3 +556,7 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-created.yml` | product:forgejo category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: regex not usable on Elastic (c-uri&#124;re '^/api/v1/repos/[^/?]+/[^/?]+/pulls/?([?].*)?$': $ anchor; ^ anchor) |
 | `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml` | product:forgejo category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml` | product:forgejo category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: regex not usable on Elastic (c-uri&#124;re '^/api/v1/repos/[^/?]+/[^/?]+/pulls/?([?].*)?$': $ anchor; ^ anchor) |
+| `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url, cs-method: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |

@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 344,
- "rules_with_techniques": 339,
- "pack_count": 134,
- "technique_count": 124,
+ "rule_count": 348,
+ "rules_with_techniques": 343,
+ "pack_count": 135,
+ "technique_count": 125,
  "techniques": [
   {
    "id": "T1003",
@@ -953,6 +953,11 @@
      "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-linux.yml",
      "title": "Shell Or Tool Spawned By Quantum CatDV Java Process On Linux",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-shell-spawned-from-java-linux.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-webshell-child.yml",
+     "title": "GLPI Webshell Child Process from Web Server",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-webshell-child.yml"
     }
    ],
    "packs": [
@@ -979,7 +984,8 @@
     "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
     "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
     "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
-    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli"
+    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
   {
@@ -1384,6 +1390,11 @@
      "file": "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml",
      "title": "Acronis cPanel Backup Protection Plan Tampering or Unexpected Pre/Post Commands",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe/rule-acronis-cpanel-backup-prepost-persistence.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml",
+     "title": "GLPI pluginimage.send.php Suspicious Requests and Exposed Files",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml"
     }
    ],
    "packs": [
@@ -1395,7 +1406,8 @@
     "hunts/2026/2026-11-19-litellm-cve-2026-40217-guardrail-sandbox",
     "hunts/2026/2026-12-16-f5-ai-guardrails-ssrf-cve-2026-144435",
     "hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover",
-    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe"
+    "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
   {
@@ -2790,6 +2802,11 @@
      "file": "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml",
      "title": "Forgejo Rejected Pull Request Creation Request",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml",
+     "title": "GLPI GenericObject POST Request to type.form.php",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml"
     }
    ],
    "packs": [
@@ -2875,7 +2892,8 @@
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
     "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
     "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
-    "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft"
+    "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft",
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
   {
@@ -3504,6 +3522,11 @@
      "file": "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-windows.yml",
      "title": "Executable Or Script Written By CatDV Or MySQL Process On Windows",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli/rule-catdv-file-write-from-server-or-db-windows.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-locale-php-write.yml",
+     "title": "GLPI GenericObject PHP File Write in Plugin Data Directory",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-locale-php-write.yml"
     }
    ],
    "packs": [
@@ -3524,7 +3547,8 @@
     "hunts/2026/2026-12-16-wp-rocket-cve-2026-125812",
     "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
     "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
-    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli"
+    "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
   {
@@ -3572,6 +3596,24 @@
    ],
    "packs": [
     "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt"
+   ]
+  },
+  {
+   "id": "T1539",
+   "name": "Steal Web Session Cookie",
+   "url": "https://attack.mitre.org/techniques/T1539/",
+   "tactics": [
+    "credential-access"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml",
+     "title": "GLPI pluginimage.send.php Suspicious Requests and Exposed Files",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
   {
@@ -6280,6 +6322,20 @@
     "T1552"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce",
+   "title": "GLPI GenericObject CVE-2026-52728 locale file RCE",
+   "writeups": [],
+   "techniques": [
+    "T1059.004",
+    "T1078",
+    "T1190",
+    "T1505.003",
+    "T1539"
+   ],
+   "rules": 4
   }
  ]
 }

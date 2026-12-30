@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**GLPI GenericObject CVE-2026-52728 (30 December 2026)**
+- hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/
+- Four Sigma rules, Sentinel KQL, Splunk SPL and a read-only triage script to hunt for abuse of the GLPI GenericObject plugin, with a separate check for CVE-2020-15175.
+- Status: experimental, not run on live data.
+
 **Forgejo Actions CVE-2026-159194 (28 December 2026)**
 - hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/
 - Two Sigma rules, Sentinel KQL, Splunk SPL and SQL queries for SQLite, PostgreSQL and MySQL to hunt for Forgejo pull requests and workflow runs linked to secret theft.
