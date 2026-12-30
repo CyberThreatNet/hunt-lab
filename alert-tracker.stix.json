@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--c26661d5-ac6d-59ab-8f01-da2760d8a853",
+  "id": "bundle--3844f7d1-296b-5bb5-98f5-024e397fad95",
   "objects": [
     {
       "type": "identity",
@@ -699,7 +699,7 @@
       "spec_version": "2.1",
       "id": "report--cbfb37b0-d91b-586b-9f56-321cbccdaedf",
       "created": "2026-12-04T16:26:40.000Z",
-      "modified": "2026-12-30T16:45:58.000Z",
+      "modified": "2026-12-30T19:48:33.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "TeamCity CVE-2026-136858 exploited a day after disclosure",
       "published": "2026-12-04T16:26:40.000Z",
@@ -724,7 +724,7 @@
       "object_marking_refs": [
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
-      "description": "JetBrains TeamCity On-Premises (all versions before 2026.1.7, 2026.2.3 and 2026.3); Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "description": "JetBrains TeamCity On-Premises (all versions before 2026.1.7, 2026.2.3 and 2026.3); Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: Yes (added 10 December 2026).",
       "labels": [
         "severity:critical",
         "exploited",
@@ -773,7 +773,7 @@
       "spec_version": "2.1",
       "id": "report--c86c2c91-08df-5053-b932-ae0538b01939",
       "created": "2026-12-04T16:24:50.000Z",
-      "modified": "2026-12-30T16:45:47.000Z",
+      "modified": "2026-12-30T19:48:19.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Veeam Service Provider Console flaws patched in August now exploited",
       "published": "2026-12-04T16:24:50.000Z",
@@ -799,7 +799,7 @@
       "object_marking_refs": [
         "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
       ],
-      "description": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds; Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "description": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds; Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: Yes (added 16 December 2026).",
       "labels": [
         "severity:critical",
         "exploited",

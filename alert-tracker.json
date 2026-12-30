@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-30T17:18:42Z",
-  "data_sha256": "4f6a119037588eeb0a9a2f230d5e75fcc120edc7776a9cf4cfb439d4340bab66",
+  "generated_at": "2026-12-30T22:46:23Z",
+  "data_sha256": "3f70919058b3684b32704d7221d38897c5787cf80ef49cdd1f113a5a93d0debd",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -1079,7 +1079,7 @@
       "alert_url": "https://cyber-threat.net/teamcity-cve-2026-136858-exploited/",
       "published_date": "2026-12-04",
       "last_updated": "2026-12-04",
-      "post_modified": "2026-12-30T16:45:58.000Z",
+      "post_modified": "2026-12-30T19:48:33.000Z",
       "cve_ids": [
         "CVE-2026-136858"
       ],
@@ -1092,7 +1092,7 @@
       ],
       "severity": "Critical",
       "severity_note": "Critical (CVSS 3.1 9.1, JetBrains)",
-      "status": "Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "status": "Patch available (2026.1.7, 2026.2.3, 2026.3; security patch plugin for earlier builds). Exploitation attempts seen by watchTowr on 3 December 2026; JetBrains said on 2 December it was not aware of exploitation. In CISA KEV: Yes (added 10 December 2026).",
       "exploited": true,
       "exploited_sources": [
         "cisa_kev",
@@ -1187,7 +1187,7 @@
       "alert_url": "https://cyber-threat.net/veeam-spc-cve-2026-58072-58073-exploited/",
       "published_date": "2026-12-04",
       "last_updated": "2026-12-04",
-      "post_modified": "2026-12-30T16:45:47.000Z",
+      "post_modified": "2026-12-30T19:48:19.000Z",
       "cve_ids": [
         "CVE-2026-58072",
         "CVE-2026-58073"
@@ -1201,7 +1201,7 @@
       ],
       "severity": "Critical",
       "severity_note": "Critical (CVSS v4.0 9.5 / 9.0)",
-      "status": "Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: No (catalogue 2026.12.03, checked 4 December 2026).",
+      "status": "Patch available (9.3.0.35057, 4 August 2026). Reported exploited in the wild (CCCS AV26-777 Update 1, 2 December 2026; EU KEV added 23 November 2026). In CISA KEV: Yes (added 16 December 2026).",
       "exploited": true,
       "exploited_sources": [
         "cisa_kev",
