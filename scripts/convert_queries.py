@@ -34,6 +34,9 @@ import yaml
 from sigma.collection import SigmaCollection
 from sigma.exceptions import SigmaError
 from sigma.plugins import InstalledSigmaPlugins
+from sigma.processing.pipeline import ProcessingItem
+from sigma.processing.conditions import RuleProcessingStateCondition
+from sigma.processing.transformations import FieldMappingTransformation
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HUNTS = ROOT / "hunts"
@@ -70,6 +73,27 @@ def convert(rule_path, target, pipelines):
     if pipeline is None:
         backend = PLUGINS.backends[target]()
     else:
+        if target == "kusto" and pipelines == ["sentinel_asim"]:
+            # The stock pipeline maps file-event Image to TargetFilePath, the affected file.
+            # ProcessName maps to ActingProcessName, the process that performed the operation.
+            new_item = ProcessingItem(
+                identifier="hunt_lab_sentinel_file_event_image",
+                transformation=FieldMappingTransformation(
+                    {"Image": "ProcessName", "TargetFilename": "TargetFilePath"}
+                ),
+                rule_conditions=[RuleProcessingStateCondition(key="query_table", val="imFileEvent")],
+            )
+            anchor_index = None
+            for index, item in enumerate(pipeline.items):
+                if item.identifier == "sentinel_asim_table_fieldmappings":
+                    anchor_index = index
+                    break
+            if anchor_index is None:
+                raise SystemExit(
+                    "sentinel_asim_table_fieldmappings item not found in sentinel_asim pipeline"
+                )
+            pipeline.items.insert(anchor_index, new_item)
+            new_item.set_pipeline(pipeline)
         backend = PLUGINS.backends[target](processing_pipeline=pipeline)
     collection = SigmaCollection.from_yaml(rule_path.read_text(encoding="utf-8"))
     out = backend.convert(collection)
