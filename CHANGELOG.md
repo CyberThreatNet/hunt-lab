@@ -129,6 +129,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+**Sentinel ASIM file-event process mapping (30 December 2026)**
+- Fixed generated Microsoft Sentinel file-event queries that mapped Sigma `Image` to `TargetFilePath`, the file acted upon. They now use `ActingProcessName`, the process that performed the operation. Regenerated 15 affected queries and added regression tests. Other platforms are unchanged. Not run against live Sentinel data.
+
+
 **SCKit partner-access Sigma identifiers (20 November 2026)**
 - `hunts/2026/2026-11-14-sckit-screenconnect-partner-access/`
 - New titles and rule IDs so the four Sigma rules can coexist with the 12 November SCKit rogue-client pack in `sigma check`. Detection logic is unchanged. The network rule still adds the 13 November indicators. Each rule records the original identifier in `related`.

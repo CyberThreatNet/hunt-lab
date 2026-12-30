@@ -164,6 +164,9 @@ jobs:
           done
           exit "${fail}"
 
+      - name: Sentinel file-event conversion regression tests
+        run: python scripts/tests/test_convert_queries.py
+
       - name: Generated SIEM queries are up to date
         # Offline: regenerates every hunts/**/queries/* file and CONVERSIONS.md from the Sigma rules with the
         # pinned back ends above (scripts/convert_queries.py) and fails if anything on disk differs.
