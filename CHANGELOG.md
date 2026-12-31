@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**HaloPSA Halo2Shell CVE-2026-160777 and CVE-2026-160778 (29 December 2026)**
+- hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/
+- Five Sigma rules, including an ordered correlation, plus Sentinel KQL, Splunk SPL, read-only SQL and sourced indicators for hunting Halo2Shell exploitation.
+- Status: experimental, not run on live data.
+
 **GLPI GenericObject CVE-2026-52728 (30 December 2026)**
 - hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/
 - Four Sigma rules, Sentinel KQL, Splunk SPL and a read-only triage script to hunt for abuse of the GLPI GenericObject plugin, with a separate check for CVE-2020-15175.

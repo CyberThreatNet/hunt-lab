@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 348,
- "rules_with_techniques": 343,
- "pack_count": 135,
+ "rule_count": 352,
+ "rules_with_techniques": 347,
+ "pack_count": 136,
  "technique_count": 125,
  "techniques": [
   {
@@ -679,6 +679,11 @@
      "file": "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml",
      "title": "Mitel MiCollab AWV OS Command Injection Spawning Suspicious Child Processes",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain/rule-mitel-micollab-awv-command-injection-child-process.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-emailtemplate-preview.yml",
+     "title": "Halo2Shell IIS Email Template Preview Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-emailtemplate-preview.yml"
     }
    ],
    "packs": [
@@ -697,7 +702,8 @@
     "hunts/2026/2026-12-16-session-smart-conductor-cve-2026-103406",
     "hunts/2026/2026-12-16-siteguard-cve-2026-106931",
     "hunts/2026/2026-12-16-vite-cve-2026-140097-dev-server-module-id-rce",
-    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain"
+    "hunts/2026/2026-12-21-mitel-micollab-misa-2026-0015-rce-chain",
+    "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation"
    ]
   },
   {
@@ -742,13 +748,19 @@
      "file": "hunts/2026/2026-12-16-lunex-stealer-jscript-powershell-chain/rule-wmi-launched-hidden-powershell-bypass.yml",
      "title": "PowerShell Started By WMI With Hidden Window And Execution Policy Bypass",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-lunex-stealer-jscript-powershell-chain/rule-wmi-launched-hidden-powershell-bypass.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-wkhtmltoimage-child.yml",
+     "title": "Halo2Shell wkhtmltoimage Child Process",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-wkhtmltoimage-child.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-10-26-node2shell-brotli",
     "hunts/2026/2026-12-16-clickfix-opencode-pdf-viewer-implant",
     "hunts/2026/2026-12-16-fake-security-tools-github-campaign",
-    "hunts/2026/2026-12-16-lunex-stealer-jscript-powershell-chain"
+    "hunts/2026/2026-12-16-lunex-stealer-jscript-powershell-chain",
+    "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation"
    ]
   },
   {
@@ -1190,12 +1202,18 @@
      "file": "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-outbound-from-service-account.yml",
      "title": "Outbound Network Connection From An Unpatched ONLYOFFICE Portal Service Process",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce/rule-onlyoffice-workspace-outbound-from-service-account.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-reverse-helper.yml",
+     "title": "Halo2Shell Reverse Shell Helper",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-reverse-helper.yml"
     }
    ],
    "packs": [
     "hunts/2026/2026-11-06-cwpdoor-cwpsrv",
     "hunts/2026/2026-11-16-artex-fbi-flash-agent-speed",
-    "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce"
+    "hunts/2026/2026-12-16-onlyoffice-workspace-cve-2026-142119-viewstate-tampering-rce",
+    "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation"
    ]
   },
   {
@@ -2804,6 +2822,16 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/rule-forgejo-pull-request-rejected.yml"
     },
     {
+     "file": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-anon-ticket-import.yml",
+     "title": "Halo2Shell IIS Anonymous Ticket Or Knowledge Base Vote",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-anon-ticket-import.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-emailtemplate-preview.yml",
+     "title": "Halo2Shell IIS Email Template Preview Request",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/rule-halo2shell-iis-emailtemplate-preview.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml",
      "title": "GLPI GenericObject POST Request to type.form.php",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml"
@@ -2893,6 +2921,7 @@
     "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
     "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
     "hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft",
+    "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation",
     "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
    ]
   },
@@ -6322,6 +6351,19 @@
     "T1552"
    ],
    "rules": 2
+  },
+  {
+   "pack": "hunts/2026/2026-12-29-halopsa-halo2shell-exploitation",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2026/2026-12-29-halopsa-halo2shell-exploitation",
+   "title": "HaloPSA Halo2Shell exploitation in IIS and process logs",
+   "writeups": [],
+   "techniques": [
+    "T1059",
+    "T1059.001",
+    "T1071",
+    "T1190"
+   ],
+   "rules": 4
   },
   {
    "pack": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce",
