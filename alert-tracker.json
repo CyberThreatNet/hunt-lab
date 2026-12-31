@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2026-12-31T03:42:00Z",
-  "data_sha256": "ee6897d639eeee1386c559e0c1b017d26e02e7b379b0e4f32edcc465ef897121",
+  "generated_at": "2026-12-31T11:18:42Z",
+  "data_sha256": "f91b7bc0a544e416dca64de606d8ac2361c8b99208fc71f87c026d92ff6b8cda",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -2729,7 +2729,7 @@
       "alert_url": "https://cyber-threat.net/dokploy-0-31-1-74-security-flaws-update/",
       "published_date": "2026-11-18",
       "last_updated": "2026-11-18",
-      "post_modified": "2026-12-31T02:42:11.000Z",
+      "post_modified": "2026-12-31T07:38:01.000Z",
       "cve_ids": [
         "CVE-2026-129433"
       ],

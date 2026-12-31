@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--9ce3524f-fa57-5f88-9c32-e1df781d893b",
+  "id": "bundle--f0861eaf-7ab8-5612-ad47-2dca40e9d52a",
   "objects": [
     {
       "type": "identity",
@@ -1686,7 +1686,7 @@
       "spec_version": "2.1",
       "id": "report--c573547a-4170-5b7c-8a58-026ee03319c4",
       "created": "2026-11-18T00:26:10.000Z",
-      "modified": "2026-12-31T02:42:11.000Z",
+      "modified": "2026-12-31T07:38:01.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "Dokploy fixes 74 flaws: update self-hosted panels now",
       "published": "2026-11-18T00:26:10.000Z",
