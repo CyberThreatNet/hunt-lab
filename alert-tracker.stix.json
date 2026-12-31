@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--f0861eaf-7ab8-5612-ad47-2dca40e9d52a",
+  "id": "bundle--676b72ea-6c47-5b09-8a54-ffc452fbf57f",
   "objects": [
     {
       "type": "identity",
@@ -104,7 +104,7 @@
       "spec_version": "2.1",
       "id": "report--a2153a0d-69a2-567c-a292-dda82da19896",
       "created": "2026-12-28T08:40:40.000Z",
-      "modified": "2026-12-28T08:40:40.000Z",
+      "modified": "2026-12-31T16:51:33.000Z",
       "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
       "name": "HaloPSA Halo2Shell zero-day PoC public: patch self-hosted now",
       "published": "2026-12-28T08:40:40.000Z",
