@@ -21,6 +21,7 @@ Repository: <https://github.com/CyberThreatNet/hunt-lab>
 
 | Date | Hunt | CVE | ATT&CK | Write-up | Folder |
 |---|---|---|---|---|---|
+| 2027-01-01 | VMware vCenter CVE-2026-149566 (exploited): sendmail command injection, mail setting tampering and sendmail child processes | CVE-2026-149566 | T1059.004, T1078, T1071, T1136, T1053.003, T1564.006 | In review | [2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection](hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/) |
 | 2026-12-29 | HaloPSA Halo2Shell (exploited): IIS requests, process tree and temporary API applications | CVE-2026-160777, CVE-2026-160778 | T1190, T1059.001, T1505, T1134.001 | In review | [2026-12-29-halopsa-halo2shell-exploitation](hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/) |
 | 2026-12-28 | Forgejo Actions CVE-2026-159194 (exploited): pull request creation and workflow runs with secrets | CVE-2026-159194 | T1190, T1078, T1552, T1059 | In review | [2026-12-28-forgejo-actions-cve-2026-159194-secret-theft](hunts/2026/2026-12-28-forgejo-actions-cve-2026-159194-secret-theft/) |
 | 2026-12-11 | Microsoft IIS CVE-2026-105519 (exploited, out-of-band fix): path equivalence requests, anonymous access to protected paths and exposure check | CVE-2026-105519 | T1190 | In review | [`2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth`](hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth/) |
@@ -432,6 +433,7 @@ If FIRST returns no EPSS row for a CVE that already has a score, the script keep
 | [2026-12-29-halopsa-halo2shell-exploitation](hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/) | CVE-2026-160778 | No | – | – | – | 0.01049 | 66.14 | 2026-12-31 (KEV catalogue 2026.12.30) |
 | [2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce](hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/) | CVE-2020-15175 | Yes | 2026-12-29 | 2027-01-01 | Unknown | 0.69859 | 99.40 | 2026-12-30 (KEV catalogue 2026.12.29) |
 | [2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce](hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/) | CVE-2026-52728 | Yes | 2026-12-29 | 2027-01-01 | Unknown | 0.00685 | 54.23 | 2026-12-30 (KEV catalogue 2026.12.29) |
+| [2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection](hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/) | CVE-2026-149566 | Yes | 2026-12-30 | 2027-01-02 | Unknown | 0.02206 | 83.69 | 2027-01-01 (KEV catalogue 2026.12.31) |
 
 <!-- kev-epss:end -->
 

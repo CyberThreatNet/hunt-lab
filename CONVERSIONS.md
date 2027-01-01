@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 177 of 352 | 175 |
-| Sentinel ASIM (KQL) | 182 of 352 | 170 |
-| Splunk (SPL) | 352 of 352 | 0 |
-| Elastic (ES&#124;QL or EQL) | 162 of 352 | 190 |
+| Defender XDR (KQL) | 178 of 354 | 176 |
+| Sentinel ASIM (KQL) | 183 of 354 | 171 |
+| Splunk (SPL) | 354 of 354 | 0 |
+| Elastic (ES&#124;QL or EQL) | 163 of 354 | 191 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 177 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 178 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 19 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 143 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 182 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 271 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 144 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 183 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 273 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 81 rules
 
 ## Conversions not produced
@@ -564,3 +564,6 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url, cs-method: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: no table for this log source in the pipeline. |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: String value expressions are not supported by the backend. |
