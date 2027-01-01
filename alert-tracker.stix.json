@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--676b72ea-6c47-5b09-8a54-ffc452fbf57f",
+  "id": "bundle--4cb994c2-e402-5384-90bf-e913ce97725e",
   "objects": [
     {
       "type": "identity",
@@ -26,6 +26,70 @@
       "definition": {
         "statement": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0."
       }
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--d0a6d6f0-d85e-52aa-aacd-33fc847515a7",
+      "created": "2027-01-01T12:59:39.000Z",
+      "modified": "2027-01-01T12:59:39.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "Trellix HX Console zero-days exploited: patch by 2 January",
+      "published": "2027-01-01T12:59:39.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--e40c2604-cc52-5ed6-876c-88412556f079",
+        "vulnerability--60cd04ff-14fc-5429-bf27-ed59d20e36a3",
+        "vulnerability--ce5a1c32-9c5d-5600-99d3-1f1ea601a255"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/trellix-hx-console-zero-day-cisa-kev-alert/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--1ac2420c-f161-50bf-892b-28dc363bfc94",
+      "created": "2027-01-01T12:26:24.000Z",
+      "modified": "2027-01-01T12:26:24.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "VMware vCenter CVE-2026-149566 exploited: patch by 2 January",
+      "published": "2027-01-01T12:26:24.000Z",
+      "report_types": [
+        "vulnerability"
+      ],
+      "object_refs": [
+        "vulnerability--b5043976-b9f4-5387-86c8-f8316193c5f2"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cyber-Threat.net",
+          "url": "https://cyber-threat.net/vmware-vcenter-cve-2026-149566-alert/",
+          "description": "Alert"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ],
+      "labels": [
+        "severity:unrated",
+        "exploited",
+        "cisa-kev"
+      ]
     },
     {
       "type": "report",
@@ -5117,6 +5181,50 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--e40c2604-cc52-5ed6-876c-88412556f079",
+      "created": "2027-01-01T12:59:39.000Z",
+      "modified": "2027-01-01T12:59:39.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-107101",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-107101"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--60cd04ff-14fc-5429-bf27-ed59d20e36a3",
+      "created": "2027-01-01T12:59:39.000Z",
+      "modified": "2027-01-01T12:59:39.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-107105",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-107105"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--ae6ede9a-7575-571e-8327-147cc1970296",
       "created": "2026-11-05T09:44:59.000Z",
       "modified": "2026-11-05T09:44:59.000Z",
@@ -7207,6 +7315,28 @@
     {
       "type": "vulnerability",
       "spec_version": "2.1",
+      "id": "vulnerability--ce5a1c32-9c5d-5600-99d3-1f1ea601a255",
+      "created": "2027-01-01T12:59:39.000Z",
+      "modified": "2027-01-01T12:59:39.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-13403",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-13403"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
       "id": "vulnerability--dd757a07-514f-533e-8f89-3e68485678ff",
       "created": "2026-11-30T16:32:47.000Z",
       "modified": "2026-11-30T16:32:47.000Z",
@@ -7506,6 +7636,28 @@
         {
           "source_name": "nvd",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--9c4166b0-6c67-5bec-9762-7ee9e23aaad4"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--b5043976-b9f4-5387-86c8-f8316193c5f2",
+      "created": "2027-01-01T12:26:24.000Z",
+      "modified": "2027-01-01T12:26:24.000Z",
+      "created_by_ref": "identity--ebd0eff6-c90f-5a2c-a890-bc55f506e8ac",
+      "name": "CVE-2026-149566",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-149566"
+        },
+        {
+          "source_name": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
         }
       ],
       "object_marking_refs": [
