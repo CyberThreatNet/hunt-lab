@@ -8,19 +8,19 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 178 of 354 | 176 |
-| Sentinel ASIM (KQL) | 183 of 354 | 171 |
-| Splunk (SPL) | 354 of 354 | 0 |
-| Elastic (ES&#124;QL or EQL) | 163 of 354 | 191 |
+| Defender XDR (KQL) | 181 of 357 | 176 |
+| Sentinel ASIM (KQL) | 184 of 357 | 173 |
+| Splunk (SPL) | 357 of 357 | 0 |
+| Elastic (ES&#124;QL or EQL) | 166 of 357 | 191 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 178 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 19 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 144 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 183 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 181 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 20 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 146 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 184 rules
 - Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 273 rules
-- Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 81 rules
+- Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 84 rules
 
 ## Conversions not produced
 
@@ -192,6 +192,8 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-whitearmor-cloud-copy-tools.yml` | product:windows category:process_creation | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. |
 | `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml` | product:windows service:system | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-inc-winupd-service.yml` | product:windows service:system | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-loads-app-web-dll.yml` | product:windows category:image_load | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: no table for this log source in the pipeline. |
+| `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml` | product:windows category:process_creation | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. |
 | `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-winsxs-traversal-request.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-winsxs-traversal-request.yml` | category:webserver | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: Invalid SigmaDetectionItem field name encountered: cs-uri-stem. |
 | `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-winsxs-traversal-request.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (cs-uri-stem: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |

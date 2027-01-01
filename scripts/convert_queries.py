@@ -32,6 +32,7 @@ from importlib import metadata
 
 import yaml
 from sigma.collection import SigmaCollection
+from sigma.conditions import ConditionAND, ConditionOR
 from sigma.exceptions import SigmaError
 from sigma.plugins import InstalledSigmaPlugins
 from sigma.processing.pipeline import ProcessingItem
@@ -43,6 +44,12 @@ HUNTS = ROOT / "hunts"
 REPORT = ROOT / "CONVERSIONS.md"
 ECS_PIPELINE = "pipelines/ecs-process-creation.yml"
 PLATFORMS = ("defender", "sentinel", "splunk", "elastic")
+NEMESIIS_HUNT = "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/"
+APP_WEB_RULE = NEMESIIS_HUNT + "rule-iis-w3wp-loads-app-web-dll.yml"
+DEFENDER_APP_WEB_OLD = r'''DeviceImageLoadEvents
+| where InitiatingProcessFolderPath endswith "\\w3wp.exe" and (FolderPath contains "\\App_Web_" and FolderPath endswith ".dll")'''
+DEFENDER_APP_WEB_NEW = r'''DeviceImageLoadEvents
+| where InitiatingProcessFolderPath endswith "\\w3wp.exe" and (FileName startswith "App_Web_" and FileName endswith ".dll")'''
 LABELS = {
     "defender": "Defender XDR (KQL)",
     "sentinel": "Sentinel ASIM (KQL)",
@@ -67,11 +74,34 @@ def find_rules():
     return rules
 
 
-def convert(rule_path, target, pipelines):
+def _backend(target, pipeline, bracket_splunk_or=False):
+    backend_cls = PLUGINS.backends[target]
+    if target == "splunk" and bracket_splunk_or:
+        class BracketedOrSplunkBackend(backend_cls):
+            def compare_precedence(self, outer, inner):
+                # Splunk search renders OR branches without grouping inside AND; add
+                # parentheses so the parent check visibly applies to every branch.
+                if isinstance(outer, ConditionAND) and isinstance(inner, ConditionOR):
+                    return False
+                return super().compare_precedence(outer, inner)
+        backend_cls = BracketedOrSplunkBackend
+    return backend_cls() if pipeline is None else backend_cls(processing_pipeline=pipeline)
+
+
+def fix_defender_app_web(rel, query):
+    """Correct the Defender App_Web image-load query for the NemesIIS hunt."""
+    if rel != APP_WEB_RULE:
+        return query
+    if DEFENDER_APP_WEB_OLD not in query:
+        raise SystemExit(f"expected Defender App_Web query text not found for {rel}")
+    return query.replace(DEFENDER_APP_WEB_OLD, DEFENDER_APP_WEB_NEW)
+
+
+def convert(rule_path, target, pipelines, *, bracket_splunk_or=False):
     """Return the converted query text; raise SigmaError (or another exception) on failure."""
     pipeline = RESOLVER.resolve(pipelines, target) if pipelines else None
     if pipeline is None:
-        backend = PLUGINS.backends[target]()
+        backend = _backend(target, None, bracket_splunk_or)
     else:
         if target == "kusto" and pipelines == ["sentinel_asim"]:
             # The stock pipeline maps file-event Image to TargetFilePath, the affected file.
@@ -94,7 +124,7 @@ def convert(rule_path, target, pipelines):
                 )
             pipeline.items.insert(anchor_index, new_item)
             new_item.set_pipeline(pipeline)
-        backend = PLUGINS.backends[target](processing_pipeline=pipeline)
+        backend = _backend(target, pipeline, bracket_splunk_or)
     collection = SigmaCollection.from_yaml(rule_path.read_text(encoding="utf-8"))
     out = backend.convert(collection)
     if isinstance(out, str):
@@ -170,10 +200,17 @@ def build():
                             reasons.append(f"`{label}`: fields not mapped to ECS ({msg})")
                             continue
                 try:
-                    query = convert(rule_path, target, pipes)
+                    query = convert(
+                        rule_path,
+                        target,
+                        pipes,
+                        bracket_splunk_or=(platform == "splunk" and rel.startswith(NEMESIIS_HUNT)),
+                    )
                 except Exception as exc:  # noqa: BLE001 - any back end failure is recorded, not fatal
                     reasons.append(f"`{label}`: {first_line(exc)}")
                     continue
+                if platform == "defender":
+                    query = fix_defender_app_web(rel, query)
                 logsource = rule.get('logsource') or {}
                 if platform == 'sentinel' and logsource.get('category') == 'webserver' and logsource.get('product') == 'forgejo':
                     # ASIM HttpStatusCode is a string alias available only through imWebSession.

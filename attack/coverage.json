@@ -2,10 +2,10 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 354,
- "rules_with_techniques": 349,
+ "rule_count": 357,
+ "rules_with_techniques": 352,
  "pack_count": 137,
- "technique_count": 125,
+ "technique_count": 127,
  "techniques": [
   {
    "id": "T1003",
@@ -777,6 +777,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-10-26-node2shell-brotli/rule.yml"
     },
     {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-artex-self-named-test-command.yml",
+     "title": "IIS Worker Process or cmd.exe Runs ARTEX Self-Named Test Command or Step Marker",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-artex-self-named-test-command.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml",
      "title": "IIS Worker Process Spawns Shell or Discovery Commands",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml"
@@ -1085,6 +1090,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-10-28-php2shell-fragnesia-chain/rule.yml"
     },
     {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml",
+     "title": "IIS Worker Process Starts PrintSpoofer or Potato Privilege Escalation Tool",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-bpf-reuseport-cve-2026-52910/rule-bpf-reuseport-kernel-vulnerable.yml",
      "title": "Linux Host Running Unpatched Kernel Vulnerable to BPF Reuseport Race Condition",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-bpf-reuseport-cve-2026-52910/rule-bpf-reuseport-kernel-vulnerable.yml"
@@ -1137,6 +1147,7 @@
    ],
    "packs": [
     "hunts/2026/2026-10-28-php2shell-fragnesia-chain",
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
     "hunts/2026/2026-12-16-bpf-reuseport-cve-2026-52910",
     "hunts/2026/2026-12-16-emperador-systemkiller-byovd",
     "hunts/2026/2026-12-16-glibc-output-charset-cve-2026-136270",
@@ -1947,6 +1958,44 @@
    ]
   },
   {
+   "id": "T1134",
+   "name": "Access Token Manipulation",
+   "url": "https://attack.mitre.org/techniques/T1134/",
+   "tactics": [
+    "stealth",
+    "privilege-escalation"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml",
+     "title": "IIS Worker Process Starts PrintSpoofer or Potato Privilege Escalation Tool",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
+   ]
+  },
+  {
+   "id": "T1134.001",
+   "name": "Token Impersonation/Theft",
+   "url": "https://attack.mitre.org/techniques/T1134/001/",
+   "tactics": [
+    "stealth",
+    "privilege-escalation"
+   ],
+   "rules": [
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml",
+     "title": "IIS Worker Process Starts PrintSpoofer or Potato Privilege Escalation Tool",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-privilege-escalation-tools.yml"
+    }
+   ],
+   "packs": [
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748"
+   ]
+  },
+  {
    "id": "T1136",
    "name": "Create Account",
    "url": "https://attack.mitre.org/techniques/T1136/",
@@ -2252,6 +2301,16 @@
      "file": "hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml",
      "title": "PostgreSQL Server Process Starting a Shell or Download Tool (Linux)",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-03-inc-whitearmor-service-provider-manufacturer-hunt/rule-postgres-process-spawns-shell-linux.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-artex-self-named-test-command.yml",
+     "title": "IIS Worker Process or cmd.exe Runs ARTEX Self-Named Test Command or Step Marker",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-artex-self-named-test-command.yml"
+    },
+    {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-loads-app-web-dll.yml",
+     "title": "IIS Worker Process Loads App_Web Assembly",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-loads-app-web-dll.yml"
     },
     {
      "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-w3wp-shell-discovery-children.yml",
@@ -4017,6 +4076,11 @@
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft/rule-nodejs-env-file-collection.yml"
     },
     {
+     "file": "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-machinekey-command-line.yml",
+     "title": "Command Line Targets ASP.NET machineKey From IIS Worker",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/rule-iis-machinekey-command-line.yml"
+    },
+    {
      "file": "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain/rule-btcpay-lnd-credential-access.yml",
      "title": "LND Credential Files Accessed by Unexpected Process",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain/rule-btcpay-lnd-credential-access.yml"
@@ -4041,6 +4105,7 @@
     "hunts/2026/2026-10-31-ghostaction-gheist",
     "hunts/2026/2026-10-31-litellm-11070-startup-hooks",
     "hunts/2026/2026-12-01-react2keys-nodejs-env-secret-theft",
+    "hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748",
     "hunts/2026/2026-12-16-btcpay-server-hot-wallet-drain",
     "hunts/2026/2026-12-16-metabase-cve-2026-72898-sqli",
     "hunts/2026/2026-12-17-fortiweb-cve-2026-142383-fwbcgi-auth-bypass",
@@ -5412,12 +5477,16 @@
    "writeups": [],
    "techniques": [
     "T1059.003",
+    "T1068",
     "T1082",
+    "T1134",
+    "T1134.001",
     "T1190",
+    "T1552.001",
     "T1552.004",
     "T1564.012"
    ],
-   "rules": 5
+   "rules": 8
   },
   {
    "pack": "hunts/2026/2026-12-11-iis-cve-2026-105519-path-equivalence-forms-auth",
