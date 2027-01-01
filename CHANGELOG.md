@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added `rule-iis-w3wp-privilege-escalation-tools.yml` for PrintSpoofer and Potato privilege escalation tools started by w3wp.exe or cmd.exe.
 - Added `rule-iis-artex-self-named-test-command.yml` for ARTEX self-named commands and step markers.
 - Added hand-written KQL and SPL ancestry and correlation queries, plus Elastic EQL sequences in the README.
+- Generated Defender App_Web query now uses FileName, and generated Splunk queries bracket OR branches.
 - Status: experimental, not run on live data.
 
 ### Added

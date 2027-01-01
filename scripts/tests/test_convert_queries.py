@@ -13,7 +13,7 @@ from sigma.collection import SigmaCollection
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from convert_queries import convert, RESOLVER, PLUGINS
+from convert_queries import convert, RESOLVER, PLUGINS, APP_WEB_RULE, fix_defender_app_web
 
 FIXED_UUID = "2c8d4c7e-6f3a-4b8e-9a51-0f4e8d3c2b10"
 
@@ -223,6 +223,48 @@ class SentinelFileEventMappingTests(unittest.TestCase):
                 convert(rule_path, "kusto", ["sentinel_asim"]),
                 _stock_convert(rule_path, "kusto", ["sentinel_asim"]),
             )
+
+    def test_splunk_or_branches_are_bracketed(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            rule = {
+                "title": "splunk-or-brackets",
+                "id": FIXED_UUID,
+                "status": "test",
+                "logsource": {"product": "windows"},
+                "detection": {
+                    "selection_parent": {"ParentImage|endswith": "\\w3wp.exe"},
+                    "selection_echo": {"CommandLine|contains": "echo"},
+                    "selection_artex": {"OriginalFileName|contains": "artex"},
+                    "condition": "selection_parent and (selection_echo or selection_artex)",
+                },
+            }
+            rule_path = Path(tmpdir) / "splunk-or.yml"
+            rule_path.write_text(yaml.safe_dump(rule, sort_keys=False), encoding="utf-8")
+            query = convert(rule_path, "splunk", ["splunk_windows"], bracket_splunk_or=True)
+            self.assertEqual(
+                query,
+                'ParentImage="*\\\\w3wp.exe" (CommandLine="*echo*" OR OriginalFileName="*artex*")',
+            )
+            self.assertEqual(
+                convert(rule_path, "splunk", ["splunk_windows"]),
+                _stock_convert(rule_path, "splunk", ["splunk_windows"]),
+            )
+
+    def test_defender_app_web_uses_filename(self):
+        old = (
+            'DeviceImageLoadEvents\n'
+            '| where InitiatingProcessFolderPath endswith "\\\\w3wp.exe" and '
+            '(FolderPath contains "\\\\App_Web_" and FolderPath endswith ".dll")'
+        )
+        new = (
+            'DeviceImageLoadEvents\n'
+            '| where InitiatingProcessFolderPath endswith "\\\\w3wp.exe" and '
+            '(FileName startswith "App_Web_" and FileName endswith ".dll")'
+        )
+        self.assertEqual(fix_defender_app_web(APP_WEB_RULE, old), new)
+        self.assertEqual(fix_defender_app_web("other/rule.yml", old), old)
+        with self.assertRaises(SystemExit):
+            fix_defender_app_web(APP_WEB_RULE, "DeviceImageLoadEvents\n| where FolderPath contains ...")
 
 
 if __name__ == "__main__":
