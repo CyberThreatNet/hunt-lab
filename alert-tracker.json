@@ -8,8 +8,8 @@
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Source: Cyber-Threat.net Alert Tracker (https://cyber-threat.net/alert-tracker/), licensed under CC BY 4.0.",
-  "generated_at": "2027-01-01T13:36:03Z",
-  "data_sha256": "84cc461d958b5530a0bc8ad8ad43707da2cc2dae7cdcdd5e08f9faeb90cc6910",
+  "generated_at": "2027-01-01T17:18:43Z",
+  "data_sha256": "7d16f7f2a26c101fb9e5dacc22dd6a284729598a7af4d231cf3cff761773c8de",
   "sources": {
     "alerts": "https://cyber-threat.net/wp-json/wp/v2/posts?categories=103",
     "tracker_page": "https://cyber-threat.net/alert-tracker/",
@@ -128,7 +128,15 @@
       "kev_catalogue_version": "2026.12.31",
       "affected_versions": "",
       "fixed_versions": "",
-      "hunt_packs": []
+      "hunt_packs": [
+        {
+          "name": "2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection",
+          "match": [
+            "cve"
+          ]
+        }
+      ]
     },
     {
       "id": "ctnet-alert-2954",

@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--4cb994c2-e402-5384-90bf-e913ce97725e",
+  "id": "bundle--331b9f3e-f10f-509c-9f9c-ce002d44df0e",
   "objects": [
     {
       "type": "identity",
@@ -80,6 +80,11 @@
           "source_name": "Cyber-Threat.net",
           "url": "https://cyber-threat.net/vmware-vcenter-cve-2026-149566-alert/",
           "description": "Alert"
+        },
+        {
+          "source_name": "Cyber-Threat.net Hunt Lab",
+          "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection",
+          "description": "Hunt pack"
         }
       ],
       "object_marking_refs": [
