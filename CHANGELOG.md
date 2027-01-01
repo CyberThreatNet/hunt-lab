@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**VMware vCenter CVE-2026-149566 sendmail command injection (1 January 2027)**
+- hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/
+- Two Sigma rules (sendmail starting a shell or tool, and vCenter mail setting changes carrying shell metacharacters), plus hand-written Sentinel KQL and Splunk SPL for mail setting tampering, sendmail child processes, outbound connections and persistence.
+
 **HaloPSA Halo2Shell CVE-2026-160777 and CVE-2026-160778 (29 December 2026)**
 - hunts/2026/2026-12-29-halopsa-halo2shell-exploitation/
 - Five Sigma rules, including an ordered correlation, plus Sentinel KQL, Splunk SPL, read-only SQL and sourced indicators for hunting Halo2Shell exploitation.
