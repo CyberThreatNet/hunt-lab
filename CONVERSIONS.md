@@ -8,18 +8,18 @@ Converted with sigma-cli 3.1.0, pysigma 1.5.1, pysigma-backend-kusto 1.0.1, pysi
 
 | Platform | Converted | Not converted |
 | --- | --- | --- |
-| Defender XDR (KQL) | 180 of 355 | 175 |
-| Sentinel ASIM (KQL) | 183 of 355 | 172 |
-| Splunk (SPL) | 355 of 355 | 0 |
-| Elastic (ES&#124;QL or EQL) | 165 of 355 | 190 |
+| Defender XDR (KQL) | 181 of 357 | 176 |
+| Sentinel ASIM (KQL) | 184 of 357 | 173 |
+| Splunk (SPL) | 357 of 357 | 0 |
+| Elastic (ES&#124;QL or EQL) | 166 of 357 | 191 |
 
 Pipelines used for the converted queries:
 
-- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 180 rules
+- Defender XDR (KQL): `sigma convert -t kusto -p microsoft_xdr` for 181 rules
 - Elastic (ES&#124;QL or EQL): `sigma convert -t eql -p ecs_windows` for 20 rules
-- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 145 rules
-- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 183 rules
-- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 271 rules
+- Elastic (ES&#124;QL or EQL): `sigma convert -t esql -p pipelines/ecs-process-creation.yml` for 146 rules
+- Sentinel ASIM (KQL): `sigma convert -t kusto -p sentinel_asim` for 184 rules
+- Splunk (SPL): `sigma convert -t splunk --without-pipeline` for 273 rules
 - Splunk (SPL): `sigma convert -t splunk -p splunk_windows` for 84 rules
 
 ## Conversions not produced
@@ -566,3 +566,6 @@ work on that platform. No query was written for these, and none has been written
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-type-rename.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url, cs-method: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
 | `hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml` | category:webserver | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: fields not mapped to ECS (Url: not mapped by pipelines/ecs-process-creation.yml for logsource category webserver) |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Defender XDR (KQL) | `kusto -p microsoft_xdr`: no table for this log source in the pipeline. |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Sentinel ASIM (KQL) | `kusto -p sentinel_asim`: no table for this log source in the pipeline. |
+| `hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml` | product:vmware service:vcenter | Elastic (ES&#124;QL or EQL) | `esql -p pipelines/ecs-process-creation.yml`: regex not usable on Elastic (_raw&#124;re '[;&#124;>\r\n]&#124;\$\(&#124;&&&#124;`': \n (a literal 'n' on Elastic); \r (a literal 'r' on Elastic); no leading .* (Elastic matches the whole value; Sigma &#124;re matches anywhere)) |

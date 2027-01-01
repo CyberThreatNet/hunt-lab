@@ -2,9 +2,9 @@
  "generated_from": "Sigma rule tags in hunts/*/*/*.yml",
  "attack_version": "20.1",
  "attack_notice": "ATT&CK is a registered trademark of The MITRE Corporation. Technique names and IDs are reproduced under the ATT&CK Terms of Use: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
- "rule_count": 355,
- "rules_with_techniques": 350,
- "pack_count": 136,
+ "rule_count": 357,
+ "rules_with_techniques": 352,
+ "pack_count": 137,
  "technique_count": 127,
  "techniques": [
   {
@@ -975,6 +975,11 @@
      "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-webshell-child.yml",
      "title": "GLPI Webshell Child Process from Web Server",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-genericobject-webshell-child.yml"
+    },
+    {
+     "file": "hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-sendmail-child-shell.yml",
+     "title": "vCenter sendmail spawning shell or tooling",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-sendmail-child-shell.yml"
     }
    ],
    "packs": [
@@ -1002,7 +1007,8 @@
     "hunts/2026/2026-12-23-servicenow-cve-2026-138442-unsafe-reflection-rce",
     "hunts/2026/2026-12-24-movable-type-cve-2026-125615-mt-wizard-cgi-command-injection",
     "hunts/2026/2026-12-25-quantum-catdv-cve-2026-156441-156442-auth-bypass-sqli",
-    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce",
+    "hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection"
    ]
   },
   {
@@ -1424,6 +1430,11 @@
      "file": "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml",
      "title": "GLPI pluginimage.send.php Suspicious Requests and Exposed Files",
      "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce/rule-glpi-pluginimage-htaccess-delete.yml"
+    },
+    {
+     "file": "hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml",
+     "title": "vCenter mail setting or alarm changed with shell metacharacters",
+     "url": "https://github.com/CyberThreatNet/hunt-lab/blob/main/hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection/rule-vcenter-mail-setting-metachar.yml"
     }
    ],
    "packs": [
@@ -1436,7 +1447,8 @@
     "hunts/2026/2026-12-16-f5-ai-guardrails-ssrf-cve-2026-144435",
     "hunts/2026/2026-12-16-okta-sso-vishing-inception-account-takeover",
     "hunts/2026/2026-12-22-acronis-cpanel-cve-2026-152070-152079-lpe",
-    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce"
+    "hunts/2026/2026-12-30-glpi-genericobject-cve-2026-52728-locale-rce",
+    "hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection"
    ]
   },
   {
@@ -6447,6 +6459,17 @@
     "T1539"
    ],
    "rules": 4
+  },
+  {
+   "pack": "hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection",
+   "url": "https://github.com/CyberThreatNet/hunt-lab/tree/main/hunts/2027/2027-01-01-vmware-vcenter-cve-2026-149566-sendmail-injection",
+   "title": "Hunt Lab: VMware vCenter CVE-2026-149566 sendmail command injection",
+   "writeups": [],
+   "techniques": [
+    "T1059.004",
+    "T1078"
+   ],
+   "rules": 2
   }
  ]
 }
