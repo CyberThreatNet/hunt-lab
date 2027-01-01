@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+**Microsoft IIS and ASP.NET NemesIIS CVE-2026-142748 pack update (1 January 2027)**
+- `hunts/2026/2026-12-10-nemesiis-iis-aspnet-cve-2026-142748/`
+- Updated `rule-iis-machinekey-command-line.yml` to cover machineKey or AutoGenKeys searches run through cmd.exe, with the cmd.exe parent as the indicator and ancestry queries to confirm w3wp.exe as grandparent.
+- Added `rule-iis-w3wp-loads-app-web-dll.yml` for w3wp.exe loading App_Web_*.dll assemblies.
+- Added `rule-iis-w3wp-privilege-escalation-tools.yml` for PrintSpoofer and Potato privilege escalation tools started by w3wp.exe or cmd.exe.
+- Added `rule-iis-artex-self-named-test-command.yml` for ARTEX self-named commands and step markers.
+- Added hand-written KQL and SPL ancestry and correlation queries, plus Elastic EQL sequences in the README.
+- Status: experimental, not run on live data.
+
 ### Added
 
 **HaloPSA Halo2Shell CVE-2026-160777 and CVE-2026-160778 (29 December 2026)**
